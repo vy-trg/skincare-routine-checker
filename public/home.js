@@ -20,6 +20,7 @@
   var next = document.getElementById('results-next'); // only on the page for logged-in people
   var saveForm = document.getElementById('save-form'); // logged-in people only
   var guestNote = document.getElementById('save-guest'); // guests only
+  var disclaimer = document.getElementById('results-disclaimer'); // the full notice, shown with results
   var live = document.getElementById('status-live');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -69,6 +70,7 @@
     if (next) next.hidden = true;
     if (saveForm) saveForm.hidden = true;
     if (guestNote) guestNote.hidden = true;
+    if (disclaimer) disclaimer.hidden = true;
   }
 
   function showSkeleton() {
@@ -106,6 +108,7 @@
     }
 
     analysedText = text;
+    if (disclaimer) disclaimer.hidden = false;
     if (saveForm) openSaveForm(text);
     if (guestNote) guestNote.hidden = false;
 

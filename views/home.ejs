@@ -78,7 +78,10 @@
 
     <div class="status-live" id="status-live" role="status" aria-live="polite"></div>
 
-    <%- include('partials/disclaimer') %>
+    <%# The full notice appears only once there are results to read (home.js shows it); every page has the footer line. %>
+    <div id="results-disclaimer" hidden>
+      <%- include('partials/disclaimer') %>
+    </div>
 
   </div>
 

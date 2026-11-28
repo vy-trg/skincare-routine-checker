@@ -537,7 +537,11 @@ mark {
   .known--js .known__list.is-filtering ~ .known__more { display: none; }
 }
 
-/* Disclaimer (home page and every routine page): plain, in the normal font */
+/* Footer line on every page */
+.site-footer { margin: var(--space-6) auto 0; padding: var(--space-5) var(--space-4); max-width: 44rem; text-align: center; font-size: 0.875rem; color: var(--muted); }
+.site-footer p { margin: 0; }
+
+/* Full disclaimer (after home page results, next to the routine conflicts, on Help): plain, in the normal font */
 .disclaimer {
   margin: var(--space-6) 0 0;
   padding: var(--space-3) var(--space-4);

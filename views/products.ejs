@@ -48,7 +48,7 @@
   <div class="field">
     <label for="ingredients">Ingredients</label>
     <textarea id="ingredients" name="ingredients" rows="6"><%= values.ingredients || '' %></textarea>
-    <p class="field__hint">Paste the list from the label, separated by commas.</p>
+    <p class="field__hint">Paste the list as printed on the label. Commas, semicolons and line breaks all work.</p>
     <% if (errors.ingredients) { %><p class="field__error"><%= errors.ingredients %></p><% } %>
   </div>
 
