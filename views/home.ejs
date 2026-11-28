@@ -3,9 +3,12 @@
 <div class="home">
   <div class="home__main">
     <div class="hero">
-      <img class="hero__blob" src="/illustrations/blob.svg" alt="" width="400" height="240">
-      <h1 class="home__headline">what's in the bottle?</h1>
-      <p class="lede">Paste the ingredient list from a product label. We pick out the known actives, explain each in a sentence and link to where that comes from.</p>
+      <%# The blob is drawn behind the heading and the paragraph together (it is sized by this box), so the padding is even on all sides. The bottle and star stay outside it. %>
+      <div class="hero__text">
+        <img class="hero__blob" src="/illustrations/blob.svg" alt="" width="400" height="240">
+        <h1 class="home__headline">what's in the<br>bottle?</h1>
+        <p class="lede">Paste the ingredient list from a product label. We pick out the known actives, explain each in a sentence and link to where that comes from.</p>
+      </div>
       <img class="doodle hero__bottle" src="/illustrations/bottle-1.svg" alt="" width="80" height="100">
       <img class="doodle hero__star" src="/illustrations/star.svg" alt="" width="60" height="60">
     </div>

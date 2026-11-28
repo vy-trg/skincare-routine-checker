@@ -18,6 +18,8 @@ const ALLOWED_CATEGORIES = [
   'brightening',
   'hydration-and-barrier',
   'antioxidant',
+  'soothing',
+  'sunscreen-filter',
 ];
 
 const KEBAB_CASE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -141,5 +143,17 @@ test('the AHA timing reason says "at night" and "if needed", so it reads as a su
   for (const id of ['glycolic-acid', 'lactic-acid']) {
     const entry = actives.find((a) => a.id === id);
     assert.match(entry.timingReason, /at night, twice daily if needed\.$/);
+  }
+});
+
+test('priority is 1 (most common), 2 or 3 for every active', () => {
+  for (const entry of actives) assert.ok([1, 2, 3].includes(entry.priority), `${entry.id}: priority must be 1, 2 or 3`);
+});
+
+test('every sourceUrl is https on DermNet, AAD or PMC', () => {
+  const { PUBLISHERS: publishers } = require('../lib/sources');
+  for (const entry of actives) {
+    const host = new URL(entry.sourceUrl).hostname.replace(/^www\./, '');
+    assert.ok(Object.keys(publishers).some((h) => host === h || host.endsWith(`.${h}`)), `${entry.id}: ${host}`);
   }
 });
