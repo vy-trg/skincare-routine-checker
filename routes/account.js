@@ -3,7 +3,7 @@ const requireLogin = require('../auth/require-login');
 const bcrypt = require('bcryptjs');
 const { BCRYPT_COST } = require('../auth/passport');
 const { SKIN_TYPES } = require('../lib/skin-types');
-const { normalizeEmail, validateProfile, validatePasswordChange } = require('../lib/validation');
+const { normalizeEmail, validateProfile, validatePasswordChange, SAME_PASSWORD_MESSAGE } = require('../lib/validation');
 const { summaryLine } = require('../lib/account-page');
 const { createPasswordLimiter, waitMinutes, limitMessage } = require('../auth/rate-limit');
 
@@ -50,13 +50,17 @@ function createAccountRouter({ accounts }) {
 
   router.post('/password', passwordLimiter, async (req, res, next) => {
     const { errors } = validatePasswordChange(req.body);
-    if (Object.keys(errors).length > 0) return renderAccount(req, res, 400, { errors: { password: errors } }); // no password is sent back
     try {
-      const hash = await accounts.getPasswordHash(req.user.id);
-      // A wrong current password answers 401: that is what the limiter counts (auth/rate-limit.js).
-      if (!hash || !(await bcrypt.compare(req.body.current_password, hash))) {
-        return renderAccount(req, res, 401, { errors: { password: { current_password: 'That is not your current password.' } } });
+      // The current password is checked even when the new one is invalid, so all errors show together.
+      // Only a wrong current password answers 401, which is what the limiter counts (auth/rate-limit.js).
+      let wrongCurrent = false;
+      if (!errors.current_password) {
+        const hash = await accounts.getPasswordHash(req.user.id);
+        wrongCurrent = !hash || !(await bcrypt.compare(req.body.current_password, hash));
+        if (wrongCurrent) errors.current_password = 'That is not your current password.';
+        else if (req.body.new_password === req.body.current_password && !errors.new_password) errors.new_password = SAME_PASSWORD_MESSAGE;
       }
+      if (Object.keys(errors).length > 0) return renderAccount(req, res, wrongCurrent ? 401 : 400, { errors: { password: errors } }); // no password is sent back
       await accounts.setPassword(req.user.id, await bcrypt.hash(req.body.new_password, BCRYPT_COST), req.sessionID);
       res.redirect('/account?saved=password');
     } catch (err) {
