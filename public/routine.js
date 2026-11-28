@@ -1,4 +1,4 @@
-// Routine page: the "Removed <product>" toast. This script (1) takes ?removed= and ?at= out of the address with
+// Routine page: the "Removed <product>" toast. This script (1) takes ?removed=, ?moved=, ?at=, ?days= and ?kept= out of the address with
 // history.replaceState, so a reload does not show the toast again, (2) keeps room at the bottom of the page for the
 // toast, so it never covers the last content, and (3) hides the toast after a while. Without JavaScript the toast
 // simply stays, with Undo. The pure part is tested in lib/routine-address.test.js.
@@ -17,6 +17,9 @@
     var url = new URL(href, 'https://example.invalid');
     url.searchParams.delete('removed');
     url.searchParams.delete('at');
+    url.searchParams.delete('days');
+    url.searchParams.delete('moved');
+    url.searchParams.delete('kept');
     return url.pathname + url.search + url.hash;
   }
 

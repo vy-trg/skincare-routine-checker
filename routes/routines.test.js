@@ -117,7 +117,7 @@ test('days: no day chosen, or an unknown day, is 400, shows the error at that st
       const res = await fetch(`${base}/routines/pm/items/3/days`, post(fields));
       assert.equal(res.status, 400);
       const html = await res.text();
-      assert.match(html, /<details class="days" open>/);
+      assert.match(html, /<details class="inside days" open>/);
       assert.match(html, /class="field__error" role="alert">Choose (at least one day|days from Mon to Sun)\./);
     }
     assert.equal(calls.length, 0);
@@ -150,4 +150,61 @@ test('undo: POST items passes the days to the store; an invalid value is dropped
     await fetch(`${base}/routines/pm/items`, post({ product_id: '3' }));
   });
   assert.deepEqual(calls.map((c) => [c[3], c[4]]), [[2, 21], [undefined, 999], [undefined, undefined]]);
+});
+
+test('move: goes through moveItem with req.user.id, redirects to the other routine with where it was and its days', async () => {
+  const calls = [];
+  const s = stores();
+  s.routines.moveItem = async (...args) => { calls.push(args); return { position: 2, days: 21, kept: false }; };
+  await withServer(s, async (base) => {
+    const res = await fetch(`${base}/routines/am/items/3/move`, { ...post({}), body: 'user_id=99' });
+    assert.equal(res.status, 302);
+    assert.equal(res.headers.get('location'), '/routines/pm?moved=3&at=2&days=21');
+    assert.deepEqual(calls, [[7, 'am', 'pm', 3]]);
+    s.routines.moveItem = async () => ({ position: 1, days: 127, kept: true });
+    assert.equal((await fetch(`${base}/routines/pm/items/3/move`, post({}))).headers.get('location'), '/routines/am?moved=3&at=1&kept=1');
+  });
+});
+
+test('move: not in this routine is a 404; a bad id or period never reaches the store', async () => {
+  const calls = [];
+  const s = stores();
+  s.routines.moveItem = async (...args) => { calls.push(args); return null; };
+  await withServer(s, async (base) => {
+    assert.equal((await fetch(`${base}/routines/am/items/99/move`, post({}))).status, 404);
+    for (const id of ['abc', '0', '-1', '99999999999']) assert.equal((await fetch(`${base}/routines/am/items/${id}/move`, post({}))).status, 404, id);
+    assert.equal((await fetch(`${base}/routines/xx/items/3/move`, post({}))).status, 404);
+    assert.equal(calls.length, 1);
+  });
+});
+
+test('the page shows "Moved to Evening" with Undo only for a product that is now in that routine', async () => {
+  await withServer(stores([mine[0]]), async (base) => {
+    const html = await (await fetch(`${base}/routines/pm?moved=3&at=2&days=21`)).text();
+    assert.match(html, /Moved to Evening/);
+    assert.match(html, /action="\/routines\/pm\/items\/3\/move-back"/);
+    assert.match(html, /name="position" value="2"/);
+    assert.match(html, /name="days" value="21"/);
+    assert.doesNotMatch(html, /name="kept"/);
+    assert.match(await (await fetch(`${base}/routines/pm?moved=3&kept=1`)).text(), /Removed from Morning\. It was already in Evening, so its days here are unchanged[^]*name="kept" value="1"/);
+    for (const q of ['?moved=4', '?moved=abc', '']) assert.doesNotMatch(await (await fetch(`${base}/routines/pm${q}`)).text(), /Moved to/, q);
+  });
+});
+
+test('move-back: puts the product back at its old place with its old days, and removes it here unless it was already here', async () => {
+  const calls = [];
+  const s = stores();
+  s.routines.undoMove = async (...args) => { calls.push(args); return 'added'; };
+  s.routines.addItem = s.routines.removeItem = async () => { throw new Error('undo is ONE store call (one transaction), not two'); };
+  await withServer(s, async (base) => {
+    const res = await fetch(`${base}/routines/pm/items/3/move-back`, post({ position: '2', days: '21' }));
+    assert.equal(res.headers.get('location'), '/routines/am');
+    assert.deepEqual(calls, [[7, 'pm', 'am', 3, 2, 21, false]]);
+    calls.length = 0;
+    await fetch(`${base}/routines/pm/items/3/move-back`, post({ position: '2', kept: '1' }));
+    assert.deepEqual(calls, [[7, 'pm', 'am', 3, 2, undefined, true]], 'was already in Evening before: only added back to Morning');
+    s.routines.undoMove = async () => 'not-found';
+    assert.equal((await fetch(`${base}/routines/pm/items/3/move-back`, post({}))).status, 404);
+    assert.equal((await fetch(`${base}/routines/pm/items/abc/move-back`, post({}))).status, 404);
+  });
 });

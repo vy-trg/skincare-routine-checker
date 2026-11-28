@@ -6,7 +6,7 @@
   <% if (savedDays) { %><p class="notice notice--info" role="status">Days saved.</p><% } %>
 </div>
 
-<% const toast = typeof removed !== 'undefined' ? removed : null; %>
+<% const toast = typeof removed !== 'undefined' ? removed : null; const movedToast = typeof moved !== 'undefined' ? moved : null; %>
 <%# On narrow screens one routine is shown and these links switch between them (real pages, so they work
     without JavaScript). Above 1000px both routines are shown side by side and the links are hidden. %>
 <nav class="seg" aria-label="Routine">
@@ -46,7 +46,16 @@
                 <% } %>
                 <%- include('partials/product-info', { info: item.info, name: item.name }) %>
                 <% const daysFailed = daysError && daysError.id === item.id && panel.isCurrent; %>
-                <details class="days"<%= daysFailed ? ' open' : '' %>>
+                <% if (item.move) { %>
+                  <div class="step__move">
+                    <p class="timing__reason"><%= item.move.text %></p>
+                    <form method="post" action="/routines/<%= panel.period %>/items/<%= item.id %>/move">
+                      <%- include('partials/csrf') %>
+                      <button type="submit" class="button button--small" aria-label="<%= item.move.label %>: <%= item.name %>"><%= item.move.button %></button>
+                    </form>
+                  </div>
+                <% } %>
+                <details class="inside days"<%= daysFailed ? ' open' : '' %>>
                   <summary>Change Days</summary>
                   <form method="post" action="/routines/<%= panel.period %>/items/<%= item.id %>/days" class="days__form">
                     <%- include('partials/csrf') %>
@@ -169,7 +178,19 @@
   <% }) %>
 </div>
 
-<% if (toast) { %>
+<% if (movedToast) { %>
+  <div class="toast" id="toast" role="status">
+    <% const here = page.panels.find((p) => p.isCurrent); const there = page.panels.find((p) => !p.isCurrent); %>
+    <p class="toast__text"><%= movedToast.kept ? 'Removed from ' + there.shortLabel + '. It was already in ' + here.shortLabel + ', so its days here are unchanged' : 'Moved to ' + here.shortLabel %></p>
+    <form method="post" action="/routines/<%= page.period %>/items/<%= movedToast.id %>/move-back" class="toast__form">
+      <%- include('partials/csrf') %>
+      <% if (movedToast.position) { %><input type="hidden" name="position" value="<%= movedToast.position %>"><% } %>
+      <% if (movedToast.days) { %><input type="hidden" name="days" value="<%= movedToast.days %>"><% } %>
+      <% if (movedToast.kept) { %><input type="hidden" name="kept" value="1"><% } %>
+      <button type="submit" class="toast__undo">Undo</button>
+    </form>
+  </div>
+<% } else if (toast) { %>
   <%# After a remove: says what happened and offers Undo (a normal POST with its own token, so it works without JavaScript) %>
   <div class="toast" id="toast" role="status">
     <p class="toast__text">Removed <%= toast.name %></p>

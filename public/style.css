@@ -841,7 +841,8 @@ body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
 /* Change Days: a small disclosure under each routine step. */
 .step__days { margin-top: var(--space-2); }
 .days { margin-top: var(--space-2); }
-.days > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+.step__move { margin-top: var(--space-2); }
+.step__move form { margin: var(--space-2) 0 0; }
 .days__form { padding: var(--space-3) 0; }
 .days__form fieldset { border: 0; margin: 0 0 var(--space-3); padding: 0; min-width: 0; }
 .days__grid { display: flex; flex-wrap: wrap; gap: var(--space-2); }

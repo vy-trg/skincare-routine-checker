@@ -2,7 +2,7 @@ const express = require('express');
 const requireLogin = require('../auth/require-login');
 const notFound = require('./not-found');
 const { parseId, parsePeriod } = require('../lib/products');
-const { LABELS, buildRoutinePage, removedToast } = require('../lib/routine-page');
+const { LABELS, buildRoutinePage, removedToast, movedToast } = require('../lib/routine-page');
 const { parseDays, isValidMask } = require('../lib/schedule');
 
 // stores.routines: createRoutineStore(pool); stores.products: createProductStore(pool).
@@ -25,6 +25,7 @@ function createRoutinesRouter({ routines, products }) {
       period,
       page: buildRoutinePage({ period, rowsByPeriod: { am, pm }, allProducts }),
       removed: removedToast(req.query.removed, allProducts, period === 'am' ? am : pm, req.query.at, req.query.days),
+      moved: movedToast(req.query.moved, period === 'am' ? am : pm, req.query.at, req.query.days, req.query.kept),
       savedDays: req.query.saved === 'days',
       daysError: extra.daysError || null,
     });
@@ -62,6 +63,40 @@ function createRoutinesRouter({ routines, products }) {
     const at = removed.position === null ? '' : `&at=${removed.position}`;
     const days = !isValidMask(removed.days) || removed.days === 127 ? '' : `&days=${removed.days}`;
     res.redirect(`/routines/${period}?removed=${productId}${at}${days}`);
+  });
+
+  const other = (period) => (period === 'am' ? 'pm' : 'am');
+
+  // Move to the other routine: removed here, added there (one statement, ownership by req.user.id) with the same days.
+  router.post('/:period/items/:productId/move', async (req, res, next) => {
+    const period = parsePeriod(req.params.period);
+    if (period === null) return next();
+    const productId = parseId(req.params.productId);
+    if (productId === null) return notFound(res);
+
+    const to = other(period);
+    const moved = await routines.moveItem(req.user.id, period, to, productId);
+    if (!moved) return notFound(res); // not in this user's routine
+    const at = moved.position === null ? '' : `&at=${moved.position}`; // where it was here, for Undo
+    const days = !isValidMask(moved.days) || moved.days === 127 ? '' : `&days=${moved.days}`;
+    res.redirect(`/routines/${to}?moved=${productId}${at}${days}${moved.kept ? '&kept=1' : ''}`);
+  });
+
+  // Undo of a move (one transaction). :period is where the product is now; it goes back to the other routine at its old
+  // place with its old days, and is removed here unless it was already here before the move (kept).
+  router.post('/:period/items/:productId/move-back', async (req, res, next) => {
+    const period = parsePeriod(req.params.period);
+    if (period === null) return next();
+    const productId = parseId(req.params.productId);
+    if (productId === null) return notFound(res);
+
+    const back = other(period);
+    const days = parseId(req.body && req.body.days);
+    const kept = Boolean(req.body && req.body.kept === '1');
+    // One transaction: back in the other routine and out of this one, or nothing at all.
+    const result = await routines.undoMove(req.user.id, period, back, productId, parseId(req.body && req.body.position) ?? undefined, days ?? undefined, kept);
+    if (result === 'not-found') return notFound(res);
+    res.redirect(`/routines/${back}`);
   });
 
   // The days a product is used in this routine. Only the person changes them; nothing here ever suggests days.

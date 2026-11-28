@@ -10,6 +10,7 @@ const { categoryLabel } = require('../public/analyse-helpers');
 const { typeOptions } = require('../lib/product-types');
 const { SKIN_TYPES } = require('../lib/skin-types');
 const { normalizeEmail, validateRegistration } = require('../lib/validation');
+const { knownActivesList } = require('../lib/known-actives');
 
 const router = express.Router();
 
@@ -17,12 +18,7 @@ const router = express.Router();
 const { loginLimiter, registerLimiter } = createAuthLimiters();
 
 // The Known Actives panel: what the page needs and nothing else (no summaries or source URLs).
-const knownActives = actives.map(({ id, name, category, inciAliases }) => ({
-  id,
-  name,
-  category,
-  inciAliases,
-}));
+const knownActives = knownActivesList(actives);
 
 // Public: anyone can paste an ingredient list here. The analysis itself runs in the browser
 // against POST /api/analyze, which needs no login and no database.
