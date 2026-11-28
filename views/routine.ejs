@@ -24,6 +24,7 @@
       <% if (panel.items.length === 0) { %>
         <p>Nothing in this routine yet.</p>
       <% } else { %>
+        <% if (panel.items.length > 1) { %><p class="field__hint"><%= page.orderNote.text %> <a href="<%= page.orderNote.sourceUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Source: <%= page.orderNote.sourceName %> for the order of the steps (opens in a new tab)">Source: <%= page.orderNote.sourceName %></a></p><% } %>
         <ol class="steps">
           <% panel.items.forEach((item, index) => { %>
             <li class="step" style="--i: <%= index %>">
@@ -31,6 +32,7 @@
               <%- include('partials/product-icon', { category: item.mainCategory, art: item.id }) %>
               <div class="step__main">
                 <strong class="step__name"><%= item.name %></strong>
+                <% if (item.typeName) { %><span class="list__meta"><%= item.typeName %><% if (item.typeGuessed) { %> · Type guessed from the name. <a href="/products/<%= item.id %>/edit">Edit</a><% } %></span><% } %>
                 <% if (item.actives.length > 0) { %>
                   <ul class="chips" aria-label="Known actives in <%= item.name %>">
                     <% item.actives.forEach((active) => { %>

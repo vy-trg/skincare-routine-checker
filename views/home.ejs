@@ -64,6 +64,7 @@
             <input id="save-name" name="name" type="text" maxlength="100" autocomplete="off" aria-describedby="save-error">
             <p id="save-error" class="field__error" hidden></p>
           </div>
+          <%- include('partials/type-select', { id: 'save-type', selected: '', options: typeOptions }) %>
           <button type="submit" id="save-button" class="button">Save to My Products</button>
         </form>
       <% } else { %>
@@ -124,6 +125,7 @@
 
 <script type="application/json" id="actives-data"><%- JSON.stringify(actives).replace(/</g, '\\u003c') %></script>
 <script src="/analyse-helpers.js"></script>
+<script src="/product-types.js"></script>
 <script src="/home.js"></script>
 
 <%- include('partials/foot') %>

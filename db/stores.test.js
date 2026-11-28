@@ -34,9 +34,9 @@ test('products.list: filters by the user id it was given', async () => {
 
 test('products.add: stores the product under the given user id, as parameters', async () => {
   const pool = fakePool([{ rows: [{ id: 3, name: 'Serum' }], rowCount: 1 }]);
-  const row = await createProductStore(pool).add(7, { name: 'Serum', ingredients: 'Aqua, Retinol' });
+  const row = await createProductStore(pool).add(7, { name: 'Serum', ingredients: 'Aqua, Retinol', type: 'serum' });
   assert.deepEqual(row, { id: 3, name: 'Serum' });
-  assert.deepEqual(pool.calls[0].values, [7, 'Serum', 'Aqua, Retinol']);
+  assert.deepEqual(pool.calls[0].values, [7, 'Serum', 'Aqua, Retinol', 'serum']);
   assert.ok(!pool.calls[0].text.includes('Aqua'), 'user text must not be pasted into the SQL');
 });
 
@@ -167,4 +167,37 @@ test("routines.addItem with a position: another user's product is still 'not-fou
   const { pool, result } = await addAt(2, false);
   assert.equal(result, 'not-found');
   assert.equal(pool.calls.length, 1);
+});
+
+test('products.add: no type is stored as NULL, never as an empty string', async () => {
+  const pool = fakePool([{ rows: [{ id: 3, name: 'X' }], rowCount: 1 }]);
+  await createProductStore(pool).add(7, { name: 'X', ingredients: 'Aqua', type: '' });
+  assert.deepEqual(pool.calls[0].values, [7, 'X', 'Aqua', null]);
+});
+
+test('products.get: filters by id AND user id, null when there is no such row for this user', async () => {
+  const pool = fakePool([{ rows: [{ id: 5, name: 'A', ingredients_raw: 'Aqua', product_type: null }], rowCount: 1 }, { rows: [], rowCount: 0 }]);
+  const store = createProductStore(pool);
+  assert.equal((await store.get(7, 5)).id, 5);
+  assert.deepEqual(pool.calls[0].values, [5, 7]);
+  assert.match(pool.calls[0].text, /WHERE id = \$1 AND user_id = \$2/);
+  assert.equal(await store.get(7, 99), null);
+});
+
+test('products.update: UPDATE ... WHERE id AND user_id with every value as a parameter; null when it is not theirs', async () => {
+  const pool = fakePool([{ rows: [{ id: 5, name: 'New' }], rowCount: 1 }, { rows: [], rowCount: 0 }]);
+  const store = createProductStore(pool);
+  assert.deepEqual(await store.update(7, 5, { name: 'New', ingredients: 'Aqua, Retinol', type: 'serum' }), { id: 5, name: 'New' });
+  assert.deepEqual(pool.calls[0].values, [5, 7, 'New', 'Aqua, Retinol', 'serum']);
+  assert.match(pool.calls[0].text, /WHERE id = \$1 AND user_id = \$2/);
+  assert.ok(!pool.calls[0].text.includes('Retinol'), 'user text must not be pasted into the SQL');
+  assert.equal(await store.update(7, 99, { name: 'x', ingredients: 'Aqua', type: '' }), null);
+  assert.equal(pool.calls[1].values[4], null, 'no type is NULL');
+});
+
+test('routines.getProducts: also returns the product type, still joined on the same user', async () => {
+  const pool = fakePool([{ rows: [], rowCount: 0 }]);
+  await createRoutineStore(pool).getProducts(7, 'am');
+  assert.match(pool.calls[0].text, /p\.product_type/);
+  assert.match(pool.calls[0].text, /p\.user_id = r\.user_id/);
 });

@@ -57,7 +57,7 @@ test('save with fetch: valid -> 201 with the new id and name, saved for the user
     const res = await fetch(`${base}/products`, { ...form({ name: '  Night Serum ', ingredients: 'Aqua, Retinol', user_id: '1' }), headers: { ...json, 'Content-Type': 'application/x-www-form-urlencoded' } });
     assert.equal(res.status, 201);
     assert.deepEqual(await res.json(), { id: 12, name: 'Night Serum' });
-    assert.deepEqual(stores.added, [{ userId: 7, name: 'Night Serum', ingredients: 'Aqua, Retinol' }]);
+    assert.deepEqual(stores.added, [{ userId: 7, name: 'Night Serum', ingredients: 'Aqua, Retinol', type: '' }]);
   });
 });
 

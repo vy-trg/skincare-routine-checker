@@ -1,0 +1,31 @@
+<%- include('partials/head', { title, wide: true, navCurrent: 'products' }) %>
+
+<h1>Edit Product</h1>
+
+<form method="post" action="/products/<%= id %>" class="form" novalidate>
+  <%- include('partials/csrf') %>
+  <div class="field">
+    <label for="edit-name">Name</label>
+    <input id="edit-name" name="name" type="text" maxlength="100" autocomplete="off" value="<%= values.name || '' %>">
+    <% if (errors.name) { %><p class="field__error"><%= errors.name %></p><% } %>
+  </div>
+
+  <%- include('partials/type-select', { id: 'edit-type', selected: values.type || '', options: typeOptions, error: errors.type }) %>
+
+  <div class="field">
+    <label for="edit-ingredients">Ingredients</label>
+    <textarea id="edit-ingredients" name="ingredients" rows="8"><%= values.ingredients || '' %></textarea>
+    <p class="field__hint">Paste the list as printed on the label. Commas, semicolons and line breaks all work.</p>
+    <% if (errors.ingredients) { %><p class="field__error"><%= errors.ingredients %></p><% } %>
+  </div>
+
+  <div class="form__actions">
+    <button type="submit" class="button">Save Changes</button>
+    <a class="button button--quiet" href="/products">Cancel</a>
+  </div>
+</form>
+
+<script src="/product-types.js"></script>
+<script src="/products.js"></script>
+
+<%- include('partials/foot') %>
