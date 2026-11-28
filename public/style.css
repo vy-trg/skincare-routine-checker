@@ -100,6 +100,8 @@
   /* No known active, or a category this style sheet does not know: neutral grey */
   --cat-soothing-bg: var(--fam-gentle-bg);  --cat-soothing-fg: var(--fam-gentle-fg);  --cat-soothing-mark: var(--fam-gentle-mark);
   --cat-sunscreen-filter-bg: var(--fam-gentle-bg);  --cat-sunscreen-filter-fg: var(--fam-gentle-fg);  --cat-sunscreen-filter-mark: var(--fam-gentle-mark);
+  --cat-peptide-bg: var(--fam-gentle-bg);  --cat-peptide-fg: var(--fam-gentle-fg);  --cat-peptide-mark: var(--fam-gentle-mark);
+  --cat-plant-extract-bg: var(--fam-gentle-bg);  --cat-plant-extract-fg: var(--fam-gentle-fg);  --cat-plant-extract-mark: var(--fam-gentle-mark);
   --cat-none-bg: var(--hairline);  --cat-none-fg: var(--ink);  --cat-none-mark: var(--hairline);
 }
 
@@ -113,6 +115,8 @@
 [data-category="antioxidant"] { --c-bg: var(--cat-antioxidant-bg); --c-fg: var(--cat-antioxidant-fg); --c-mark: var(--cat-antioxidant-mark); }
 [data-category="brightening"] { --c-bg: var(--cat-brightening-bg); --c-fg: var(--cat-brightening-fg); --c-mark: var(--cat-brightening-mark); }
 [data-category="soothing"] { --c-bg: var(--cat-soothing-bg); --c-fg: var(--cat-soothing-fg); --c-mark: var(--cat-soothing-mark); }
+[data-category="peptide"] { --c-bg: var(--cat-peptide-bg); --c-fg: var(--cat-peptide-fg); --c-mark: var(--cat-peptide-mark); }
+[data-category="plant-extract"] { --c-bg: var(--cat-plant-extract-bg); --c-fg: var(--cat-plant-extract-fg); --c-mark: var(--cat-plant-extract-mark); }
 [data-category="sunscreen-filter"] { --c-bg: var(--cat-sunscreen-filter-bg); --c-fg: var(--cat-sunscreen-filter-fg); --c-mark: var(--cat-sunscreen-filter-mark); }
 [data-category="hydration-and-barrier"] { --c-bg: var(--cat-hydration-and-barrier-bg); --c-fg: var(--cat-hydration-and-barrier-fg); --c-mark: var(--cat-hydration-and-barrier-mark); }
 

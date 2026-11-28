@@ -344,5 +344,125 @@
     "sourceUrl": "https://dermnetnz.org/topics/topical-sunscreen-agents",
     "timing": "either",
     "priority": 2
+  },
+  {
+    "id": "glycerin",
+    "name": "Glycerin",
+    "inciAliases": ["Glycerin", "Glycerol"],
+    "category": "hydration-and-barrier",
+    "summary": "A humectant, a moisturiser ingredient that attracts and retains water.",
+    "sourceUrl": "https://dermnetnz.org/topics/emollients-and-moisturisers",
+    "timing": "either",
+    "priority": 1
+  },
+  {
+    "id": "petrolatum",
+    "name": "Petrolatum",
+    "inciAliases": ["Petrolatum"],
+    "category": "hydration-and-barrier",
+    "summary": "An occlusive, a moisturiser ingredient that forms a protective barrier to reduce water loss by evaporation.",
+    "sourceUrl": "https://dermnetnz.org/topics/emollients-and-moisturisers",
+    "timing": "either",
+    "priority": 2
+  },
+  {
+    "id": "titanium-dioxide",
+    "name": "Titanium dioxide",
+    "inciAliases": ["Titanium Dioxide"],
+    "category": "sunscreen-filter",
+    "summary": "A mineral sunscreen filter that absorbs ultraviolet light up to 400 nm.",
+    "sourceUrl": "https://dermnetnz.org/topics/topical-sunscreen-agents",
+    "timing": "either",
+    "priority": 1
+  },
+  {
+    "id": "shea-butter",
+    "name": "Shea butter",
+    "inciAliases": ["Butyrospermum Parkii Butter", "Shea Butter"],
+    "category": "soothing",
+    "summary": "Listed by DermNet among the anti-inflammatory ingredients in moisturisers.",
+    "sourceUrl": "https://dermnetnz.org/topics/emollients-and-moisturisers",
+    "timing": "either",
+    "priority": 2
+  },
+  {
+    "id": "aloe-vera",
+    "name": "Aloe vera",
+    "inciAliases": ["Aloe Barbadensis Leaf Juice", "Aloe Barbadensis Leaf Extract", "Aloe Vera"],
+    "category": "soothing",
+    "summary": "Listed by DermNet among the anti-inflammatory ingredients in moisturisers.",
+    "sourceUrl": "https://dermnetnz.org/topics/emollients-and-moisturisers",
+    "timing": "either",
+    "priority": 2
+  },
+  {
+    "id": "oatmeal",
+    "name": "Oatmeal",
+    "inciAliases": ["Colloidal Oatmeal", "Avena Sativa Kernel Flour", "Avena Sativa Meal"],
+    "category": "soothing",
+    "summary": "Listed by DermNet among the anti-pruritic (anti-itch) ingredients in moisturisers.",
+    "sourceUrl": "https://dermnetnz.org/topics/emollients-and-moisturisers",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "green-tea",
+    "name": "Green tea",
+    "inciAliases": ["Camellia Sinensis Leaf Extract"],
+    "category": "antioxidant",
+    "summary": "A review describes green tea polyphenols as effective against the harmful effects of oxidative stress in skin.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3390139/",
+    "timing": "either",
+    "priority": 2
+  },
+  {
+    "id": "resveratrol",
+    "name": "Resveratrol",
+    "inciAliases": ["Resveratrol"],
+    "category": "antioxidant",
+    "summary": "A review reports resveratrol as a potential compound to treat some skin disorders.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9261849/",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "tea-tree-oil",
+    "name": "Tea tree oil",
+    "inciAliases": ["Melaleuca Alternifolia Leaf Oil"],
+    "category": "acne",
+    "summary": "A review reports that tea tree oil has antibacterial, anti-inflammatory and antioxidant properties.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10295805/",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "madecassoside",
+    "name": "Madecassoside",
+    "inciAliases": ["Madecassoside"],
+    "category": "soothing",
+    "summary": "A lab study on skin cells reports that madecassoside promotes wound healing and reduces keratinocyte apoptosis.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12959213/",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "copper-tripeptide-1",
+    "name": "Copper tripeptide-1",
+    "inciAliases": ["Copper Tripeptide-1"],
+    "category": "peptide",
+    "summary": "A review states that GHK-Cu is effective for improving the signs of photoaging.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11830136/",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "bakuchiol",
+    "name": "Bakuchiol",
+    "inciAliases": ["Bakuchiol"],
+    "category": "plant-extract",
+    "summary": "A lab study compared bakuchiol with retinol and reported high antioxidant efficacy for bakuchiol.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9328396/",
+    "timing": "either",
+    "priority": 3
   }
 ]
