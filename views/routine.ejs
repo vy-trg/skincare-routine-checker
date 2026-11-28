@@ -115,6 +115,7 @@
     <form method="post" action="/routines/<%= page.period %>/items" class="toast__form">
       <%- include('partials/csrf') %>
       <input type="hidden" name="product_id" value="<%= toast.id %>">
+      <% if (toast.position) { %><input type="hidden" name="position" value="<%= toast.position %>"><% } %>
       <button type="submit" class="toast__undo">Undo</button>
     </form>
   </div>

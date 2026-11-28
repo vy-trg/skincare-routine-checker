@@ -25,7 +25,7 @@ function createRoutinesRouter({ routines, products }) {
       title: LABELS[period],
       period,
       page: buildRoutinePage({ period, rowsByPeriod: { am, pm }, allProducts }),
-      removed: removedToast(req.query.removed, allProducts, period === 'am' ? am : pm),
+      removed: removedToast(req.query.removed, allProducts, period === 'am' ? am : pm, req.query.at),
     });
   });
 
@@ -35,7 +35,8 @@ function createRoutinesRouter({ routines, products }) {
     const productId = parseId(req.body && req.body.product_id);
     if (productId === null) return notFound(res);
 
-    const result = await routines.addItem(req.user.id, period, productId);
+    // Only an undo sends a position (where the product was). Anything that is not a plain positive integer means "at the end".
+    const result = await routines.addItem(req.user.id, period, productId, parseId(req.body && req.body.position) ?? undefined);
     if (result === 'not-found') return notFound(res); // missing, or someone else's product
     res.redirect(`/routines/${period}`); // 'already' is fine too: adding twice changes nothing
   });
@@ -49,7 +50,8 @@ function createRoutinesRouter({ routines, products }) {
     const removed = await routines.removeItem(req.user.id, period, productId);
     if (!removed) return notFound(res);
     // The id only lets the page say "Removed <name>" with an Undo; the page checks it belongs to this user.
-    res.redirect(`/routines/${period}?removed=${productId}`);
+    const at = removed.position === null ? '' : `&at=${removed.position}`;
+    res.redirect(`/routines/${period}?removed=${productId}${at}`);
   });
 
   return router;

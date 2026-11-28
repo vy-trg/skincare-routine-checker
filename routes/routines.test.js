@@ -9,6 +9,7 @@ async function withServer(stores, run) {
   const app = express();
   app.set('view engine', 'ejs');
   app.set('views', path.join(__dirname, '..', 'views'));
+  app.use(express.urlencoded({ extended: false })); // like app.js
   app.use((req, res, next) => {
     req.user = { id: 7 };
     req.isAuthenticated = () => true;
@@ -27,7 +28,7 @@ async function withServer(stores, run) {
 
 const mine = [{ id: 3, name: 'Night Serum', ingredients_raw: 'Aqua, Retinol' }, { id: 4, name: 'Toner', ingredients_raw: 'Aqua' }];
 const stores = (inRoutine = []) => ({
-  routines: { getProducts: async () => inRoutine, removeItem: async (userId, period, id) => userId === 7 && id === 3 },
+  routines: { getProducts: async () => inRoutine, removeItem: async (userId, period, id) => (userId === 7 && id === 3 ? { position: 2 } : null) },
   products: { list: async (userId) => (userId === 7 ? mine : []) },
 });
 
@@ -35,7 +36,7 @@ test('removing a product redirects back with its id, so the page can say "Remove
   await withServer(stores(), async (base) => {
     const res = await fetch(`${base}/routines/pm/items/3/delete`, { method: 'POST', redirect: 'manual' });
     assert.equal(res.status, 302);
-    assert.equal(res.headers.get('location'), '/routines/pm?removed=3');
+    assert.equal(res.headers.get('location'), '/routines/pm?removed=3&at=2');
     assert.equal((await fetch(`${base}/routines/pm/items/99/delete`, { method: 'POST', redirect: 'manual' })).status, 404);
   });
 });
@@ -54,5 +55,27 @@ test('the page shows the toast for one of the user\'s own products that is out o
 test('no toast while the product is still in that routine', async () => {
   await withServer(stores([mine[0]]), async (base) => {
     assert.doesNotMatch(await (await fetch(`${base}/routines/pm?removed=3`)).text(), /class="toast"/);
+  });
+});
+
+test('undo: the position comes from the form and is passed on only when it is a plain positive integer', async () => {
+  const seen = [];
+  const withAdd = { ...stores(), routines: { ...stores().routines, addItem: async (userId, period, id, position) => { seen.push([userId, period, id, position]); return 'added'; } } };
+  await withServer(withAdd, async (base) => {
+    const post = (body) => fetch(`${base}/routines/pm/items`, { method: 'POST', redirect: 'manual', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+    assert.equal((await post('product_id=3&position=2')).headers.get('location'), '/routines/pm');
+    await post('product_id=3');
+    await post('product_id=3&position=0');
+    await post('product_id=3&position=abc');
+    await post('product_id=3&position=99999999999');
+  });
+  assert.deepEqual(seen, [[7, 'pm', 3, 2], [7, 'pm', 3, undefined], [7, 'pm', 3, undefined], [7, 'pm', 3, undefined], [7, 'pm', 3, undefined]]);
+});
+
+test('the toast form carries the original position, and the page reads it from ?at=', async () => {
+  await withServer(stores(), async (base) => {
+    const html = await (await fetch(`${base}/routines/pm?removed=3&at=2`)).text();
+    assert.match(html, /name="position" value="2"/);
+    assert.doesNotMatch(await (await fetch(`${base}/routines/pm?removed=3&at=junk`)).text(), /name="position"/);
   });
 });

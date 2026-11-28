@@ -765,6 +765,10 @@ mark {
 .toast__undo:active { transform: scale(0.97); }
 .toast__undo:focus-visible { outline-color: var(--white); outline-offset: 2px; }
 
+/* While the toast shows, the page keeps room under its last content: the toast's height plus 16px (public/routine.js
+   measures it; 6.5rem is the fallback for the moment before that, or without JavaScript) */
+body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
+
 @keyframes toast-in {
   from { opacity: 0; transform: translate(-50%, 8px); }
   to { opacity: 1; transform: translateX(-50%); }
