@@ -193,6 +193,7 @@ img { max-width: 100%; }
   text-decoration: none;
 }
 
+.masthead__amp { font-family: var(--sans); font-weight: 600; font-size: 0.62em; letter-spacing: 0; vertical-align: 0.12em; padding: 0 0.1em; }
 .masthead__star { width: 1.4rem; height: 1.4rem; transform: translateY(-0.15rem); }
 
 .masthead__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-5); font-size: 0.9375rem; }
@@ -209,6 +210,8 @@ img { max-width: 100%; }
 }
 
 .masthead__nav a:hover, .masthead__link:hover { box-shadow: inset 0 -2px 0 var(--orange); }
+/* The page you are on: bold with a thick bar (not colour alone) */
+.masthead__nav a[aria-current="page"] { font-weight: 600; box-shadow: inset 0 -3px 0 var(--orange); }
 .masthead__logout { margin: 0; }
 
 .page { max-width: 34rem; margin: 0 auto; padding: var(--space-6) var(--space-5) 4rem; }
@@ -384,14 +387,15 @@ summary { cursor: pointer; color: var(--muted); }
 
 @media (max-width: 40rem) {
   .hero { padding-left: var(--space-4); }
-  .hero__bottle { width: 3.4rem; }
+  /* The bottle goes below the paragraph, small, so it never sits on the text */
+  .hero__bottle { position: static; display: block; width: 2.8rem; margin: var(--space-3) 0 0 auto; transform: none; }
   .hero__star { width: 1.8rem; }
 }
 
 .analyse { display: grid; gap: var(--space-4); margin-top: var(--space-5); }
 .analyse__note { margin: 0; }
 
-@media (max-width: 56rem) {
+@media (max-width: 47.9375rem) {
   .home { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -513,8 +517,16 @@ mark {
 .known__item:last-child { border-bottom: 0; }
 .known__name { overflow-wrap: anywhere; }
 
-@media (max-width: 56rem) {
+.known__more { display: none; }
+.field__hint:empty { display: none; }
+
+/* Under 768px: no scroll box inside the page. The first 8 rows show, and "Show All" opens the rest. */
+@media (max-width: 47.9375rem) {
   .known { position: static; }
+  .known__list { max-height: none; overflow: visible; }
+  .known--js .known__list:not(.is-open):not(.is-filtering) .known__item:nth-child(n+9) { display: none; }
+  .known--js .known__more { display: block; width: 100%; margin-top: var(--space-3); }
+  .known--js .known__list.is-filtering ~ .known__more { display: none; }
 }
 
 /* Disclaimer (home page and every routine page): plain, in the normal font */
@@ -565,7 +577,8 @@ mark {
 .routine__title { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-3); }
 .routine__art { width: 2.4rem; height: auto; }
 
-.routine__subhead { margin: var(--space-6) 0 var(--space-3); font-size: 1.0625rem; }
+.routine__watch { margin: 0 0 var(--space-3); font-weight: 600; font-size: 0.9375rem; }
+.routine__subhead { margin: var(--space-6) 0 var(--space-3); font-size: 1.0625rem; scroll-margin-top: var(--space-5); }
 
 .steps { margin: 0 0 var(--space-4); padding: 0; list-style: none; border-top: 1.5px solid var(--ink); }
 
@@ -632,14 +645,15 @@ mark {
 .add label { margin: 0; font-weight: 600; font-size: 0.9375rem; }
 .add select { flex: 1 1 10rem; width: auto; padding: 0.4rem 0.7rem; border-radius: 999px; }
 
-/* A warning: sky blue, hand-cut corners, a triangle badge on the top edge, a handwritten title */
+/* A warning: white with an ink border (no colour that could read as a safety signal), hand-cut corners, a triangle
+   badge on the top edge, a handwritten title */
 .insight {
   position: relative;
   margin: var(--space-6) 0 var(--space-4);
   padding: var(--space-5) var(--space-5) var(--space-4);
   border: 1.5px solid var(--ink);
   border-radius: var(--blob);
-  background: var(--sky);
+  background: var(--white);
   animation: rise 220ms var(--ease-out) both;
   animation-delay: calc(min(var(--i, 0), 10) * 30ms);
 }
@@ -665,10 +679,10 @@ mark {
 
 .insight__title { margin: var(--space-2) 0 var(--space-2); font-size: 2.2rem; line-height: 1; }
 .insight .chips { margin: 0 0 var(--space-3); }
-.insight .chip { background: var(--white); color: var(--ink); border-color: var(--ink); }
+.insight .chip { background: var(--hairline); color: var(--ink); border-color: var(--ink); }
 .insight__reason { margin: 0 0 var(--space-2); }
-.insight__source { margin: 0 0 var(--space-3); font-size: 0.9375rem; }
-.insight__precaution { margin: 0; padding-top: var(--space-3); border-top: 1.5px dashed var(--ink); font-size: 0.875rem; }
+.insight__source { margin: 0; font-size: 0.9375rem; }
+.precaution { margin: var(--space-3) 0 0; font-size: 0.875rem; color: var(--muted); }
 
 /* No conflicts: the same shape, plain white with a thin ink border */
 .calm {
@@ -711,5 +725,47 @@ mark {
     scroll-behavior: auto !important;
   }
 
-  .button:active, .seg__item:active, .step__remove button:active { transform: none; }
+  .button:active, .seg__item:active, .step__remove button:active, .toast__undo:active { transform: none; }
+}
+
+/* The "Removed <product>" toast: dark, at the bottom of the screen, with Undo */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-4);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  transform: translateX(-50%);
+  animation: toast-in 200ms var(--ease-out) both;
+}
+
+.toast__text { margin: 0; overflow-wrap: anywhere; }
+.toast__form { margin: 0; }
+
+.toast__undo {
+  min-height: 2.75rem;
+  padding: 0.4rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font: 600 0.9375rem/1.2 var(--sans);
+  cursor: pointer;
+  transition: transform 100ms var(--ease-out);
+}
+
+.toast__undo:active { transform: scale(0.97); }
+.toast__undo:focus-visible { outline-color: var(--white); outline-offset: 2px; }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to { opacity: 1; transform: translateX(-50%); }
 }

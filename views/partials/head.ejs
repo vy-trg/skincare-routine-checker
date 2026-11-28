@@ -18,12 +18,13 @@
   </filter>
 </svg>
 <header class="masthead">
-  <a class="masthead__name" href="/">Tap &amp; Pat<img class="doodle masthead__star" src="/illustrations/star.svg" alt="" width="24" height="24"></a>
+  <a class="masthead__name" href="/" aria-label="Tap &amp; Pat"><span class="masthead__text">Tap <span class="masthead__amp">&amp;</span> Pat</span><img class="doodle masthead__star" src="/illustrations/star.svg" alt="" width="24" height="24"></a>
   <nav class="masthead__nav" aria-label="Main">
     <% if (typeof currentUser !== 'undefined' && currentUser) { %>
-      <a href="/products">Products</a>
-      <a href="/routines/am">Morning</a>
-      <a href="/routines/pm">Evening</a>
+      <%# navCurrent: which page the person is on ('products' or 'routines'), so its link is marked %>
+      <% const here = typeof navCurrent !== 'undefined' ? navCurrent : ''; %>
+      <a href="/products"<%- here === 'products' ? ' aria-current="page"' : '' %>>Products</a>
+      <a href="/routines/am"<%- here === 'routines' ? ' aria-current="page"' : '' %>>Routines</a>
       <form method="post" action="/logout" class="masthead__logout">
         <%- include('csrf') %>
         <button type="submit" class="masthead__link">Log Out</button>

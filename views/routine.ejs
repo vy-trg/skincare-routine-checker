@@ -1,9 +1,10 @@
-<%- include('partials/head', { title, wide: true, routine: true }) %>
+<%- include('partials/head', { title, wide: true, routine: true, navCurrent: 'routines' }) %>
 
 <div class="routine-head">
   <h1>Your Routines</h1>
 </div>
 
+<% const toast = typeof removed !== 'undefined' ? removed : null; %>
 <%# On narrow screens one routine is shown and these links switch between them (real pages, so they work
     without JavaScript). Above 1000px both routines are shown side by side and the links are hidden. %>
 <nav class="seg" aria-label="Routine">
@@ -16,6 +17,9 @@
   <% page.panels.forEach((panel) => { %>
     <section class="routine<%= panel.isCurrent ? ' routine--current' : '' %>" aria-labelledby="routine-<%= panel.period %>-title">
       <h2 class="routine__title" id="routine-<%= panel.period %>-title"><img class="doodle routine__art" src="/illustrations/<%= panel.period === 'am' ? 'sun' : 'moon' %>.svg" alt="" width="60" height="60"><%= panel.label %></h2>
+      <% if (panel.watch) { %>
+        <p class="routine__watch"><a href="<%= panel.watch.href %>"><%= panel.watch.text %></a></p>
+      <% } %>
 
       <% if (panel.items.length === 0) { %>
         <p>Nothing in this routine yet.</p>
@@ -55,7 +59,7 @@
               <option value="<%= product.id %>"><%= product.name %></option>
             <% }) %>
           </select>
-          <button type="submit" class="button button--small">Add</button>
+          <button type="submit" class="button button--small"><%= panel.addLabel %></button>
         </form>
       <% } else if (!panel.hasAnyProduct) { %>
         <p><a href="/products">Add a product</a> first, then you can put it in this routine.</p>
@@ -63,7 +67,7 @@
         <p class="field__hint">All your products are already in this routine.</p>
       <% } %>
 
-      <h3 class="routine__subhead">Conflicts</h3>
+      <h3 class="routine__subhead" id="conflicts-<%= panel.period %>">Conflicts</h3>
 
       <% if (panel.conflicts.status === 'conflicts') { %>
         <% panel.warnings.forEach((warning, index) => { %>
@@ -84,9 +88,9 @@
               <p class="insight__reason">Both are in the same product.</p>
             <% } %>
             <p class="insight__source"><a href="<%= warning.sourceUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Source: <%= warning.sourceName || 'link' %> for <%= warning.title %> (opens in a new tab)">Source: <%= warning.sourceName || 'link' %></a></p>
-            <p class="insight__precaution"><%= panel.precaution %></p>
           </article>
         <% }) %>
+        <p class="precaution"><%= panel.precaution %></p>
       <% } else if (panel.conflicts.status === 'clear') { %>
         <div class="calm">
           <h4 class="calm__title"><%= panel.conflicts.heading %></h4>
@@ -104,6 +108,20 @@
   <% }) %>
 </div>
 
+<% if (toast) { %>
+  <%# After a remove: says what happened and offers Undo (a normal POST with its own token, so it works without JavaScript) %>
+  <div class="toast" id="toast" role="status">
+    <p class="toast__text">Removed <%= toast.name %></p>
+    <form method="post" action="/routines/<%= page.period %>/items" class="toast__form">
+      <%- include('partials/csrf') %>
+      <input type="hidden" name="product_id" value="<%= toast.id %>">
+      <button type="submit" class="toast__undo">Undo</button>
+    </form>
+  </div>
+<% } %>
+
 <%- include('partials/disclaimer') %>
+
+<script src="/routine.js"></script>
 
 <%- include('partials/foot') %>

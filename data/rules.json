@@ -23,7 +23,7 @@
     "b": "retinoid",
     "severity": "caution",
     "scope": "same-routine",
-    "reason": "Salicylic acid and topical retinoids are often advised to be used at different times because DermNet lists topical retinoids among products not to combine with salicylic acid on the same area unless a doctor says so.",
+    "reason": "DermNet advises against using salicylic acid and topical retinoids on the same area unless a doctor recommends it.",
     "sourceUrl": "https://dermnetnz.org/topics/salicylic-acid"
   },
   {

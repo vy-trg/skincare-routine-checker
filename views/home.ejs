@@ -82,7 +82,7 @@
   </div>
 
   <aside class="home__side">
-    <section class="known" aria-labelledby="known-heading">
+    <section class="known" id="known" aria-labelledby="known-heading">
       <h2 id="known-heading">Known Actives</h2>
       <p class="field__hint">These are the <%= actives.length %> actives we can recognise today.</p>
 
@@ -90,7 +90,7 @@
         <label for="known-search">Search Known Actives</label>
         <input id="known-search" type="search" autocomplete="off" spellcheck="false" placeholder="Try &quot;retinol&quot; or &quot;acid&quot;">
       </div>
-      <p id="known-status" class="field__hint" aria-live="polite"><%= actives.length %> known actives</p>
+      <p id="known-status" class="field__hint" aria-live="polite"></p>
 
       <ul id="known-list" class="known__list" tabindex="0" aria-label="Known actives, scrollable list">
         <% actives.forEach((active) => { %>
@@ -100,6 +100,8 @@
           </li>
         <% }) %>
       </ul>
+      <%# Narrow screens: the first 8 rows, and this button shows the rest. JavaScript shows the button. %>
+      <button type="button" id="known-more" class="button button--quiet known__more" aria-expanded="false" aria-controls="known-list" hidden>Show All <%= actives.length %></button>
     </section>
   </aside>
 </div>

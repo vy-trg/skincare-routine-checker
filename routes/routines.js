@@ -2,7 +2,7 @@ const express = require('express');
 const requireLogin = require('../auth/require-login');
 const notFound = require('./not-found');
 const { parseId, parsePeriod } = require('../lib/products');
-const { LABELS, buildRoutinePage } = require('../lib/routine-page');
+const { LABELS, buildRoutinePage, removedToast } = require('../lib/routine-page');
 
 // stores.routines: createRoutineStore(pool); stores.products: createProductStore(pool).
 // A routine is never named by an id from the request: it is "this user's AM/PM routine".
@@ -25,6 +25,7 @@ function createRoutinesRouter({ routines, products }) {
       title: LABELS[period],
       period,
       page: buildRoutinePage({ period, rowsByPeriod: { am, pm }, allProducts }),
+      removed: removedToast(req.query.removed, allProducts, period === 'am' ? am : pm),
     });
   });
 
@@ -47,7 +48,8 @@ function createRoutinesRouter({ routines, products }) {
 
     const removed = await routines.removeItem(req.user.id, period, productId);
     if (!removed) return notFound(res);
-    res.redirect(`/routines/${period}`);
+    // The id only lets the page say "Removed <name>" with an Undo; the page checks it belongs to this user.
+    res.redirect(`/routines/${period}?removed=${productId}`);
   });
 
   return router;

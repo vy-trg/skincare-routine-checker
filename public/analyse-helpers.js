@@ -92,16 +92,15 @@
     });
   }
 
-  // "Showing 3 of 28 known actives" / "No known actives match "xyz"." (the page shows it under the search box)
+  // Shown under the search box only while filtering: "3 of 28", or "No known actives match "xyz"." Nothing otherwise
+  // (the panel's intro already says how many actives we know).
   function filterStatus(shown, total, query) {
     var typed = typeof query === 'string' ? query.trim() : '';
-    if (shown === 0 && typed !== '') {
+    if (typed === '') return '';
+    if (shown === 0) {
       return 'No known actives match "' + typed + '". Try a shorter name, such as "retin" or "acid".';
     }
-    if (typed === '' || shown === total) {
-      return total + ' known actives';
-    }
-    return 'Showing ' + shown + ' of ' + total + ' known actives';
+    return shown + ' of ' + total;
   }
 
   function resultsSummary(count) {

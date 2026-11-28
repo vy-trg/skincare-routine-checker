@@ -314,7 +314,22 @@
         rows[id].hidden = !shown[id];
       });
       knownStatus.textContent = H.filterStatus(matches.length, knownActives.length, search.value);
+      // While filtering, every match is shown (the 8-row limit on narrow screens is for the full list only)
+      knownList.classList.toggle('is-filtering', search.value.trim() !== '');
       knownList.scrollTop = 0;
     });
+
+    // Narrow screens: 8 rows until "Show All". The classes only act below 768px (style.css).
+    var more = document.getElementById('known-more');
+    var panel = document.getElementById('known');
+    if (more && panel) {
+      panel.classList.add('known--js');
+      more.hidden = false;
+      more.addEventListener('click', function () {
+        var open = knownList.classList.toggle('is-open');
+        more.setAttribute('aria-expanded', open ? 'true' : 'false');
+        more.textContent = open ? 'Show Fewer' : 'Show All ' + knownActives.length;
+      });
+    }
   }
 })();
