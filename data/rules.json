@@ -5,7 +5,7 @@
     "b": "retinoid",
     "severity": "caution",
     "scope": "same-routine",
-    "reason": "The source says exfoliating while using prescription retinoids or retinol may worsen dryness or cause breakouts, and it describes chemical exfoliants as alpha and beta hydroxy acids, so these are often advised to be used at different times.",
+    "reason": "Exfoliating while using a retinoid may worsen dryness or cause breakouts, so these are often used at different times.",
     "sourceUrl": "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/safely-exfoliate-at-home"
   },
   {
@@ -14,7 +14,7 @@
     "b": "benzoyl-peroxide",
     "severity": "caution",
     "scope": "same-routine",
-    "reason": "The source says exfoliating while using benzoyl peroxide may worsen dryness or cause breakouts, and it describes chemical exfoliants as alpha and beta hydroxy acids, so these are often advised to be used at different times.",
+    "reason": "Exfoliating while using benzoyl peroxide may worsen dryness or cause breakouts, so these are often used at different times.",
     "sourceUrl": "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/safely-exfoliate-at-home"
   },
   {
@@ -23,7 +23,7 @@
     "b": "retinoid",
     "severity": "caution",
     "scope": "same-routine",
-    "reason": "Salicylic acid and topical retinoids are often advised to be used at different times because DermNet lists topical retinoids among products not to combine with salicylic acid on the same area unless a doctor says so.",
+    "reason": "DermNet advises against using salicylic acid and topical retinoids on the same area unless a doctor recommends it.",
     "sourceUrl": "https://dermnetnz.org/topics/salicylic-acid"
   },
   {

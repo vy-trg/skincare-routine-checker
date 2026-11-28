@@ -2,9 +2,7 @@ const express = require('express');
 const requireLogin = require('../auth/require-login');
 const notFound = require('./not-found');
 const { parseId, parsePeriod } = require('../lib/products');
-const { summarizeRoutine } = require('../lib/routine-summary');
-
-const LABELS = { am: 'Morning routine', pm: 'Evening routine' };
+const { LABELS, buildRoutinePage, removedToast } = require('../lib/routine-page');
 
 // stores.routines: createRoutineStore(pool); stores.products: createProductStore(pool).
 // A routine is never named by an id from the request: it is "this user's AM/PM routine".
@@ -16,25 +14,18 @@ function createRoutinesRouter({ routines, products }) {
     const period = parsePeriod(req.params.period);
     if (period === null) return next(); // unknown period: falls through to the normal 404
 
-    const [inRoutine, allProducts] = await Promise.all([
-      routines.getProducts(req.user.id, period),
+    // Both routines are read: wide screens show AM and PM side by side. Every query is for this user only.
+    const [am, pm, allProducts] = await Promise.all([
+      routines.getProducts(req.user.id, 'am'),
+      routines.getProducts(req.user.id, 'pm'),
       products.list(req.user.id),
     ]);
-    const usedIds = new Set(inRoutine.map((row) => row.id));
-    const available = allProducts.filter((row) => !usedIds.has(row.id));
-    const summary = summarizeRoutine(inRoutine);
 
     res.render('routine', {
       title: LABELS[period],
       period,
-      label: LABELS[period],
-      otherPeriod: period === 'am' ? 'pm' : 'am',
-      otherLabel: period === 'am' ? LABELS.pm : LABELS.am,
-      items: inRoutine.map((row) => ({ id: row.id, name: row.name })),
-      available: available.map((row) => ({ id: row.id, name: row.name })),
-      hasAnyProduct: allProducts.length > 0,
-      actives: summary.actives,
-      warnings: summary.warnings,
+      page: buildRoutinePage({ period, rowsByPeriod: { am, pm }, allProducts }),
+      removed: removedToast(req.query.removed, allProducts, period === 'am' ? am : pm, req.query.at),
     });
   });
 
@@ -44,7 +35,8 @@ function createRoutinesRouter({ routines, products }) {
     const productId = parseId(req.body && req.body.product_id);
     if (productId === null) return notFound(res);
 
-    const result = await routines.addItem(req.user.id, period, productId);
+    // Only an undo sends a position (where the product was). Anything that is not a plain positive integer means "at the end".
+    const result = await routines.addItem(req.user.id, period, productId, parseId(req.body && req.body.position) ?? undefined);
     if (result === 'not-found') return notFound(res); // missing, or someone else's product
     res.redirect(`/routines/${period}`); // 'already' is fine too: adding twice changes nothing
   });
@@ -57,7 +49,9 @@ function createRoutinesRouter({ routines, products }) {
 
     const removed = await routines.removeItem(req.user.id, period, productId);
     if (!removed) return notFound(res);
-    res.redirect(`/routines/${period}`);
+    // The id only lets the page say "Removed <name>" with an Undo; the page checks it belongs to this user.
+    const at = removed.position === null ? '' : `&at=${removed.position}`;
+    res.redirect(`/routines/${period}?removed=${productId}${at}`);
   });
 
   return router;

@@ -100,13 +100,14 @@ test("routines.addItem: a product that is already in the routine gives 'already'
 });
 
 test('routines.removeItem: scoped by user and period, true only when a row went', async () => {
-  const gone = fakePool([{ rows: [], rowCount: 1 }]);
-  assert.equal(await createRoutineStore(gone).removeItem(7, 'am', 5), true);
+  const gone = fakePool([{ rows: [{ position: 3 }], rowCount: 1 }]);
+  assert.deepEqual(await createRoutineStore(gone).removeItem(7, 'am', 5), { position: 3 });
+  assert.match(compact(gone.calls[0].text), /RETURNING ri\.position/);
   assert.match(compact(gone.calls[0].text), /r\.user_id = \$1/);
   assert.deepEqual(gone.calls[0].values, [7, 'am', 5]);
 
   const none = fakePool([{ rows: [], rowCount: 0 }]);
-  assert.equal(await createRoutineStore(none).removeItem(7, 'am', 5), false);
+  assert.equal(await createRoutineStore(none).removeItem(7, 'am', 5), null);
 });
 
 test('routines: every query is scoped by user_id and no id is pasted into the SQL', async () => {
@@ -115,7 +116,7 @@ test('routines: every query is scoped by user_id and no id is pasted into the SQ
     { rows: [{ id: 5 }], rowCount: 1 }, // addItem: ownership check
     { rows: [{ id: 11 }], rowCount: 1 }, // addItem: routine upsert
     { rows: [], rowCount: 1 }, // addItem: insert item
-    { rows: [], rowCount: 1 }, // removeItem
+    { rows: [{ position: 1 }], rowCount: 1 }, // removeItem
   ]);
   const store = createRoutineStore(pool);
   await store.getProducts(123456, 'am');
@@ -129,4 +130,41 @@ test('routines: every query is scoped by user_id and no id is pasted into the SQ
     if (index !== 3) assert.match(call.text, /user_id/, `query ${index}`);
     assert.ok(!/123456|987654/.test(call.text), `query ${index}: values must be parameters`);
   });
+});
+
+// ---- Undo: putting a removed product back where it was ----
+
+const addAt = async (position, owned = true) => {
+  const pool = fakePool([
+    { rows: owned ? [{ id: 5 }] : [], rowCount: owned ? 1 : 0 },
+    { rows: [{ id: 11 }], rowCount: 1 },
+    { rows: [], rowCount: 1 },
+  ]);
+  const result = await createRoutineStore(pool).addItem(7, 'pm', 5, position);
+  return { pool, result };
+};
+
+test('routines.addItem with a position: one statement shifts the later items and inserts at that place', async () => {
+  const { pool, result } = await addAt(2);
+  assert.equal(result, 'added');
+  const call = pool.calls[2];
+  assert.deepEqual(call.values, [11, 5, 2]); // the user's own routine id, the product, the position: all parameters
+  const text = compact(call.text);
+  assert.match(text, /^WITH shifted AS \( UPDATE routine_items SET position = position \+ 1 WHERE routine_id = \$1::int AND position >= \$3::int/);
+  assert.match(text, /NOT EXISTS \(SELECT 1 FROM routine_items WHERE routine_id = \$1::int AND product_id = \$2::int\)/);
+  assert.match(text, /VALUES \(\$1::int, \$2::int, \$3::int\) ON CONFLICT \(routine_id, product_id\) DO NOTHING/);
+});
+
+test('routines.addItem: a missing or invalid position means the end of the routine', async () => {
+  for (const bad of [undefined, null, 0, -1, 1.5, '2', NaN, 2147483648, {}]) {
+    const { pool } = await addAt(bad);
+    assert.deepEqual(pool.calls[2].values, [11, 5], String(bad));
+    assert.match(compact(pool.calls[2].text), /COALESCE\(MAX\(position\), 0\) \+ 1/);
+  }
+});
+
+test("routines.addItem with a position: another user's product is still 'not-found' and nothing is written", async () => {
+  const { pool, result } = await addAt(2, false);
+  assert.equal(result, 'not-found');
+  assert.equal(pool.calls.length, 1);
 });

@@ -4,16 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= title %> · Skincare routine checker</title>
+  <link rel="preload" href="/fonts/inter-tight/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/reenie-beanie/reenie-beanie-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<%# One crayon filter for the drawings: rough, slightly wobbly edges. Static (no animation). It is used only by
+    the .doodle class on illustration images, never on text. %>
+<svg class="crayon-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
 <header class="masthead">
-  <a class="masthead__name" href="/">Skincare routine checker</a>
+  <a class="masthead__name" href="/" aria-label="Tap &amp; Pat"><span class="masthead__text">Tap <svg class="masthead__amp" viewBox="0 0 28 30" aria-hidden="true" focusable="false"><path d="M23.5 27.5C17 21 8.5 13 8.5 7.5C8.5 3.6 11 2 13.6 2C16.4 2 18.3 4 17.8 7C16.7 12.6 4.2 15 4.2 21.4C4.2 26 8 28.4 12.2 28.4C17.2 28.4 21.2 24.4 23.4 18.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Pat</span><img class="doodle masthead__star" src="/illustrations/star.svg" alt="" width="24" height="24"></a>
   <nav class="masthead__nav" aria-label="Main">
     <% if (typeof currentUser !== 'undefined' && currentUser) { %>
-      <a href="/products">Products</a>
-      <a href="/routines/am">Morning</a>
-      <a href="/routines/pm">Evening</a>
+      <%# navCurrent: which page the person is on ('products' or 'routines'), so its link is marked %>
+      <% const here = typeof navCurrent !== 'undefined' ? navCurrent : ''; %>
+      <a href="/products"<%- here === 'products' ? ' aria-current="page"' : '' %>>Products</a>
+      <a href="/routines/am"<%- here === 'routines' ? ' aria-current="page"' : '' %>>Routines</a>
       <form method="post" action="/logout" class="masthead__logout">
         <%- include('csrf') %>
         <button type="submit" class="masthead__link">Log Out</button>
@@ -24,4 +35,4 @@
     <% } %>
   </nav>
 </header>
-<main class="page<%= typeof wide !== 'undefined' && wide ? ' page--wide' : '' %><%= typeof home !== 'undefined' && home ? ' page--home' : '' %>">
+<main class="page<%= typeof wide !== 'undefined' && wide ? ' page--wide' : '' %><%= typeof home !== 'undefined' && home ? ' page--home' : '' %><%= typeof routine !== 'undefined' && routine ? ' page--routine' : '' %>">
