@@ -304,3 +304,20 @@ test('routines.getProducts also reads the days of each row', async () => {
   await createRoutineStore(pool).getProducts(7, 'am');
   assert.match(compact(pool.calls[0].text), /ri\.position, ri\.days FROM/);
 });
+
+test('routines.moveItem: one statement, scoped by user and period, ownership through the products join', async () => {
+  const pool = fakePool([{ rows: [{ position: 2, days: 21, inserted: 1 }], rowCount: 1 }]);
+  assert.deepEqual(await createRoutineStore(pool).moveItem(7, 'am', 'pm', 5), { position: 2, days: 21, kept: false });
+  assert.equal(pool.calls.length, 1, 'one statement: never in neither routine');
+  const text = compact(pool.calls[0].text);
+  assert.match(text, /DELETE FROM routine_items ri USING routines r, products p WHERE ri\.routine_id = r\.id AND r\.user_id = \$1 AND r\.period = \$2 AND ri\.product_id = \$3 AND p\.id = ri\.product_id AND p\.user_id = r\.user_id/);
+  assert.match(text, /ON CONFLICT \(routine_id, product_id\) DO NOTHING/);
+  assert.deepEqual(pool.calls[0].values, [7, 'am', 5, 'pm']);
+});
+
+test('routines.moveItem: already in the other routine means kept (the other days stay); not in this routine is null', async () => {
+  const kept = fakePool([{ rows: [{ position: 1, days: 127, inserted: 0 }], rowCount: 1 }]);
+  assert.deepEqual(await createRoutineStore(kept).moveItem(7, 'pm', 'am', 5), { position: 1, days: 127, kept: true });
+  assert.match(compact(kept.calls[0].text), /ON CONFLICT \(routine_id, product_id\) DO NOTHING/, 'never overwrites the other routine\'s days');
+  assert.equal(await createRoutineStore(fakePool([{ rows: [], rowCount: 0 }])).moveItem(7, 'am', 'pm', 99), null);
+});

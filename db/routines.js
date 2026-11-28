@@ -93,6 +93,38 @@ function createRoutineStore(pool) {
       return { position: Number.isInteger(position) ? position : null, days: isValidMask(days) ? days : null };
     },
 
+    // Moves a product from one of the user's routines to the other in ONE statement, so it is never in neither.
+    // It goes to the end of the other routine with the days it had here. If it is already in the other routine
+    // it is only removed here and the other routine's days stay as they are (`kept: true`).
+    // null when the product is not in this user's `from` routine (missing id and someone else's id look the same).
+    async moveItem(userId, from, to, productId) {
+      const result = await pool.query(
+        `WITH src AS (
+           DELETE FROM routine_items ri
+            USING routines r, products p
+            WHERE ri.routine_id = r.id AND r.user_id = $1 AND r.period = $2 AND ri.product_id = $3
+              AND p.id = ri.product_id AND p.user_id = r.user_id
+           RETURNING ri.position, ri.days
+         ), dst AS (
+           INSERT INTO routines (user_id, period)
+           SELECT $1::int, $4::text WHERE EXISTS (SELECT 1 FROM src)
+           ON CONFLICT (user_id, period) DO UPDATE SET period = EXCLUDED.period
+           RETURNING id
+         ), ins AS (
+           INSERT INTO routine_items (routine_id, product_id, position, days)
+           SELECT dst.id, $3::int, COALESCE((SELECT MAX(position) FROM routine_items WHERE routine_id = dst.id), 0) + 1, src.days
+             FROM dst, src
+           ON CONFLICT (routine_id, product_id) DO NOTHING
+           RETURNING 1
+         )
+         SELECT src.position, src.days, (SELECT COUNT(*) FROM ins)::int AS inserted FROM src`,
+        [userId, from, productId, to],
+      );
+      if (result.rowCount === 0 || !result.rows[0]) return null;
+      const { position, days, inserted } = result.rows[0];
+      return { position: Number.isInteger(position) ? position : null, days: isValidMask(days) ? days : null, kept: inserted === 0 };
+    },
+
     // Saves the days of one product in the user's routine. false when it is not in this user's routine
     // (missing id and someone else's id look the same). `mask` must already be valid (see lib/schedule.js).
     async setDays(userId, period, productId, mask) {
