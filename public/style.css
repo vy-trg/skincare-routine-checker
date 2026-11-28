@@ -78,13 +78,13 @@
    always carries its text.
      gentle (blue):      brightening, hydration and barrier, antioxidant, vitamin C
      treatment (orange): exfoliants (AHA, PHA, BHA), retinoids, benzoyl peroxide, acne
-   bg = chip background, fg = text on chip and on the marker (>= 4.5:1), mark = the marker stroke on the pasted list.
+   bg = chip background, fg = text on chip (>= 4.5:1), mark = the underline under a known active in the pasted list.
    Each category points at its tone; a new category in data/actives.json needs its three --cat-<id>-*
    variables and a [data-category] rule below (lib/category-colours.test.js fails otherwise).
    ------------------------------------------------------------------ */
 :root {
   --fam-gentle-bg: var(--sky-tint);          --fam-gentle-fg: var(--ink);          --fam-gentle-mark: var(--sky);
-  --fam-treatment-bg: var(--orange-tint-2);  --fam-treatment-fg: var(--ink);       --fam-treatment-mark: var(--orange-tint);
+  --fam-treatment-bg: var(--orange-tint-2);  --fam-treatment-fg: var(--ink);       --fam-treatment-mark: var(--orange);
 
   --cat-aha-bg: var(--fam-treatment-bg);  --cat-aha-fg: var(--fam-treatment-fg);  --cat-aha-mark: var(--fam-treatment-mark);
   --cat-pha-bg: var(--fam-treatment-bg);  --cat-pha-fg: var(--fam-treatment-fg);  --cat-pha-mark: var(--fam-treatment-mark);
@@ -229,7 +229,6 @@ img { max-width: 100%; }
   margin: 0;
   font-size: 1.7rem;
   line-height: 1.05;
-  transform: rotate(-2deg);
 }
 
 /* ------------------------------------------------------------------
@@ -413,19 +412,24 @@ summary { cursor: pointer; color: var(--muted); }
   overflow: auto;
   border: 1.5px solid var(--ink);
   border-radius: var(--blob);
+  color: var(--muted);
   line-height: 2;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
   animation: rise 200ms var(--ease-out) both;
 }
 
+/* Known actives: ink, a little heavier, with a 3px underline in the family colour (blue or orange).
+   Only the name is styled, never the commas or spaces around it. Everything else is muted grey. */
 mark {
-  padding: 0 0.08em;
-  border-radius: 0.25em;
-  background: linear-gradient(transparent 36%, var(--c-mark, var(--sky-tint)) 36% 90%, transparent 90%);
+  background: none;
   color: var(--ink);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--c-mark, var(--sky));
+  text-decoration-thickness: 3px;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 4px;
 }
 
 .active-list { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--ink); }
