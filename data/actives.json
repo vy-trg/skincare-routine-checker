@@ -398,7 +398,7 @@
   {
     "id": "oatmeal",
     "name": "Oatmeal",
-    "inciAliases": ["Colloidal Oatmeal", "Avena Sativa Kernel Flour", "Avena Sativa Meal"],
+    "inciAliases": ["Colloidal Oatmeal", "Avena Sativa Kernel Flour"],
     "category": "soothing",
     "summary": "Listed by DermNet among the anti-pruritic (anti-itch) ingredients in moisturisers.",
     "sourceUrl": "https://dermnetnz.org/topics/emollients-and-moisturisers",
@@ -452,16 +452,6 @@
     "category": "peptide",
     "summary": "A review states that GHK-Cu is effective for improving the signs of photoaging.",
     "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11830136/",
-    "timing": "either",
-    "priority": 3
-  },
-  {
-    "id": "bakuchiol",
-    "name": "Bakuchiol",
-    "inciAliases": ["Bakuchiol"],
-    "category": "plant-extract",
-    "summary": "A lab study compared bakuchiol with retinol and reported high antioxidant efficacy for bakuchiol.",
-    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9328396/",
     "timing": "either",
     "priority": 3
   }
