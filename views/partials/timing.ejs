@@ -1,0 +1,6 @@
+<%# The suggested time of one product with its reasons. Needs: info (from lib/product-info.js), name. %>
+<p class="timing"><span class="timing__label<%= info.timing.suggestions.length === 0 ? ' timing__label--none' : '' %>"><%= info.timing.label %></span></p>
+<% info.timing.suggestions.forEach((s) => { %>
+  <p class="timing__reason"><%= s.text %> <a href="<%= s.sourceUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Source: <%= s.sourceName || 'link' %> for the suggested time of <%= name %> (opens in a new tab)">Source: <%= s.sourceName || 'link' %></a></p>
+<% }) %>
+<% if (info.timing.note) { %><p class="timing__reason"><%= info.timing.note %></p><% } %>

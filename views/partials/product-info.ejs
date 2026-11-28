@@ -1,9 +1,5 @@
-<%# The time suggestion and the "What's Inside?" disclosure of one product. Needs: info (from lib/product-info.js), name. %>
-<p class="timing"><span class="timing__label"><%= info.timing.label %></span></p>
-<% info.timing.suggestions.forEach((s) => { %>
-  <p class="timing__reason"><%= s.text %> <a href="<%= s.sourceUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Source: <%= s.sourceName || 'link' %> for the suggested time of <%= name %> (opens in a new tab)">Source: <%= s.sourceName || 'link' %></a></p>
-<% }) %>
-<% if (info.timing.note) { %><p class="timing__reason"><%= info.timing.note %></p><% } %>
+<%# The suggested time and the "What's Inside?" disclosure of one product: the known actives first, then the full list. Needs: info, name. %>
+<%- include('timing', { info, name }) %>
 <details class="inside">
   <summary>What's Inside?</summary>
   <% if (info.actives.length === 0) { %>
@@ -18,5 +14,9 @@
         </li>
       <% }) %>
     </ul>
+  <% } %>
+  <% if (info.ingredients) { %>
+    <h4 class="inside__sub">Ingredients</h4>
+    <p class="ingredients"><%= info.ingredients %></p>
   <% } %>
 </details>

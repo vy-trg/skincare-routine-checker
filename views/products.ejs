@@ -32,10 +32,6 @@
             </ul>
           <% } %>
           <%- include('partials/product-info', { info: product.info, name: product.name }) %>
-          <details>
-            <summary>Ingredients</summary>
-            <p class="ingredients"><%= product.ingredients %></p>
-          </details>
         </div>
         <form method="post" action="/products/<%= product.id %>/delete">
           <%- include('partials/csrf') %>
