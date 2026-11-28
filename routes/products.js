@@ -2,8 +2,8 @@ const express = require('express');
 const requireLogin = require('../auth/require-login');
 const notFound = require('./not-found');
 const defaultActives = require('../data/actives.json');
-const { findActives } = require('../lib/ingredients');
 const { parseId, validateProduct } = require('../lib/products');
+const { describeProduct } = require('../lib/product-info');
 
 // store: createProductStore(pool) from db/products.js.
 // The user id always comes from req.user.id. Nothing from the request body or URL names a user.
@@ -21,7 +21,7 @@ function createProductsRouter(store, actives = defaultActives) {
       id: row.id,
       name: row.name,
       ingredients: row.ingredients_raw,
-      actives: findActives(row.ingredients_raw, actives).map((active) => active.name),
+      info: describeProduct(row.ingredients_raw, actives),
     }));
     res.status(status).render('products', {
       title: 'My Products', products, errors, values, saved: savedRow ? { name: savedRow.name } : null,

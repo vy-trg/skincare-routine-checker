@@ -1,0 +1,22 @@
+<%# The suggested time and the "What's Inside?" disclosure of one product: the known actives first, then the full list. Needs: info, name. %>
+<%- include('timing', { info, name }) %>
+<details class="inside">
+  <summary>What's Inside?</summary>
+  <% if (info.actives.length === 0) { %>
+    <p class="inside__none">No known actives found in this product.</p>
+  <% } else { %>
+    <ul class="inside__list">
+      <% info.actives.forEach((active) => { %>
+        <li class="inside__item">
+          <p class="inside__head"><strong><%= active.name %></strong> <%- include('chip', { text: active.categoryName, category: active.category }) %></p>
+          <p class="inside__summary"><%= active.summary %></p>
+          <% if (/^https:\/\//.test(active.sourceUrl)) { %><p class="inside__source"><a href="<%= active.sourceUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Source: <%= active.sourceName %> for <%= active.name %> (opens in a new tab)">Source: <%= active.sourceName %></a></p><% } %>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+  <% if (info.ingredients) { %>
+    <h4 class="inside__sub">Ingredients</h4>
+    <p class="ingredients"><%= info.ingredients %></p>
+  <% } %>
+</details>

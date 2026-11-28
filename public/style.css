@@ -222,7 +222,7 @@ img { max-width: 100%; }
 .page { max-width: 34rem; margin: 0 auto; padding: var(--space-6) var(--space-5) 4rem; }
 .page--wide { max-width: 46rem; }
 .page--home { max-width: 70rem; }
-.page--routine { max-width: 76rem; }
+.page--routine { max-width: 48rem; }
 
 @media (max-width: 40rem) {
   .page { padding-top: var(--space-5); }
@@ -346,6 +346,38 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offs
 details { margin-top: var(--space-2); font-size: 0.9375rem; }
 summary { cursor: pointer; color: var(--muted); }
 .ingredients { white-space: pre-wrap; }
+/* Products: an icon, then the name, chips, suggested time and the disclosures */
+.product { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto; align-items: start; animation-delay: calc(min(var(--i, 0), 10) * 30ms); }
+.product[hidden] { display: none; }
+.products__search { max-width: 24rem; margin-bottom: var(--space-2); }
+.empty { max-width: 32rem; margin: var(--space-4) 0 var(--space-6); padding: var(--space-5); border: 2px dashed var(--ink); border-radius: 1.5rem; }
+.empty p { margin: 0 0 var(--space-2); }
+.empty p:last-child { margin-bottom: 0; }
+.empty__title { font-weight: 700; font-size: 1.125rem; }
+
+/* The suggested time of a product and its reason: plain text, never a colour signal */
+.timing { margin: var(--space-2) 0 0; font-size: 0.9375rem; }
+.timing__label { font-weight: 600; text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+/* No Set Time is not a suggestion: plain muted text, no orange underline */
+.timing__label--none { font-weight: 400; color: var(--muted); text-decoration: none; }
+
+/* "Suggested for this routine": products that are not in it yet and whose suggestion fits */
+.suggested { margin: 0 0 var(--space-4); padding: 0; list-style: none; }
+.suggested__item { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--hairline); }
+.suggested__item > div { min-width: 0; overflow-wrap: anywhere; }
+.suggested__item form { margin: 0; }
+.timing__reason { margin: var(--space-1) 0 0; font-size: 0.875rem; color: var(--muted); }
+.timing__reason a { color: var(--ink); }
+
+/* "What's Inside?": the same sentences as the home page, one active after the other */
+.inside summary { padding: 0.7rem 0; color: var(--ink); font-weight: 600; }
+.inside__list { margin: 0 0 var(--space-2); padding: 0; list-style: none; }
+.inside__item { padding: var(--space-3) 0; border-top: 1px solid var(--hairline); }
+.inside__item p { margin: 0 0 var(--space-1); }
+.inside__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+.inside__source { font-size: 0.9375rem; }
+.inside__sub { margin: var(--space-3) 0 var(--space-1); font-size: 0.9375rem; font-weight: 600; }
+.inside__none { margin: 0 0 var(--space-2); color: var(--muted); }
 .form--inline { grid-template-columns: 1fr auto; align-items: end; }
 
 /* ------------------------------------------------------------------
@@ -394,8 +426,10 @@ summary { cursor: pointer; color: var(--muted); }
 
 @media (max-width: 40rem) {
   .hero__text { margin-left: var(--space-3); padding: 2.75rem 2.5rem; }
-  /* The bottle goes below the paragraph, small, so it never sits on the text */
-  .hero__bottle { position: static; display: block; width: 2.8rem; margin: var(--space-3) 0 0 auto; transform: none; }
+  /* The bottle is small and sits at the corner, away from the text */
+  /* The bottle overlaps the bottom-right edge of the blob instead of sitting alone below it */
+  .hero { padding-bottom: var(--space-4); }
+  .hero__bottle { right: var(--space-1); bottom: 0; width: 2.8rem; }
   .hero__star { width: 1.8rem; }
 }
 
@@ -541,9 +575,6 @@ mark {
   .known--js .known__list.is-filtering ~ .known__more { display: none; }
 }
 
-/* Footer line on every page */
-.site-footer { margin: var(--space-6) auto 0; padding: var(--space-5) var(--space-4); max-width: 44rem; text-align: center; font-size: 0.875rem; color: var(--muted); }
-.site-footer p { margin: 0; }
 
 /* Full disclaimer (after home page results, next to the routine conflicts, on Help): plain, in the normal font */
 .disclaimer {
@@ -604,7 +635,7 @@ mark {
   display: grid;
   grid-template-columns: 2rem 3.4rem minmax(0, 1fr) auto;
   gap: var(--space-3);
-  align-items: center;
+  align-items: start;
   padding: var(--space-4) 0;
   border-bottom: 1px solid var(--hairline);
   animation: rise 220ms var(--ease-out) both;
@@ -722,12 +753,6 @@ mark {
   .product-icon { width: 2.8rem; height: 2.8rem; }
   .product-icon .doodle { width: 1.7rem; height: 2rem; }
   .step__number { font-size: 2.4rem; }
-}
-
-@media (min-width: 1001px) {
-  .seg { display: none; }
-  .routines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); align-items: start; }
-  .routine { display: block; }
 }
 
 @media (pointer: coarse) {
