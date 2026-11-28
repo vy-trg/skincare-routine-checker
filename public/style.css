@@ -193,7 +193,9 @@ img { max-width: 100%; }
   text-decoration: none;
 }
 
-.masthead__amp { font-family: var(--sans); font-weight: 600; font-size: 0.62em; letter-spacing: 0; vertical-align: 0.12em; padding: 0 0.1em; }
+/* The ampersand is a one-stroke drawing, not a letter, so it matches the handwriting. It is sized in em to the wordmark:
+   about the height of the capitals, sitting on the baseline, with the same room on both sides. */
+.masthead__amp { display: inline-block; width: 0.56em; height: 0.6em; margin: 0 0.02em; vertical-align: -0.02em; overflow: visible; }
 .masthead__star { width: 1.4rem; height: 1.4rem; transform: translateY(-0.15rem); }
 
 .masthead__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-5); font-size: 0.9375rem; }
