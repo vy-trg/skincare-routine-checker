@@ -186,7 +186,7 @@ test('the page shows "Moved to Evening" with Undo only for a product that is now
     assert.match(html, /name="position" value="2"/);
     assert.match(html, /name="days" value="21"/);
     assert.doesNotMatch(html, /name="kept"/);
-    assert.match(await (await fetch(`${base}/routines/pm?moved=3&kept=1`)).text(), /It was already here, so its days here are unchanged[^]*name="kept" value="1"/);
+    assert.match(await (await fetch(`${base}/routines/pm?moved=3&kept=1`)).text(), /Removed from Morning\. It was already in Evening, so its days here are unchanged[^]*name="kept" value="1"/);
     for (const q of ['?moved=4', '?moved=abc', '']) assert.doesNotMatch(await (await fetch(`${base}/routines/pm${q}`)).text(), /Moved to/, q);
   });
 });
@@ -194,18 +194,17 @@ test('the page shows "Moved to Evening" with Undo only for a product that is now
 test('move-back: puts the product back at its old place with its old days, and removes it here unless it was already here', async () => {
   const calls = [];
   const s = stores();
-  s.routines.addItem = async (...args) => { calls.push(['add', ...args]); return 'added'; };
-  s.routines.removeItem = async (...args) => { calls.push(['remove', ...args]); return { position: 1 }; };
+  s.routines.undoMove = async (...args) => { calls.push(args); return 'added'; };
+  s.routines.addItem = s.routines.removeItem = async () => { throw new Error('undo is ONE store call (one transaction), not two'); };
   await withServer(s, async (base) => {
     const res = await fetch(`${base}/routines/pm/items/3/move-back`, post({ position: '2', days: '21' }));
     assert.equal(res.headers.get('location'), '/routines/am');
-    assert.deepEqual(calls, [['add', 7, 'am', 3, 2, 21], ['remove', 7, 'pm', 3]]);
+    assert.deepEqual(calls, [[7, 'pm', 'am', 3, 2, 21, false]]);
     calls.length = 0;
     await fetch(`${base}/routines/pm/items/3/move-back`, post({ position: '2', kept: '1' }));
-    assert.deepEqual(calls, [['add', 7, 'am', 3, 2, undefined]], 'was already in Evening before: only added back to Morning');
-    s.routines.addItem = async () => 'not-found';
-    calls.length = 0;
+    assert.deepEqual(calls, [[7, 'pm', 'am', 3, 2, undefined, true]], 'was already in Evening before: only added back to Morning');
+    s.routines.undoMove = async () => 'not-found';
     assert.equal((await fetch(`${base}/routines/pm/items/3/move-back`, post({}))).status, 404);
-    assert.equal(calls.length, 0, 'nothing is removed when the product is not the user\'s');
+    assert.equal((await fetch(`${base}/routines/pm/items/abc/move-back`, post({}))).status, 404);
   });
 });

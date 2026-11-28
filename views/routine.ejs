@@ -51,7 +51,7 @@
                     <p class="timing__reason"><%= item.move.text %></p>
                     <form method="post" action="/routines/<%= panel.period %>/items/<%= item.id %>/move">
                       <%- include('partials/csrf') %>
-                      <button type="submit" class="button button--small" aria-label="Move <%= item.name %> to <%= item.move.toLabel %>"><%= item.move.button %></button>
+                      <button type="submit" class="button button--small" aria-label="<%= item.move.label %>: <%= item.name %>"><%= item.move.button %></button>
                     </form>
                   </div>
                 <% } %>
@@ -180,7 +180,8 @@
 
 <% if (movedToast) { %>
   <div class="toast" id="toast" role="status">
-    <p class="toast__text">Moved to <%= page.panels.find((p) => p.isCurrent).shortLabel %><%= movedToast.kept ? '. It was already here, so its days here are unchanged' : '' %></p>
+    <% const here = page.panels.find((p) => p.isCurrent); const there = page.panels.find((p) => !p.isCurrent); %>
+    <p class="toast__text"><%= movedToast.kept ? 'Removed from ' + there.shortLabel + '. It was already in ' + here.shortLabel + ', so its days here are unchanged' : 'Moved to ' + here.shortLabel %></p>
     <form method="post" action="/routines/<%= page.period %>/items/<%= movedToast.id %>/move-back" class="toast__form">
       <%- include('partials/csrf') %>
       <% if (movedToast.position) { %><input type="hidden" name="position" value="<%= movedToast.position %>"><% } %>

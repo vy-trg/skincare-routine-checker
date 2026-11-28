@@ -82,8 +82,8 @@ function createRoutinesRouter({ routines, products }) {
     res.redirect(`/routines/${to}?moved=${productId}${at}${days}${moved.kept ? '&kept=1' : ''}`);
   });
 
-  // Undo of a move. :period is where the product is now; it goes back to the other routine at its old place with its
-  // old days, and is removed here unless it was already here before the move (kept).
+  // Undo of a move (one transaction). :period is where the product is now; it goes back to the other routine at its old
+  // place with its old days, and is removed here unless it was already here before the move (kept).
   router.post('/:period/items/:productId/move-back', async (req, res, next) => {
     const period = parsePeriod(req.params.period);
     if (period === null) return next();
@@ -92,9 +92,10 @@ function createRoutinesRouter({ routines, products }) {
 
     const back = other(period);
     const days = parseId(req.body && req.body.days);
-    const added = await routines.addItem(req.user.id, back, productId, parseId(req.body && req.body.position) ?? undefined, days ?? undefined);
-    if (added === 'not-found') return notFound(res);
-    if (!(req.body && req.body.kept === '1')) await routines.removeItem(req.user.id, period, productId);
+    const kept = Boolean(req.body && req.body.kept === '1');
+    // One transaction: back in the other routine and out of this one, or nothing at all.
+    const result = await routines.undoMove(req.user.id, period, back, productId, parseId(req.body && req.body.position) ?? undefined, days ?? undefined, kept);
+    if (result === 'not-found') return notFound(res);
     res.redirect(`/routines/${back}`);
   });
 
