@@ -28,7 +28,7 @@ async function withServer(stores, run) {
 
 const mine = [{ id: 3, name: 'Night Serum', ingredients_raw: 'Aqua, Retinol' }, { id: 4, name: 'Toner', ingredients_raw: 'Aqua' }];
 const stores = (inRoutine = []) => ({
-  routines: { getProducts: async () => inRoutine, removeItem: async (userId, period, id) => (userId === 7 && id === 3 ? { position: 2 } : null) },
+  routines: { getProducts: async () => inRoutine, removeItem: async (userId, period, id) => (userId === 7 && id === 3 ? { position: 2 } : null), setDays: async () => false },
   products: { list: async (userId) => (userId === 7 ? mine : []) },
 });
 
@@ -78,4 +78,76 @@ test('the toast form carries the original position, and the page reads it from ?
     assert.match(html, /name="position" value="2"/);
     assert.doesNotMatch(await (await fetch(`${base}/routines/pm?removed=3&at=junk`)).text(), /name="position"/);
   });
+});
+
+const post = (fields) => ({ method: 'POST', redirect: 'manual', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fields).toString() });
+
+test('days: saved for req.user.id with a valid mask, then redirects to that step with a notice', async () => {
+  const calls = [];
+  const s = { ...stores([mine[0]]) };
+  s.routines.setDays = async (...args) => { calls.push(args); return true; };
+  await withServer(s, async (base) => {
+    const res = await fetch(`${base}/routines/pm/items/3/days`, { ...post({ days: 'mon' }), body: 'days=mon&days=wed&days=fri&user_id=99' });
+    assert.equal(res.status, 302);
+    assert.equal(res.headers.get('location'), '/routines/pm?saved=days#step-pm-3');
+    assert.deepEqual(calls, [[7, 'pm', 3, 21]], 'the user id is req.user.id, never from the body');
+    assert.match(await (await fetch(`${base}/routines/pm?saved=days`)).text(), /Days saved\./);
+    assert.doesNotMatch(await (await fetch(`${base}/routines/pm`)).text(), /Days saved\./);
+  });
+});
+
+test('days: a product that is not in this routine (missing or someone else\'s) is a 404 and a bad id never reaches the store', async () => {
+  const calls = [];
+  const s = stores([mine[0]]);
+  s.routines.setDays = async (...args) => { calls.push(args); return false; };
+  await withServer(s, async (base) => {
+    assert.equal((await fetch(`${base}/routines/pm/items/99/days`, post({ days: 'mon' }))).status, 404);
+    for (const id of ['abc', '0', '-1', '1.5', '99999999999']) assert.equal((await fetch(`${base}/routines/pm/items/${id}/days`, post({ days: 'mon' }))).status, 404, id);
+    assert.equal(calls.length, 1, 'only the well-formed id reached the store');
+    assert.equal((await fetch(`${base}/routines/xx/items/3/days`, post({ days: 'mon' }))).status, 404);
+  });
+});
+
+test('days: no day chosen, or an unknown day, is 400, shows the error at that step with the form open, and saves nothing', async () => {
+  const calls = [];
+  const s = stores([mine[0]]);
+  s.routines.setDays = async (...args) => { calls.push(args); return true; };
+  await withServer(s, async (base) => {
+    for (const fields of [{}, { days: 'monday' }]) {
+      const res = await fetch(`${base}/routines/pm/items/3/days`, post(fields));
+      assert.equal(res.status, 400);
+      const html = await res.text();
+      assert.match(html, /<details class="days" open>/);
+      assert.match(html, /class="field__error" role="alert">Choose (at least one day|days from Mon to Sun)\./);
+    }
+    assert.equal(calls.length, 0);
+  });
+});
+
+test('undo: the days a product had go into the redirect (only when not every day) and back into the Undo form', async () => {
+  const s = stores();
+  s.routines.removeItem = async () => ({ position: 2, days: 21 });
+  await withServer(s, async (base) => {
+    const res = await fetch(`${base}/routines/pm/items/3/delete`, { method: 'POST', redirect: 'manual' });
+    assert.equal(res.headers.get('location'), '/routines/pm?removed=3&at=2&days=21');
+    const html = await (await fetch(`${base}/routines/pm?removed=3&at=2&days=21`)).text();
+    assert.match(html, /name="days" value="21"/);
+    assert.doesNotMatch(await (await fetch(`${base}/routines/pm?removed=3&at=2`)).text(), /name="days" value=/);
+  });
+  s.routines.removeItem = async () => ({ position: 2, days: 127 });
+  await withServer(s, async (base) => {
+    assert.equal((await fetch(`${base}/routines/pm/items/3/delete`, { method: 'POST', redirect: 'manual' })).headers.get('location'), '/routines/pm?removed=3&at=2');
+  });
+});
+
+test('undo: POST items passes the days to the store; an invalid value is dropped', async () => {
+  const calls = [];
+  const s = stores();
+  s.routines.addItem = async (...args) => { calls.push(args); return 'added'; };
+  await withServer(s, async (base) => {
+    await fetch(`${base}/routines/pm/items`, post({ product_id: '3', position: '2', days: '21' }));
+    await fetch(`${base}/routines/pm/items`, post({ product_id: '3', days: '999' }));
+    await fetch(`${base}/routines/pm/items`, post({ product_id: '3' }));
+  });
+  assert.deepEqual(calls.map((c) => [c[3], c[4]]), [[2, 21], [undefined, 999], [undefined, undefined]]);
 });

@@ -30,6 +30,8 @@ CREATE TABLE routine_items (
   routine_id INTEGER NOT NULL REFERENCES routines(id) ON DELETE CASCADE,
   product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
   position INTEGER NOT NULL DEFAULT 0,
+  -- Days of the week this product is used in this routine: bit 0 = Monday ... bit 6 = Sunday. 127 = every day.
+  days SMALLINT NOT NULL DEFAULT 127 CHECK (days BETWEEN 1 AND 127),
   PRIMARY KEY (routine_id, product_id)
 );
 
@@ -46,3 +48,5 @@ CREATE INDEX "IDX_session_expire" ON "session" ("expire");
 -- Applied after the first version (record every ALTER here; Neon dev first, then production). Safe to run twice.
 -- 2026-11-29 (PR E):
 ALTER TABLE products ADD COLUMN IF NOT EXISTS product_type TEXT CHECK (product_type IN ('cleanser', 'toner', 'essence', 'serum', 'treatment', 'eye-cream', 'moisturiser', 'oil', 'sunscreen', 'mask', 'other'));
+-- 2026-11-30 (Weekly schedule G1):
+ALTER TABLE routine_items ADD COLUMN IF NOT EXISTS days SMALLINT NOT NULL DEFAULT 127 CHECK (days BETWEEN 1 AND 127);

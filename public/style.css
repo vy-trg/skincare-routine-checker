@@ -837,3 +837,16 @@ body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
 .account__email { margin: 0 0 var(--space-1); font-weight: 600; overflow-wrap: anywhere; }
 .account__summary { margin: 0 0 var(--space-5); color: var(--muted); }
 .account__danger { margin: var(--space-6) 0 0; padding-top: var(--space-4); border-top: 1px solid var(--hairline); font-size: 0.9375rem; }
+
+/* Change Days: a small disclosure under each routine step. */
+.step__days { margin-top: var(--space-2); }
+.days { margin-top: var(--space-2); }
+.days > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+.days__form { padding: var(--space-3) 0; }
+.days__form fieldset { border: 0; margin: 0 0 var(--space-3); padding: 0; min-width: 0; }
+.days__grid { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.days__form legend { padding: 0; margin-bottom: var(--space-2); color: var(--muted); }
+.days__day { flex: 0 0 auto; white-space: nowrap; width: auto; margin: 0; display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; min-width: 44px; padding: 0 var(--space-3); border: 1.5px solid var(--ink); border-radius: 999px; cursor: pointer; }
+.days__day:has(input:checked) { background: var(--ink); color: #fff; }
+.days__day input { accent-color: var(--ink); }
+.insight__days { margin: var(--space-2) 0 0; color: var(--muted); }

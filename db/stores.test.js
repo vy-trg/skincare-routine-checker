@@ -87,7 +87,7 @@ test("routines.addItem: an owned product is added to the user's own routine", as
   assert.equal(await createRoutineStore(pool).addItem(7, 'pm', 5), 'added');
   assert.equal(pool.calls.length, 3);
   assert.deepEqual(pool.calls[1].values, [7, 'pm']); // routine found by (user, period), never by a request id
-  assert.deepEqual(pool.calls[2].values, [11, 5]); // the routine id comes from the upsert
+  assert.deepEqual(pool.calls[2].values, [11, 5, 127]); // the routine id comes from the upsert; every day by default
 });
 
 test("routines.addItem: a product that is already in the routine gives 'already'", async () => {
@@ -101,8 +101,8 @@ test("routines.addItem: a product that is already in the routine gives 'already'
 
 test('routines.removeItem: scoped by user and period, true only when a row went', async () => {
   const gone = fakePool([{ rows: [{ position: 3 }], rowCount: 1 }]);
-  assert.deepEqual(await createRoutineStore(gone).removeItem(7, 'am', 5), { position: 3 });
-  assert.match(compact(gone.calls[0].text), /RETURNING ri\.position/);
+  assert.deepEqual(await createRoutineStore(gone).removeItem(7, 'am', 5), { position: 3, days: null });
+  assert.match(compact(gone.calls[0].text), /RETURNING ri\.position, ri\.days/);
   assert.match(compact(gone.calls[0].text), /r\.user_id = \$1/);
   assert.deepEqual(gone.calls[0].values, [7, 'am', 5]);
 
@@ -148,17 +148,17 @@ test('routines.addItem with a position: one statement shifts the later items and
   const { pool, result } = await addAt(2);
   assert.equal(result, 'added');
   const call = pool.calls[2];
-  assert.deepEqual(call.values, [11, 5, 2]); // the user's own routine id, the product, the position: all parameters
+  assert.deepEqual(call.values, [11, 5, 2, 127]); // the user's own routine id, the product, the position, the days: all parameters
   const text = compact(call.text);
   assert.match(text, /^WITH shifted AS \( UPDATE routine_items SET position = position \+ 1 WHERE routine_id = \$1::int AND position >= \$3::int/);
   assert.match(text, /NOT EXISTS \(SELECT 1 FROM routine_items WHERE routine_id = \$1::int AND product_id = \$2::int\)/);
-  assert.match(text, /VALUES \(\$1::int, \$2::int, \$3::int\) ON CONFLICT \(routine_id, product_id\) DO NOTHING/);
+  assert.match(text, /VALUES \(\$1::int, \$2::int, \$3::int, \$4::int\) ON CONFLICT \(routine_id, product_id\) DO NOTHING/);
 });
 
 test('routines.addItem: a missing or invalid position means the end of the routine', async () => {
   for (const bad of [undefined, null, 0, -1, 1.5, '2', NaN, 2147483648, {}]) {
     const { pool } = await addAt(bad);
-    assert.deepEqual(pool.calls[2].values, [11, 5], String(bad));
+    assert.deepEqual(pool.calls[2].values, [11, 5, 127], String(bad));
     assert.match(compact(pool.calls[2].text), /COALESCE\(MAX\(position\), 0\) \+ 1/);
   }
 });
@@ -267,4 +267,40 @@ test('accounts: a failing statement rolls back, releases the connection and pass
   assert.ok(pool.calls.some((c) => /^ROLLBACK/.test(c.text)));
   assert.ok(!pool.calls.some((c) => /^COMMIT/.test(c.text)));
   assert.equal(pool.released, 1);
+});
+
+test('routines.removeItem also returns the days the product had (for Undo)', async () => {
+  const pool = fakePool([{ rows: [{ position: 3, days: 21 }], rowCount: 1 }]);
+  assert.deepEqual(await createRoutineStore(pool).removeItem(7, 'am', 5), { position: 3, days: 21 });
+});
+
+test('routines.addItem puts back the days it is given (Undo); an invalid value means every day', async () => {
+  const run = async (days, position) => {
+    const pool = fakePool([{ rows: [{ id: 5 }], rowCount: 1 }, { rows: [{ id: 11 }], rowCount: 1 }, { rows: [], rowCount: 1 }]);
+    await createRoutineStore(pool).addItem(7, 'pm', 5, position, days);
+    return pool.calls[2].values;
+  };
+  assert.deepEqual(await run(21, undefined), [11, 5, 21]);
+  assert.deepEqual(await run(21, 2), [11, 5, 2, 21]);
+  for (const bad of [0, 128, -1, 1.5, '21', null, undefined, NaN]) assert.equal((await run(bad, undefined))[2], 127, String(bad));
+});
+
+test('routines.setDays: scoped by user and period, true only when a row changed; a bad mask never reaches the pool', async () => {
+  const pool = fakePool([{ rows: [], rowCount: 1 }]);
+  assert.equal(await createRoutineStore(pool).setDays(7, 'am', 5, 21), true);
+  const text = compact(pool.calls[0].text);
+  assert.match(text, /^UPDATE routine_items ri SET days = \$4 FROM routines r WHERE ri\.routine_id = r\.id AND r\.user_id = \$1 AND r\.period = \$2 AND ri\.product_id = \$3$/);
+  assert.deepEqual(pool.calls[0].values, [7, 'am', 5, 21]);
+
+  const none = fakePool([{ rows: [], rowCount: 0 }]);
+  assert.equal(await createRoutineStore(none).setDays(7, 'am', 99, 21), false, "missing or someone else's product");
+  const unused = fakePool();
+  for (const bad of [0, 128, '5', null, undefined, 1.5]) assert.equal(await createRoutineStore(unused).setDays(7, 'am', 5, bad), false);
+  assert.equal(unused.calls.length, 0);
+});
+
+test('routines.getProducts also reads the days of each row', async () => {
+  const pool = fakePool([{ rows: [{ id: 1, days: 127 }], rowCount: 1 }]);
+  await createRoutineStore(pool).getProducts(7, 'am');
+  assert.match(compact(pool.calls[0].text), /ri\.position, ri\.days FROM/);
 });
