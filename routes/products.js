@@ -14,24 +14,33 @@ function createProductsRouter(store, actives = defaultActives) {
   // Actives are worked out here, on every read, and never stored.
   async function render(req, res, status, errors, values) {
     const rows = await store.list(req.user.id);
+    // ?saved=<id> only says "Saved <name>" when that id is one of THIS user's products; the name comes from the database.
+    const savedId = parseId(req.query.saved);
+    const savedRow = savedId === null ? null : rows.find((row) => row.id === savedId);
     const products = rows.map((row) => ({
       id: row.id,
       name: row.name,
       ingredients: row.ingredients_raw,
       actives: findActives(row.ingredients_raw, actives).map((active) => active.name),
     }));
-    res.status(status).render('products', { title: 'My Products', products, errors, values });
+    res.status(status).render('products', {
+      title: 'My Products', products, errors, values, saved: savedRow ? { name: savedRow.name } : null,
+    });
   }
 
   router.get('/', (req, res) => render(req, res, 200, {}, {}));
 
   router.post('/', async (req, res) => {
     const { errors, clean } = validateProduct(req.body);
+    // The home page saves with fetch and asks for JSON; the same form without JavaScript posts normally and gets a redirect.
+    const wantsJson = req.accepts(['html', 'json']) === 'json';
     if (Object.keys(errors).length > 0) {
+      if (wantsJson) return res.status(400).json({ errors });
       return render(req, res, 400, errors, { name: clean.name, ingredients: clean.ingredients });
     }
-    await store.add(req.user.id, clean);
-    res.redirect('/products');
+    const saved = await store.add(req.user.id, clean);
+    if (wantsJson) return res.status(201).json({ id: saved.id, name: saved.name });
+    res.redirect(`/products?saved=${saved.id}`);
   });
 
   router.post('/:id/delete', async (req, res) => {

@@ -1,0 +1,52 @@
+<%- include('partials/head', { title, navCurrent: 'help' }) %>
+
+<h1>Help</h1>
+<p class="lede">Short answers to the questions people ask most.</p>
+
+<%# Plain <details>: opens and closes without JavaScript. Keep every answer in line with the data (data/actives.json,
+    data/rules.json), with views/partials/disclaimer.ejs, and free of medical claims. %>
+<ul class="active-list faq">
+  <% const faq = [
+    ['What does Tap & Pat do?', [
+      'You paste the ingredient list from a product label and we pick out the active ingredients we know, explain each one in a sentence and link to the page that sentence comes from.',
+      'If you have an account you can save products, put them in a Morning or Evening routine, and see combinations between different products that our sources say to be careful with.',
+    ]],
+    ['What do the blue and orange badges mean?', [
+      'They only group actives into families. Blue is for gentler families (brightening, hydration and barrier, antioxidants, vitamin C). Orange is for treatment families (exfoliating acids, retinoids, benzoyl peroxide and acne actives).',
+      'A colour does not mean safe or unsafe, and it says nothing about whether something suits your skin. Every badge also has its name written on it.',
+    ]],
+    ['Why do some actives say "No Set Time"?', [
+      'None of our sources give a time of day for those actives. It does not mean they suit any time of day. Check the label, or ask a pharmacist or doctor.',
+      'Where a source does suggest a time, we show it as a suggestion with the reason and the link.',
+    ]],
+    ['Does "No conflicts found" mean a routine is safe for me?', [
+      'No. We only know a limited set of actives and a small number of sourced combinations. We do not know the amounts, the formulas or your skin, so a routine can have no warning and still not suit you.',
+      'Use it as a starting point, and check with a doctor or pharmacist before changing your skincare, especially if you use prescription treatments.',
+    ]],
+    ['Why didn\'t it find any actives in my product?', [
+      'We only recognise the actives on our Known Actives list, and a name has to match exactly. A different spelling or an ingredient we do not know yet will not be found. "No known actives found" does not mean a product has none.',
+      'Paste the list as printed on the label, with commas, semicolons or line breaks between ingredients. Only the first 5,000 characters are checked.',
+    ]],
+    ['How do I add a product to a routine?', [
+      'Log in, paste the ingredient list on the home page and analyse it, then type a name and choose Save to My Products. A message appears with Add to Morning and Add to Evening.',
+      'You can also open Routines, pick Morning or Evening and use Add a Product to choose from the products you have saved.',
+    ]],
+  ]; %>
+  <% faq.forEach(([question, answer]) => { %>
+    <li class="active">
+      <details class="active__details">
+        <summary class="active__head">
+          <span class="active__name"><%= question %></span>
+          <span class="active__chevron"></span>
+        </summary>
+        <div class="active__body">
+          <% answer.forEach((paragraph) => { %><p><%= paragraph %></p><% }) %>
+        </div>
+      </details>
+    </li>
+  <% }) %>
+</ul>
+
+<%- include('partials/disclaimer') %>
+
+<%- include('partials/foot') %>

@@ -18,6 +18,7 @@ Ingredient lists on skincare labels are long, written in INCI names, and hard to
 - **Known Actives panel:** a searchable, scrollable list of the 28 actives the app recognises.
 - **Accounts:** register and log in with an email and password, and optionally save a skin type.
 - **My Products:** add, list and delete your own products. Actives are worked out when the page is read, not stored.
+- **Save what you analysed:** after analysing a list, logged-in users can name it and save it to My Products, then add it to the Morning or Evening routine from a toast. Guests are asked to create an account and the pasted list is kept in the browser tab through sign-up. Your details live on a small Account page.
 - **Morning and Evening routines:** add your products to each routine, see the combined actives, and get warnings with a one-sentence reason and a source link. Each product shows its known actives as chips (blue for gentle kinds, orange for treatment kinds), and on a wide screen the two routines sit side by side. After analysing a list, the pasted text is shown back with each known active underlined in blue or orange. Conflicts are only looked for between different products: two actives inside one product are not flagged.
 - **JSON API:** `POST /api/analyze` (public) and `GET /healthz` (for the host's health check).
 

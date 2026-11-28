@@ -15,6 +15,7 @@ const { createProductStore } = require('./db/products');
 const { createRoutineStore } = require('./db/routines');
 const { createProductsRouter } = require('./routes/products');
 const { createRoutinesRouter } = require('./routes/routines');
+const { createAccountRouter } = require('./routes/account');
 
 const isProduction = process.env.NODE_ENV === 'production';
 
@@ -98,6 +99,7 @@ app.use(require('./routes/auth'));
 
 // Pages that need a login (each router applies requireLogin itself).
 const productStore = createProductStore(pool);
+app.use('/account', createAccountRouter());
 app.use('/products', createProductsRouter(productStore));
 app.use(
   '/routines',

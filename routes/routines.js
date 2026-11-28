@@ -38,6 +38,7 @@ function createRoutinesRouter({ routines, products }) {
     // Only an undo sends a position (where the product was). Anything that is not a plain positive integer means "at the end".
     const result = await routines.addItem(req.user.id, period, productId, parseId(req.body && req.body.position) ?? undefined);
     if (result === 'not-found') return notFound(res); // missing, or someone else's product
+    if (req.accepts(['html', 'json']) === 'json') return res.json({ period, result }); // the home page's toast buttons
     res.redirect(`/routines/${period}`); // 'already' is fine too: adding twice changes nothing
   });
 

@@ -200,7 +200,7 @@ img { max-width: 100%; }
 
 .masthead__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-5); font-size: 0.9375rem; }
 
-.masthead__nav a, .masthead__link {
+.masthead__nav a {
   padding: var(--space-2) 0;
   border: 0;
   background: none;
@@ -211,10 +211,9 @@ img { max-width: 100%; }
   cursor: pointer;
 }
 
-.masthead__nav a:hover, .masthead__link:hover { box-shadow: inset 0 -2px 0 var(--orange); }
+.masthead__nav a:hover { box-shadow: inset 0 -2px 0 var(--orange); }
 /* The page you are on: bold with a thick bar (not colour alone) */
 .masthead__nav a[aria-current="page"] { font-weight: 600; box-shadow: inset 0 -3px 0 var(--orange); }
-.masthead__logout { margin: 0; }
 
 .page { max-width: 34rem; margin: 0 auto; padding: var(--space-6) var(--space-5) 4rem; }
 .page--wide { max-width: 46rem; }
@@ -472,6 +471,13 @@ mark {
 
 .active__details[data-open="true"] .active__chevron { transform: rotate(-135deg) translate(-2px, -2px); transition-duration: 200ms; }
 
+/* Help page: the same rows as the results, but plain <details> (the chevron follows the open attribute) */
+.faq .active__details[open] .active__chevron { transform: rotate(-135deg) translate(-2px, -2px); }
+.faq .active__head { grid-template-columns: minmax(0, 1fr) auto; }
+.faq .active__body p { margin: 0 0 var(--space-3); }
+.faq .active__body p:last-child { margin-bottom: 0; }
+.account__logout { margin: var(--space-6) 0 0; }
+
 .active__body { max-width: 40rem; padding: 0 0 var(--space-4); }
 .active__summary { margin: 0 0 var(--space-2); }
 .active__source { font-size: 0.9375rem; }
@@ -531,7 +537,11 @@ mark {
   .known--js .known__list.is-filtering ~ .known__more { display: none; }
 }
 
-/* Disclaimer (home page and every routine page): plain, in the normal font */
+/* Footer line on every page */
+.site-footer { margin: var(--space-6) auto 0; padding: var(--space-5) var(--space-4); max-width: 44rem; text-align: center; font-size: 0.875rem; color: var(--muted); }
+.site-footer p { margin: 0; }
+
+/* Full disclaimer (after home page results, next to the routine conflicts, on Help): plain, in the normal font */
 .disclaimer {
   margin: var(--space-6) 0 0;
   padding: var(--space-3) var(--space-4);
@@ -544,8 +554,10 @@ mark {
 
 .disclaimer p { margin: 0; }
 
-.account { margin-top: var(--space-6); }
-.account h2 { margin-top: 0; }
+/* Save from results */
+.save { margin-top: var(--space-6); max-width: 28rem; }
+.save .button { margin-top: var(--space-4); }
+.save__guest { margin: var(--space-5) 0 0; }
 
 /* ------------------------------------------------------------------
    Routine page: Morning | Evening pill, steps, warning cards
@@ -766,6 +778,10 @@ mark {
 
 .toast__undo:active { transform: scale(0.97); }
 .toast__undo:focus-visible { outline-color: var(--white); outline-offset: 2px; }
+
+.toast__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+a.toast__undo { display: inline-flex; align-items: center; text-decoration: none; }
+.toast__undo[aria-disabled="true"] { opacity: 0.6; pointer-events: none; }
 
 /* While the toast shows, the page keeps room under its last content: the toast's height plus 16px (public/routine.js
    measures it; 6.5rem is the fallback for the moment before that, or without JavaScript) */

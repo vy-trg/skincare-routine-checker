@@ -192,7 +192,47 @@
     return Math.min(Math.floor(index), STAGGER_MAX_ROWS) * STAGGER_MS;
   }
 
+  // A guest who clicks "Create an account" or "Log in" keeps the list they pasted: the page stores it in
+  // sessionStorage (this tab only, gone when the tab closes) and, after sign-up, puts it back and analyses it again.
+  // The server never sees it, and no session row is written for guests.
+  var PENDING_KEY = 'tap-pat-pending-list';
+  var PENDING_MAX_AGE_MS = 60 * 60 * 1000; // one hour
+  var PENDING_MAX_CHARS = 5000; // the analyser only reads this much
+
+  // text -> the string to store, or null when there is nothing worth keeping.
+  function encodePending(text, now) {
+    if (typeof text !== 'string' || text.trim() === '' || typeof now !== 'number') return null;
+    return JSON.stringify({ text: text.slice(0, PENDING_MAX_CHARS), savedAt: now });
+  }
+
+  // The stored string -> the list to put back, or null (nothing stored, damaged, too old, from the future).
+  function decodePending(raw, now) {
+    if (typeof raw !== 'string' || typeof now !== 'number') return null;
+    var data;
+    try {
+      data = JSON.parse(raw);
+    } catch (e) {
+      return null;
+    }
+    if (typeof data !== 'object' || data === null) return null;
+    if (typeof data.text !== 'string' || data.text.trim() === '' || data.text.length > PENDING_MAX_CHARS) return null;
+    if (typeof data.savedAt !== 'number' || data.savedAt > now || now - data.savedAt > PENDING_MAX_AGE_MS) return null;
+    return data.text;
+  }
+
+  // What the save form can show when the server answers 400 with { errors: { name, ingredients } }.
+  function saveErrorMessage(errors) {
+    if (typeof errors !== 'object' || errors === null) return 'We could not save this product. Please try again.';
+    var first = typeof errors.name === 'string' && errors.name !== '' ? errors.name : errors.ingredients;
+    return typeof first === 'string' && first !== '' ? first : 'We could not save this product. Please try again.';
+  }
+
   return {
+    PENDING_KEY: PENDING_KEY,
+    PENDING_MAX_AGE_MS: PENDING_MAX_AGE_MS,
+    encodePending: encodePending,
+    decodePending: decodePending,
+    saveErrorMessage: saveErrorMessage,
     OPEN_MS: OPEN_MS,
     CLOSE_MS: CLOSE_MS,
     STAGGER_MS: STAGGER_MS,

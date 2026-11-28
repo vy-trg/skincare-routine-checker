@@ -2,6 +2,10 @@
 
 <h1>My Products</h1>
 
+<% if (typeof saved !== 'undefined' && saved) { %>
+  <p class="notice notice--info" role="status">Saved <%= saved.name %>. Add it to your <a href="/routines/am">Morning</a> or <a href="/routines/pm">Evening</a> routine from Routines.</p>
+<% } %>
+
 <% if (products.length === 0) { %>
   <p>No products yet. Add one below, then put it in your morning or evening routine.</p>
 <% } else { %>
@@ -44,7 +48,7 @@
   <div class="field">
     <label for="ingredients">Ingredients</label>
     <textarea id="ingredients" name="ingredients" rows="6"><%= values.ingredients || '' %></textarea>
-    <p class="field__hint">Paste the list from the label, separated by commas.</p>
+    <p class="field__hint">Paste the list as printed on the label. Commas, semicolons and line breaks all work.</p>
     <% if (errors.ingredients) { %><p class="field__error"><%= errors.ingredients %></p><% } %>
   </div>
 
