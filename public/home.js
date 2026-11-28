@@ -12,6 +12,7 @@
   var results = document.getElementById('results');
   var summary = document.getElementById('results-summary');
   var truncatedBox = document.getElementById('results-truncated');
+  var scanNote = document.getElementById('results-scan-note');
   var emptyBox = document.getElementById('results-empty');
   var skeleton = document.getElementById('results-skeleton');
   var list = document.getElementById('results-list');
@@ -65,6 +66,7 @@
     markedBox.hidden = true;
     summary.hidden = true;
     truncatedBox.hidden = true;
+    scanNote.hidden = true;
     emptyBox.hidden = true;
     skeleton.hidden = true;
     if (next) next.hidden = true;
@@ -111,6 +113,11 @@
     if (disclaimer) disclaimer.hidden = false;
     if (saveForm) openSaveForm(text);
     if (guestNote) guestNote.hidden = false;
+
+    if (data.wholeTextScan === true) {
+      scanNote.textContent = H.SCAN_NOTE;
+      scanNote.hidden = false;
+    }
 
     if (data.truncated === true) {
       truncatedBox.textContent = H.TRUNCATED_MESSAGE;

@@ -233,7 +233,7 @@
   {
     "id": "hyaluronic-acid",
     "name": "Hyaluronic acid",
-    "inciAliases": ["Hyaluronic Acid", "Sodium Hyaluronate"],
+    "inciAliases": ["Hyaluronic Acid", "Sodium Hyaluronate", "Hyaluronate Sodium"],
     "category": "hydration-and-barrier",
     "summary": "A water-attracting molecule used in serums and moisturisers to help skin feel plumper and more hydrated.",
     "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12731180/",
