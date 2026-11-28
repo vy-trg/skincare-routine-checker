@@ -21,7 +21,7 @@ async function withServer(user, stores, run) {
   });
   app.use('/products', createProductsRouter(stores.products));
   app.use('/routines', createRoutinesRouter(stores));
-  app.use('/account', createAccountRouter());
+  app.use('/account', createAccountRouter({ accounts: stores.accounts }));
   const server = await new Promise((resolve) => { const s = app.listen(0, '127.0.0.1', () => resolve(s)); });
   try {
     await run(`http://127.0.0.1:${server.address().port}`);
@@ -37,6 +37,7 @@ function fakeStores() {
   const rows = [{ id: 11, name: 'Mine', ingredients_raw: 'Aqua' }];
   return {
     added, routineCalls,
+    accounts: { summary: async () => ({ products: 2, am: 1, pm: 0 }) },
     products: {
       list: async (userId) => (userId === 7 ? rows : [{ id: 99, name: 'Theirs', ingredients_raw: 'Aqua' }]),
       add: async (userId, product) => { added.push({ userId, ...product }); return { id: 12, name: product.name }; },
@@ -114,9 +115,10 @@ test('account page: shows the user\'s details; a guest is sent to log in', async
     assert.match(html, /<h1>Your Account<\/h1>/);
     assert.match(html, /Ana/);
     assert.match(html, /a@b\.co/);
-    assert.match(html, /dry/);
+    assert.match(html, /<option value="dry" selected>Dry<\/option>/);
+    assert.match(html, /2 products · 1 in Morning · 0 in Evening/);
     assert.match(html, /<a href="\/account" aria-current="page">Account<\/a>/);
-    assert.doesNotMatch(html, /password/i);
+    assert.doesNotMatch(html, /password_hash/i);
   });
   await withServer(null, fakeStores(), async (base) => {
     const res = await fetch(`${base}/account`, { redirect: 'manual' });

@@ -201,3 +201,70 @@ test('routines.getProducts: also returns the product type, still joined on the s
   assert.match(pool.calls[0].text, /p\.product_type/);
   assert.match(pool.calls[0].text, /p\.user_id = r\.user_id/);
 });
+
+// ---------------------------------------------------------------- accounts
+const { createAccountStore } = require('./accounts');
+
+function fakeTxPool(answers = []) {
+  const calls = [];
+  let released = 0;
+  const client = {
+    async query(text, values) { calls.push({ text: text.replace(/\s+/g, ' ').trim(), values }); if (/^(BEGIN|COMMIT|ROLLBACK)/.test(text)) return {}; return answers.shift() || { rows: [], rowCount: 0 }; },
+    release() { released += 1; },
+  };
+  return { calls, get released() { return released; }, async connect() { return client; }, async query(text, values) { calls.push({ text: text.replace(/\s+/g, ' ').trim(), values }); return answers.shift() || { rows: [], rowCount: 0 }; } };
+}
+
+test('accounts.summary: one query for this user id only', async () => {
+  const pool = fakeTxPool([{ rows: [{ products: 3, am: 2, pm: 1 }], rowCount: 1 }]);
+  assert.deepEqual(await createAccountStore(pool).summary(7), { products: 3, am: 2, pm: 1 });
+  assert.deepEqual(pool.calls[0].values, [7]);
+  assert.match(pool.calls[0].text, /user_id = \$1/);
+});
+
+test('accounts.updateProfile / getPasswordHash: WHERE id = $1, values as parameters', async () => {
+  const pool = fakeTxPool([{ rows: [], rowCount: 1 }, { rows: [{ password_hash: 'h' }], rowCount: 1 }, { rows: [], rowCount: 0 }]);
+  const store = createAccountStore(pool);
+  assert.equal(await store.updateProfile(7, { displayName: 'Ana', skinType: 'other', skinTypeOther: 'x' }), true);
+  assert.deepEqual(pool.calls[0].values, [7, 'Ana', 'other', 'x']);
+  assert.match(pool.calls[0].text, /WHERE id = \$1/);
+  assert.equal(await store.getPasswordHash(7), 'h');
+  assert.equal(await store.getPasswordHash(99), null);
+});
+
+test('accounts.setPassword: in one transaction, new hash for the user, and the user\'s OTHER session rows removed', async () => {
+  const pool = fakeTxPool();
+  await createAccountStore(pool).setPassword(7, '$2b$hash', 'sid-keep');
+  const sql = pool.calls.map((c) => c.text);
+  assert.match(sql[0], /^BEGIN/);
+  assert.match(sql[1], /UPDATE users SET password_hash = \$2 WHERE id = \$1/);
+  assert.deepEqual(pool.calls[1].values, [7, '$2b$hash']);
+  assert.match(sql[2], /DELETE FROM "session" WHERE sess->'passport'->>'user' = \$1 AND sid <> \$2/);
+  assert.deepEqual(pool.calls[2].values, ['7', 'sid-keep']);
+  assert.match(sql[3], /^COMMIT/);
+  assert.equal(pool.released, 1);
+});
+
+test('accounts.deleteAccount: session rows first, then the user, in one transaction; true when a user went', async () => {
+  const pool = fakeTxPool([{ rows: [], rowCount: 2 }, { rows: [], rowCount: 1 }]);
+  assert.equal(await createAccountStore(pool).deleteAccount(7), true);
+  const sql = pool.calls.map((c) => c.text);
+  assert.match(sql[0], /^BEGIN/);
+  assert.match(sql[1], /DELETE FROM "session" WHERE sess->'passport'->>'user' = \$1/);
+  assert.deepEqual(pool.calls[1].values, ['7']);
+  assert.match(sql[2], /DELETE FROM users WHERE id = \$1/);
+  assert.deepEqual(pool.calls[2].values, [7]);
+  assert.match(sql[3], /^COMMIT/);
+  assert.equal(pool.released, 1);
+});
+
+test('accounts: a failing statement rolls back, releases the connection and passes the error on', async () => {
+  const pool = fakeTxPool();
+  const client = await pool.connect();
+  const original = client.query;
+  client.query = async (text, values) => { if (/DELETE FROM users/.test(text)) throw new Error('boom'); return original(text, values); };
+  await assert.rejects(createAccountStore(pool).deleteAccount(7), /boom/);
+  assert.ok(pool.calls.some((c) => /^ROLLBACK/.test(c.text)));
+  assert.ok(!pool.calls.some((c) => /^COMMIT/.test(c.text)));
+  assert.equal(pool.released, 1);
+});

@@ -71,4 +71,20 @@ function createAuthLimiters(handlerOptions = {}) {
   };
 }
 
-module.exports = { RATE_LIMIT, waitMinutes, limitMessage, createLimitHandler, createAuthLimiters };
+// Change password: 10 WRONG current passwords per 15 minutes per USER (not per IP: someone holding a stolen session
+// cannot guess the password from many addresses). Only a wrong current password (status 401) counts; a typo in the
+// new password (400) or a success does not. In memory, like the login limiter. `handler` renders the account page.
+function createPasswordLimiter({ handler }) {
+  return rateLimit({
+    windowMs: RATE_LIMIT.windowMs,
+    limit: RATE_LIMIT.limit,
+    standardHeaders: true,
+    legacyHeaders: false,
+    skipSuccessfulRequests: true,
+    requestWasSuccessful: (req, res) => res.statusCode !== 401,
+    keyGenerator: (req) => `user:${req.user && req.user.id}`,
+    handler,
+  });
+}
+
+module.exports = { createPasswordLimiter, RATE_LIMIT, waitMinutes, limitMessage, createLimitHandler, createAuthLimiters };

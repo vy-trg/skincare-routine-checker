@@ -2,30 +2,73 @@
 
 <h1>Your Account</h1>
 
-<dl class="facts">
-  <dt>Signed in as</dt>
-  <dd><%= currentUser.display_name || currentUser.email %></dd>
+<% if (notice === 'profile') { %><p class="notice notice--info" role="status">Your details were saved.</p><% } %>
+<% if (notice === 'password') { %><p class="notice notice--info" role="status">Your password was changed. Other devices were logged out.</p><% } %>
 
-  <% if (currentUser.display_name) { %>
-    <dt>Email</dt>
-    <dd><%= currentUser.email %></dd>
-  <% } %>
+<p class="account__email"><%= currentUser.email %></p>
+<p class="account__summary"><%= summaryText %></p>
 
-  <dt>Skin type</dt>
-  <dd>
-    <% if (!currentUser.skin_type) { %>
-      Not set
-    <% } else if (currentUser.skin_type === 'other' && currentUser.skin_type_other) { %>
-      <%= currentUser.skin_type_other %>
-    <% } else { %>
-      <%= currentUser.skin_type %>
-    <% } %>
-  </dd>
-</dl>
+<h2>Your Details</h2>
+<form method="post" action="/account/profile" class="form" novalidate>
+  <%- include('partials/csrf') %>
+  <div class="field">
+    <label for="display_name">Display name <span class="optional">Optional</span></label>
+    <input id="display_name" name="display_name" type="text" autocomplete="nickname" value="<%= values.display_name %>">
+    <% if (errors.display_name) { %><p class="field__error"><%= errors.display_name %></p><% } %>
+  </div>
+
+  <div class="field">
+    <label for="skin_type">Skin type <span class="optional">Optional</span></label>
+    <select id="skin_type" name="skin_type">
+      <option value="">Prefer not to say</option>
+      <% skinTypes.forEach((type) => { %>
+        <option value="<%= type %>"<%- values.skin_type === type ? ' selected' : '' %>><%= type.charAt(0).toUpperCase() + type.slice(1) %></option>
+      <% }) %>
+    </select>
+    <% if (errors.skin_type) { %><p class="field__error"><%= errors.skin_type %></p><% } %>
+  </div>
+
+  <%# Visible by default so the form still works without JavaScript; register.js hides it. %>
+  <div class="field" id="skin-type-other-field">
+    <label for="skin_type_other">Describe your skin type</label>
+    <input id="skin_type_other" name="skin_type_other" type="text" value="<%= values.skin_type_other %>">
+    <% if (errors.skin_type_other) { %><p class="field__error"><%= errors.skin_type_other %></p><% } %>
+  </div>
+
+  <div class="form__actions"><button type="submit" class="button">Save Details</button></div>
+</form>
+
+<h2>Change Password</h2>
+<% const pw = errors.password || {}; %>
+<form method="post" action="/account/password" class="form" novalidate>
+  <%- include('partials/csrf') %>
+  <% if (errors.password_form) { %><p class="notice" role="alert"><%= errors.password_form %></p><% } %>
+  <div class="field">
+    <label for="current_password">Current password</label>
+    <input id="current_password" name="current_password" type="password" autocomplete="current-password">
+    <% if (pw.current_password) { %><p class="field__error"><%= pw.current_password %></p><% } %>
+  </div>
+  <div class="field">
+    <label for="new_password">New password</label>
+    <input id="new_password" name="new_password" type="password" autocomplete="new-password">
+    <p class="field__hint">8 to 72 characters.</p>
+    <% if (pw.new_password) { %><p class="field__error"><%= pw.new_password %></p><% } %>
+  </div>
+  <div class="field">
+    <label for="confirm_password">New password again</label>
+    <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password">
+    <% if (pw.confirm_password) { %><p class="field__error"><%= pw.confirm_password %></p><% } %>
+  </div>
+  <div class="form__actions"><button type="submit" class="button">Change Password</button></div>
+</form>
 
 <form method="post" action="/logout" class="account__logout">
   <%- include('partials/csrf') %>
   <button type="submit" class="button button--quiet">Log Out</button>
 </form>
+
+<p class="account__danger"><a href="/account/delete">Delete Account</a></p>
+
+<script src="/register.js"></script>
 
 <%- include('partials/foot') %>

@@ -827,3 +827,8 @@ body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
 }
 
 .routine > .field__hint { margin: 0 0 var(--space-3); }
+
+/* Account page */
+.account__email { margin: 0 0 var(--space-1); font-weight: 600; overflow-wrap: anywhere; }
+.account__summary { margin: 0 0 var(--space-5); color: var(--muted); }
+.account__danger { margin: var(--space-6) 0 0; padding-top: var(--space-4); border-top: 1px solid var(--hairline); font-size: 0.9375rem; }
