@@ -411,10 +411,8 @@ summary { cursor: pointer; color: var(--muted); }
 /* The pasted list shown back, with each recognised item marked like with a highlighter */
 .marked {
   max-width: none;
-  max-height: 15rem;
   margin: 0 0 var(--space-5);
   padding: var(--space-4);
-  overflow: auto;
   border: 1.5px solid var(--ink);
   border-radius: var(--blob);
   color: var(--muted);
