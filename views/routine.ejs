@@ -84,9 +84,6 @@
               <% }) %>
             </ul>
             <p class="insight__reason"><%= warning.reason %></p>
-            <% if (warning.inSameProduct) { %>
-              <p class="insight__reason">Both are in the same product.</p>
-            <% } %>
             <p class="insight__source"><a href="<%= warning.sourceUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Source: <%= warning.sourceName || 'link' %> for <%= warning.title %> (opens in a new tab)">Source: <%= warning.sourceName || 'link' %></a></p>
           </article>
         <% }) %>

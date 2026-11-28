@@ -102,3 +102,44 @@ test('summaries are a single plain sentence', () => {
     assert.equal(summary.slice(0, -1).includes('. '), false, `${id}: summary should be one sentence`);
   }
 });
+
+// ---- timing: time-of-day guidance ----
+const { sourceName } = require('../lib/sources');
+const { PUBLISHERS } = require('../lib/sources');
+
+test('every active has timing "morning", "evening" or "either"', () => {
+  for (const entry of actives) {
+    assert.ok(['morning', 'evening', 'either'].includes(entry.timing), `${entry.id}: timing is ${entry.timing}`);
+  }
+});
+
+test('a morning or evening timing needs a source on DermNet, AAD or PMC and a short reason; "either" has neither', () => {
+  const hosts = Object.keys(PUBLISHERS);
+  for (const entry of actives) {
+    if (entry.timing === 'either') {
+      assert.equal(entry.timingSourceUrl, undefined, `${entry.id}: "either" must not carry a source`);
+      assert.equal(entry.timingReason, undefined, `${entry.id}: "either" must not carry a reason`);
+      continue;
+    }
+    assert.match(entry.timingSourceUrl || '', /^https:\/\//, `${entry.id}: timingSourceUrl must be https`);
+    const host = new URL(entry.timingSourceUrl).hostname.replace(/^www\./, '');
+    assert.ok(hosts.some((h) => host === h || host.endsWith(`.${h}`)), `${entry.id}: ${host} is not DermNet, AAD or PMC`);
+    assert.notEqual(sourceName(entry.timingSourceUrl), host, `${entry.id}: unknown publisher`);
+    assert.equal(typeof entry.timingReason, 'string');
+    assert.ok(entry.timingReason.length > 0 && entry.timingReason.length <= 160, `${entry.id}: timingReason must be one short sentence`);
+    assert.match(entry.timingReason, /\.$/, `${entry.id}: timingReason must be a sentence`);
+  }
+});
+
+test('the verified timings: exactly adapalene and the two AHAs listed in the PR table, nothing else', () => {
+  const set = (t) => actives.filter((a) => a.timing === t).map((a) => a.id).sort();
+  assert.deepEqual(set('evening'), ['adapalene', 'glycolic-acid', 'lactic-acid']);
+  assert.deepEqual(set('morning'), []);
+});
+
+test('the AHA timing reason says "at night" and "if needed", so it reads as a suggestion', () => {
+  for (const id of ['glycolic-acid', 'lactic-acid']) {
+    const entry = actives.find((a) => a.id === id);
+    assert.match(entry.timingReason, /at night, twice daily if needed\.$/);
+  }
+});

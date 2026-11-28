@@ -5,7 +5,8 @@
     "inciAliases": ["Retinol"],
     "category": "retinoid",
     "summary": "A form of vitamin A commonly used in night creams and serums aimed at the look of fine lines and uneven texture.",
-    "sourceUrl": "https://dermnetnz.org/topics/topical-retinoids"
+    "sourceUrl": "https://dermnetnz.org/topics/topical-retinoids",
+    "timing": "either"
   },
   {
     "id": "retinal",
@@ -13,7 +14,8 @@
     "inciAliases": ["Retinal", "Retinaldehyde"],
     "category": "retinoid",
     "summary": "A form of vitamin A that is one step closer to retinoic acid than retinol, used in leave-on products for the look of fine lines.",
-    "sourceUrl": "https://dermnetnz.org/topics/topical-retinoids"
+    "sourceUrl": "https://dermnetnz.org/topics/topical-retinoids",
+    "timing": "either"
   },
   {
     "id": "retinyl-palmitate",
@@ -21,7 +23,8 @@
     "inciAliases": ["Retinyl Palmitate"],
     "category": "retinoid",
     "summary": "A gentler, ester form of vitamin A often added in small amounts to moisturisers.",
-    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649105"
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649105",
+    "timing": "either"
   },
   {
     "id": "hydroxypinacolone-retinoate",
@@ -29,7 +32,8 @@
     "inciAliases": ["Hydroxypinacolone Retinoate"],
     "category": "retinoid",
     "summary": "A newer vitamin A ester used in serums as an alternative to retinol.",
-    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649105"
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649105",
+    "timing": "either"
   },
   {
     "id": "adapalene",
@@ -37,7 +41,10 @@
     "inciAliases": ["Adapalene"],
     "category": "retinoid",
     "summary": "A synthetic retinoid sold as a gel or cream, available without a prescription in some countries and by prescription in others.",
-    "sourceUrl": "https://dermnetnz.org/topics/topical-retinoids"
+    "sourceUrl": "https://dermnetnz.org/topics/topical-retinoids",
+    "timing": "evening",
+    "timingSourceUrl": "https://dermnetnz.org/topics/topical-retinoids",
+    "timingReason": "DermNet describes applying topical retinoids, including adapalene, once daily at bedtime."
   },
   {
     "id": "glycolic-acid",
@@ -45,7 +52,10 @@
     "inciAliases": ["Glycolic Acid"],
     "category": "aha",
     "summary": "A small alpha hydroxy acid used in exfoliating toners, serums and peels to loosen dead surface cells.",
-    "sourceUrl": "https://dermnetnz.org/topics/alpha-hydroxy-acid-facial-treatments"
+    "sourceUrl": "https://dermnetnz.org/topics/alpha-hydroxy-acid-facial-treatments",
+    "timing": "evening",
+    "timingSourceUrl": "https://dermnetnz.org/topics/alpha-hydroxy-acid-facial-treatments",
+    "timingReason": "DermNet says leave-on alpha hydroxy acid products should be applied at night, twice daily if needed."
   },
   {
     "id": "lactic-acid",
@@ -53,7 +63,10 @@
     "inciAliases": ["Lactic Acid"],
     "category": "aha",
     "summary": "An alpha hydroxy acid that exfoliates the skin surface and is often found in milder exfoliating products.",
-    "sourceUrl": "https://dermnetnz.org/topics/alpha-hydroxy-acid-facial-treatments"
+    "sourceUrl": "https://dermnetnz.org/topics/alpha-hydroxy-acid-facial-treatments",
+    "timing": "evening",
+    "timingSourceUrl": "https://dermnetnz.org/topics/alpha-hydroxy-acid-facial-treatments",
+    "timingReason": "DermNet says leave-on alpha hydroxy acid products should be applied at night, twice daily if needed."
   },
   {
     "id": "mandelic-acid",
@@ -61,7 +74,8 @@
     "inciAliases": ["Mandelic Acid"],
     "category": "aha",
     "summary": "An alpha hydroxy acid with larger molecules than glycolic acid, used in exfoliating serums and peels.",
-    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6122508/"
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6122508/",
+    "timing": "either"
   },
   {
     "id": "gluconolactone",
@@ -69,7 +83,8 @@
     "inciAliases": ["Gluconolactone"],
     "category": "pha",
     "summary": "A polyhydroxy acid used for gentle exfoliation in products made for skin that dislikes stronger acids.",
-    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3047947/"
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3047947/",
+    "timing": "either"
   },
   {
     "id": "lactobionic-acid",
@@ -77,7 +92,8 @@
     "inciAliases": ["Lactobionic Acid"],
     "category": "pha",
     "summary": "A polyhydroxy acid used for mild exfoliation and as a moisture-binding ingredient.",
-    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3362829/"
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3362829/",
+    "timing": "either"
   },
   {
     "id": "salicylic-acid",
@@ -85,7 +101,8 @@
     "inciAliases": ["Salicylic Acid"],
     "category": "bha",
     "summary": "An oil-soluble beta hydroxy acid used in cleansers and treatments for oily or clogged-looking skin.",
-    "sourceUrl": "https://dermnetnz.org/topics/salicylic-acid"
+    "sourceUrl": "https://dermnetnz.org/topics/salicylic-acid",
+    "timing": "either"
   },
   {
     "id": "l-ascorbic-acid",
@@ -93,7 +110,8 @@
     "inciAliases": ["Ascorbic Acid", "L-Ascorbic Acid"],
     "category": "vitamin-c",
     "summary": "The pure form of vitamin C, used in serums as an antioxidant; it breaks down easily when exposed to air and light.",
-    "sourceUrl": "https://dermnetnz.org/topics/topical-vitamin-c"
+    "sourceUrl": "https://dermnetnz.org/topics/topical-vitamin-c",
+    "timing": "either"
   },
   {
     "id": "sodium-ascorbyl-phosphate",
@@ -101,7 +119,8 @@
     "inciAliases": ["Sodium Ascorbyl Phosphate"],
     "category": "vitamin-c",
     "summary": "A water-soluble, more stable derivative of vitamin C used in lightweight serums and creams.",
-    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13588479"
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13588479",
+    "timing": "either"
   },
   {
     "id": "magnesium-ascorbyl-phosphate",
@@ -109,7 +128,8 @@
     "inciAliases": ["Magnesium Ascorbyl Phosphate"],
     "category": "vitamin-c",
     "summary": "A water-soluble, stable derivative of vitamin C found in gentler vitamin C products.",
-    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13588479"
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13588479",
+    "timing": "either"
   },
   {
     "id": "ascorbyl-glucoside",
@@ -117,7 +137,8 @@
     "inciAliases": ["Ascorbyl Glucoside"],
     "category": "vitamin-c",
     "summary": "Vitamin C bound to a sugar molecule to make it more stable in water-based formulas.",
-    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13588479"
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13588479",
+    "timing": "either"
   },
   {
     "id": "ascorbyl-tetraisopalmitate",
@@ -125,7 +146,8 @@
     "inciAliases": ["Ascorbyl Tetraisopalmitate"],
     "category": "vitamin-c",
     "summary": "An oil-soluble vitamin C derivative used in creams and oil-based serums.",
-    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13588479"
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13588479",
+    "timing": "either"
   },
   {
     "id": "ethyl-ascorbic-acid",
@@ -133,7 +155,8 @@
     "inciAliases": ["3-O-Ethyl Ascorbic Acid", "Ethyl Ascorbic Acid"],
     "category": "vitamin-c",
     "summary": "A stable vitamin C derivative that dissolves in both water and oil, used in serums.",
-    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9495646/"
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9495646/",
+    "timing": "either"
   },
   {
     "id": "niacinamide",
@@ -141,7 +164,8 @@
     "inciAliases": ["Niacinamide", "Nicotinamide"],
     "category": "brightening",
     "summary": "A form of vitamin B3 used in serums and moisturisers for the look of uneven tone and visible pores.",
-    "sourceUrl": "https://dermnetnz.org/topics/nicotinamide"
+    "sourceUrl": "https://dermnetnz.org/topics/nicotinamide",
+    "timing": "either"
   },
   {
     "id": "benzoyl-peroxide",
@@ -149,7 +173,8 @@
     "inciAliases": ["Benzoyl Peroxide"],
     "category": "benzoyl-peroxide",
     "summary": "An antibacterial, peeling ingredient used in washes and gels made for blemish-prone skin; it can bleach fabric.",
-    "sourceUrl": "https://dermnetnz.org/topics/benzoyl-peroxide"
+    "sourceUrl": "https://dermnetnz.org/topics/benzoyl-peroxide",
+    "timing": "either"
   },
   {
     "id": "azelaic-acid",
@@ -157,7 +182,8 @@
     "inciAliases": ["Azelaic Acid"],
     "category": "acne",
     "summary": "A dicarboxylic acid used in creams and gels for blemish-prone and redness-prone skin.",
-    "sourceUrl": "https://dermnetnz.org/topics/azelaic-acid"
+    "sourceUrl": "https://dermnetnz.org/topics/azelaic-acid",
+    "timing": "either"
   },
   {
     "id": "sulfur",
@@ -165,7 +191,8 @@
     "inciAliases": ["Sulfur"],
     "category": "acne",
     "summary": "A mineral long used in masks and spot treatments for oily, blemish-prone skin.",
-    "sourceUrl": "https://dermnetnz.org/topics/topical-treatment-for-acne"
+    "sourceUrl": "https://dermnetnz.org/topics/topical-treatment-for-acne",
+    "timing": "either"
   },
   {
     "id": "tranexamic-acid",
@@ -173,7 +200,8 @@
     "inciAliases": ["Tranexamic Acid"],
     "category": "brightening",
     "summary": "An amino acid derivative used in serums aimed at the look of dark patches and uneven tone.",
-    "sourceUrl": "https://dermnetnz.org/topics/tranexamic-acid"
+    "sourceUrl": "https://dermnetnz.org/topics/tranexamic-acid",
+    "timing": "either"
   },
   {
     "id": "kojic-acid",
@@ -181,7 +209,8 @@
     "inciAliases": ["Kojic Acid"],
     "category": "brightening",
     "summary": "A by-product of fungal fermentation used in products aimed at the look of dark spots; it can irritate sensitive skin.",
-    "sourceUrl": "https://dermnetnz.org/topics/bleaching-agents"
+    "sourceUrl": "https://dermnetnz.org/topics/bleaching-agents",
+    "timing": "either"
   },
   {
     "id": "alpha-arbutin",
@@ -189,7 +218,8 @@
     "inciAliases": ["Alpha-Arbutin"],
     "category": "brightening",
     "summary": "A plant-inspired, hydroquinone-related ingredient used in serums aimed at the look of dark spots.",
-    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8301119/"
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8301119/",
+    "timing": "either"
   },
   {
     "id": "urea",
@@ -197,7 +227,8 @@
     "inciAliases": ["Urea"],
     "category": "hydration-and-barrier",
     "summary": "A moisture-binding ingredient naturally present in skin, used in rich creams, especially for dry or rough areas.",
-    "sourceUrl": "https://dermnetnz.org/topics/urea"
+    "sourceUrl": "https://dermnetnz.org/topics/urea",
+    "timing": "either"
   },
   {
     "id": "hyaluronic-acid",
@@ -205,7 +236,8 @@
     "inciAliases": ["Hyaluronic Acid", "Sodium Hyaluronate"],
     "category": "hydration-and-barrier",
     "summary": "A water-attracting molecule used in serums and moisturisers to help skin feel plumper and more hydrated.",
-    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12731180/"
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12731180/",
+    "timing": "either"
   },
   {
     "id": "ferulic-acid",
@@ -213,7 +245,8 @@
     "inciAliases": ["Ferulic Acid"],
     "category": "antioxidant",
     "summary": "A plant antioxidant often paired with vitamin C in serums to help keep the formula stable.",
-    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12175833/"
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12175833/",
+    "timing": "either"
   },
   {
     "id": "tocopherol",
@@ -221,6 +254,7 @@
     "inciAliases": ["Tocopherol"],
     "category": "antioxidant",
     "summary": "An oil-soluble form of vitamin E used as an antioxidant and conditioning ingredient in creams and oils.",
-    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4976416/"
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4976416/",
+    "timing": "either"
   }
 ]
