@@ -15,7 +15,7 @@ Ingredient lists on skincare labels are long, written in INCI names, and hard to
 ## Features
 
 - **Ingredient analyser (no login needed):** paste a list, press Analyse Ingredients, and get one expandable item per known active with a short summary, its category and a source link. Keyboard friendly, and it respects reduced-motion settings.
-- **Known Actives panel:** a searchable, scrollable list of the 28 actives the app recognises.
+- **Known Actives panel:** a searchable, scrollable list of the 34 actives the app recognises.
 - **Accounts:** register and log in with an email and password, and optionally save a skin type.
 - **My Products:** add, list and delete your own products. Actives are worked out when the page is read, not stored.
 - **Save what you analysed:** after analysing a list, logged-in users can name it and save it to My Products, then add it to the Morning or Evening routine from a toast. Guests are asked to create an account and the pasted list is kept in the browser tab through sign-up. Your details live on a small Account page.
@@ -28,7 +28,7 @@ Node.js 22, Express 5, EJS templates, PostgreSQL (Neon) through `pg`, Passport (
 
 ## How Sources Are Handled
 
-The data is in [`data/actives.json`](data/actives.json) (28 actives) and [`data/rules.json`](data/rules.json) (4 rules).
+The data is in [`data/actives.json`](data/actives.json) (34 actives) and [`data/rules.json`](data/rules.json) (4 rules).
 
 - Every `sourceUrl` is a page that was actually opened and names that exact ingredient or combination. No link was added from memory. Tests check that each one is a non-empty `https` URL.
 - Actives are sourced from DermNet NZ where it has a page, and from review articles on PMC otherwise. Two candidates (bakuchiol and betaine salicylate) were dropped because no source could be verified.
@@ -71,7 +71,7 @@ Optional: `TRUST_PROXY_HOPS` (a whole number from 1 to 10, default 3) is how man
 ## Known Limitations
 
 - The CSRF token is not single-use and stops working when the session changes (another tab that logged out shows a 403 and a reload fixes it), a browser that blocks cookies cannot log in or register, the rate limit is per IP only (no limit per email, and people who share an IP share one limit), and registration reveals whether an email is already registered.
-- Only 28 actives and 4 rules, matched by exact name (no fuzzy matching), so "no known actives found" does not mean a product has none, and "no warning" does not mean a routine suits you.
+- Only 34 actives and 4 rules, matched by exact name (no fuzzy matching), so "no known actives found" does not mean a product has none, and "no warning" does not mean a routine suits you.
 - Warnings work on actives, not on formulas: concentration, pH and how a product is made are not considered, and alternate-day routines are not modelled.
 - Products cannot be edited, routines cannot be reordered, and there is no limit or paging on products.
 - Analysing a list needs JavaScript, and only the first 5,000 characters of a list are checked.
