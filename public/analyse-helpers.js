@@ -227,12 +227,15 @@
     return typeof first === 'string' && first !== '' ? first : 'We could not save this product. Please try again.';
   }
 
+  var SCAN_NOTE = "Your list didn't use commas, so we searched the whole text.";
+
   return {
     PENDING_KEY: PENDING_KEY,
     PENDING_MAX_AGE_MS: PENDING_MAX_AGE_MS,
     encodePending: encodePending,
     decodePending: decodePending,
     saveErrorMessage: saveErrorMessage,
+    SCAN_NOTE: SCAN_NOTE,
     OPEN_MS: OPEN_MS,
     CLOSE_MS: CLOSE_MS,
     STAGGER_MS: STAGGER_MS,
