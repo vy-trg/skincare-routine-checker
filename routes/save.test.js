@@ -124,3 +124,13 @@ test('account page: shows the user\'s details; a guest is sent to log in', async
     assert.equal(res.headers.get('location'), '/login');
   });
 });
+
+test('account page: Log Out is a POST form with the CSRF token, and the nav no longer has it', async () => {
+  await withServer(me, fakeStores(), async (base) => {
+    const html = await (await fetch(`${base}/account`)).text();
+    const nav = html.slice(html.indexOf('<nav'), html.indexOf('</nav>'));
+    assert.doesNotMatch(nav, /Log Out/);
+    assert.match(html, /<form method="post" action="\/logout" class="account__logout">\s*<input type="hidden" name="_csrf" value="tok">\s*<button type="submit" class="button button--quiet">Log Out<\/button>/);
+    assert.deepEqual([...nav.matchAll(/>([^<]+)<\/a>/g)].map((m) => m[1]), ['Home', 'Products', 'Routines', 'Help', 'Account']);
+  });
+});

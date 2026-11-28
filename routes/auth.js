@@ -33,6 +33,11 @@ router.get('/', (req, res) => {
   });
 });
 
+// Public: plain-language answers. Nothing here reads the database.
+router.get('/help', (req, res) => {
+  res.render('help', { title: 'Help' });
+});
+
 router.get('/login', (req, res) => {
   if (req.isAuthenticated()) return res.redirect('/');
   res.render('login', { title: 'Log In', errors: {}, values: {} });

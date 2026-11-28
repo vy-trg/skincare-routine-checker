@@ -23,4 +23,9 @@
   </dd>
 </dl>
 
+<form method="post" action="/logout" class="account__logout">
+  <%- include('partials/csrf') %>
+  <button type="submit" class="button button--quiet">Log Out</button>
+</form>
+
 <%- include('partials/foot') %>
