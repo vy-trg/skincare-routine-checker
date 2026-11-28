@@ -109,7 +109,7 @@ test('password: a wrong current password is 401 (that is what the limiter counts
   });
 });
 
-test('password: weak, mismatched, missing or unchanged passwords are 400 and never reach the hash', async () => {
+test('password: weak, mismatched, missing or unchanged passwords are 400 and never change the hash', async () => {
   const accounts = fakeAccounts();
   await withServer(me, accounts, async (base) => {
     const cases = [
@@ -123,7 +123,39 @@ test('password: weak, mismatched, missing or unchanged passwords are 400 and nev
       assert.equal(res.status, 400);
       assert.match(await res.text(), message);
     }
-    assert.ok(!accounts.calls.some((c) => c[0] === 'getPasswordHash' || c[0] === 'setPassword'));
+    assert.ok(!accounts.calls.some((c) => c[0] === 'setPassword'));
+  });
+});
+
+test('password: a wrong current password AND a short new one: both errors show, status 401, nothing echoed', async () => {
+  const accounts = fakeAccounts();
+  await withServer(me, accounts, async (base) => {
+    const res = await fetch(`${base}/account/password`, post({ current_password: 'not-it-at-all', new_password: 'short', confirm_password: 'short' }));
+    assert.equal(res.status, 401, 'a wrong current password is what the limiter counts');
+    const html = await res.text();
+    assert.match(html, /That is not your current password\./);
+    assert.match(html, /at least 8 characters/);
+    assert.doesNotMatch(html, /not-it-at-all|value="short"/);
+    assert.ok(!accounts.calls.some((c) => c[0] === 'setPassword'));
+  });
+});
+
+test('password: wrong current + mismatch + too long: every error sits next to its field', async () => {
+  await withServer(me, fakeAccounts(), async (base) => {
+    const res = await fetch(`${base}/account/password`, post({ current_password: 'nope-nope-1', new_password: 'x'.repeat(73), confirm_password: 'y' }));
+    assert.equal(res.status, 401);
+    const html = await res.text();
+    for (const field of ['current_password', 'new_password', 'confirm_password']) {
+      assert.match(html, new RegExp('id="' + field + '"[^>]*>(?:\\s*<p class="field__hint">[^<]*</p>)?\\s*<p class="field__error">'), field + ' has its error right after the input');
+    }
+  });
+});
+
+test('password: "same as the old one" is only said when the current password is right', async () => {
+  await withServer(me, fakeAccounts(), async (base) => {
+    const wrong = await (await fetch(`${base}/account/password`, post({ current_password: 'typed-wrong-1', new_password: 'typed-wrong-1', confirm_password: 'typed-wrong-1' }))).text();
+    assert.match(wrong, /That is not your current password\./);
+    assert.doesNotMatch(wrong, /different from your current one/);
   });
 });
 
