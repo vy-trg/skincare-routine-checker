@@ -1,0 +1,21 @@
+<%- include('partials/head', { title, navCurrent: 'account' }) %>
+
+<h1>Delete Account</h1>
+
+<p>This permanently deletes your account, your products and your Morning and Evening routines (<%= summaryText %>) and logs you out on every device. It cannot be undone, and there is no export.</p>
+
+<form method="post" action="/account/delete" class="form" novalidate>
+  <%- include('partials/csrf') %>
+  <div class="field">
+    <label for="confirm_email">Type your email to confirm</label>
+    <input id="confirm_email" name="confirm_email" type="email" autocomplete="off" aria-describedby="confirm-hint" value="<%= typed %>">
+    <p id="confirm-hint" class="field__hint">Your email is <strong><%= currentUser.email %></strong>.</p>
+    <% if (error) { %><p class="field__error"><%= error %></p><% } %>
+  </div>
+  <div class="form__actions">
+    <button type="submit" class="button">Delete My Account</button>
+    <a class="button button--quiet" href="/account">Cancel</a>
+  </div>
+</form>
+
+<%- include('partials/foot') %>
