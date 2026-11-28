@@ -37,13 +37,13 @@
             </ul>
           <% } %>
           <%- include('partials/product-info', { info: product.info, name: product.name }) %>
-        </div>
-        <div class="product__actions">
-          <a class="button button--quiet button--small" href="/products/<%= product.id %>/edit" aria-label="Edit <%= product.name %>">Edit</a>
-          <form method="post" action="/products/<%= product.id %>/delete">
-            <%- include('partials/csrf') %>
-            <button type="submit" class="button button--quiet button--small" aria-label="Delete <%= product.name %>">Delete</button>
-          </form>
+          <div class="product__actions">
+            <a class="button button--quiet button--small" href="/products/<%= product.id %>/edit" aria-label="Edit <%= product.name %>">Edit</a>
+            <form method="post" action="/products/<%= product.id %>/delete">
+              <%- include('partials/csrf') %>
+              <button type="submit" class="button button--quiet button--small" aria-label="Delete <%= product.name %>">Delete</button>
+            </form>
+          </div>
         </div>
       </li>
     <% }) %>

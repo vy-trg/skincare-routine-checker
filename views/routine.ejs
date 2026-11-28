@@ -27,12 +27,13 @@
         <% if (panel.items.length > 1) { %><p class="field__hint"><%= page.orderNote.text %> <a href="<%= page.orderNote.sourceUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Source: <%= page.orderNote.sourceName %> for the order of the steps (opens in a new tab)">Source: <%= page.orderNote.sourceName %></a></p><% } %>
         <ol class="steps">
           <% panel.items.forEach((item, index) => { %>
-            <li class="step" style="--i: <%= index %>">
+            <li class="step" id="step-<%= panel.period %>-<%= item.id %>" style="--i: <%= index %>">
               <span class="step__number" aria-hidden="true"><%= item.step %></span>
               <%- include('partials/product-icon', { category: item.mainCategory, art: item.id }) %>
               <div class="step__main">
                 <strong class="step__name"><%= item.name %></strong>
                 <% if (item.typeName) { %><span class="list__meta"><%= item.typeName %><% if (item.typeGuessed) { %> · Type guessed from the name. <a href="/products/<%= item.id %>/edit">Edit</a><% } %></span><% } %>
+                <% if (item.inBoth) { %><p class="timing__reason"><%= page.bothNote %></p><% } %>
                 <% if (item.actives.length > 0) { %>
                   <ul class="chips" aria-label="Known actives in <%= item.name %>">
                     <% item.actives.forEach((active) => { %>
@@ -59,6 +60,26 @@
               <div>
                 <strong class="step__name"><%= item.name %></strong>
                 <%- include('partials/timing', { info: item.info, name: item.name }) %>
+              </div>
+              <form method="post" action="/routines/<%= panel.period %>/items">
+                <%- include('partials/csrf') %>
+                <input type="hidden" name="product_id" value="<%= item.id %>">
+                <button type="submit" class="button button--small" aria-label="Add <%= item.name %> to <%= panel.shortLabel %>">Add</button>
+              </form>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+
+      <% if (panel.unsure.length > 0) { %>
+        <h3 class="routine__subhead">Not Sure When? Check the Label</h3>
+        <ul class="suggested">
+          <% panel.unsure.forEach((item) => { %>
+            <li class="suggested__item">
+              <div>
+                <strong class="step__name"><%= item.name %></strong>
+                <%# Only the explanation: the "No Set Time" label is left out here, the heading already says it %>
+                <p class="timing__reason"><%= item.info.timing.note %></p>
               </div>
               <form method="post" action="/routines/<%= panel.period %>/items">
                 <%- include('partials/csrf') %>
@@ -100,9 +121,9 @@
               <%= warning.level %>
             </p>
             <h4 class="insight__title"><%= warning.headline %><span class="status-live">: <%= warning.title %></span></h4>
-            <ul class="chips" aria-label="The two actives">
-              <% warning.pair.forEach((name) => { %>
-                <li><%- include('partials/chip', { text: name, category: '' }) %></li>
+            <ul class="chips" aria-label="The two actives and the products they come from">
+              <% warning.chips.forEach((chip) => { %>
+                <li><a class="chip chip--link" href="<%= chip.href %>"><%= chip.label %></a></li>
               <% }) %>
             </ul>
             <p class="insight__reason"><%= warning.reason %></p>

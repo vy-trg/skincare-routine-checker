@@ -347,10 +347,10 @@ details { margin-top: var(--space-2); font-size: 0.9375rem; }
 summary { cursor: pointer; color: var(--muted); }
 .ingredients { white-space: pre-wrap; }
 /* Products: an icon, then the name, chips, suggested time and the disclosures */
-.product { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto; align-items: start; animation-delay: calc(min(var(--i, 0), 10) * 30ms); }
-.product__actions { display: flex; flex-direction: column; gap: var(--space-2); align-items: stretch; }
+.product { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); align-items: start; animation-delay: calc(min(var(--i, 0), 10) * 30ms); }
+.product__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: var(--space-3); }
 .product__actions form { margin: 0; }
-.product__actions .button { text-align: center; text-decoration: none; }
+.product__actions .button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .form__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
 .field__optional { font-weight: 400; color: var(--muted); }
 .product[hidden] { display: none; }
@@ -399,6 +399,9 @@ summary { cursor: pointer; color: var(--muted); }
   line-height: 1.6;
 }
 
+.chip--link { color: var(--ink); text-decoration: none; }
+.chip--link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.step { scroll-margin-top: var(--space-5); }
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
 
 /* ------------------------------------------------------------------
