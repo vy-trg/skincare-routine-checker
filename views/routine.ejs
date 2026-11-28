@@ -1,7 +1,9 @@
 <%- include('partials/head', { title, wide: true, routine: true, navCurrent: 'routines' }) %>
 
+<% const daysError = typeof locals.daysError !== 'undefined' ? locals.daysError : null; const savedDays = Boolean(locals.savedDays); %>
 <div class="routine-head">
   <h1>Your Routines</h1>
+  <% if (savedDays) { %><p class="notice notice--info" role="status">Days saved.</p><% } %>
 </div>
 
 <% const toast = typeof removed !== 'undefined' ? removed : null; %>
@@ -34,6 +36,7 @@
                 <strong class="step__name"><%= item.name %></strong>
                 <% if (item.typeName) { %><span class="list__meta"><%= item.typeName %><% if (item.typeGuessed) { %> · Type guessed from the name. <a href="/products/<%= item.id %>/edit">Edit</a><% } %></span><% } %>
                 <% if (item.inBoth) { %><p class="timing__reason"><%= page.bothNote %></p><% } %>
+                <p class="timing__reason step__days">Days: <%= item.daysText %></p>
                 <% if (item.actives.length > 0) { %>
                   <ul class="chips" aria-label="Known actives in <%= item.name %>">
                     <% item.actives.forEach((active) => { %>
@@ -42,6 +45,21 @@
                   </ul>
                 <% } %>
                 <%- include('partials/product-info', { info: item.info, name: item.name }) %>
+                <% const daysFailed = daysError && daysError.id === item.id && panel.isCurrent; %>
+                <details class="days"<%= daysFailed ? ' open' : '' %>>
+                  <summary>Change Days</summary>
+                  <form method="post" action="/routines/<%= panel.period %>/items/<%= item.id %>/days" class="days__form">
+                    <%- include('partials/csrf') %>
+                    <fieldset>
+                      <legend>Days to use <%= item.name %> in the <%= panel.shortLabel %> routine</legend>
+                      <% item.dayChecks.forEach((d) => { %>
+                        <label class="days__day"><input type="checkbox" name="days" value="<%= d.day %>"<%= d.checked ? ' checked' : '' %>> <span><%= d.label %></span></label>
+                      <% }) %>
+                    </fieldset>
+                    <% if (daysFailed) { %><p class="field__error" role="alert"><%= daysError.message %></p><% } %>
+                    <button type="submit" class="button button--small">Save Days</button>
+                  </form>
+                </details>
               </div>
               <form method="post" action="/routines/<%= panel.period %>/items/<%= item.id %>/delete" class="step__remove">
                 <%- include('partials/csrf') %>
@@ -126,6 +144,7 @@
                 <li><a class="chip chip--link" href="<%= chip.href %>"><%= chip.label %></a></li>
               <% }) %>
             </ul>
+            <% if (warning.daysText) { %><p class="insight__days"><%= warning.daysText %></p><% } %>
             <p class="insight__reason"><%= warning.reason %></p>
             <p class="insight__source"><a href="<%= warning.sourceUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Source: <%= warning.sourceName || 'link' %> for <%= warning.title %> (opens in a new tab)">Source: <%= warning.sourceName || 'link' %></a></p>
           </article>
@@ -156,6 +175,7 @@
       <%- include('partials/csrf') %>
       <input type="hidden" name="product_id" value="<%= toast.id %>">
       <% if (toast.position) { %><input type="hidden" name="position" value="<%= toast.position %>"><% } %>
+      <% if (toast.days) { %><input type="hidden" name="days" value="<%= toast.days %>"><% } %>
       <button type="submit" class="toast__undo">Undo</button>
     </form>
   </div>
