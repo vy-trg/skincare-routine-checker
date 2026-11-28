@@ -192,7 +192,9 @@
   var saveName = document.getElementById('save-name');
   var saveIngredients = document.getElementById('save-ingredients');
   var saveError = document.getElementById('save-error');
+  var saveType = document.getElementById('save-type');
   var saveButton = document.getElementById('save-button');
+  if (window.ProductTypes && saveName) window.ProductTypes.bindGuess(saveName, saveType);
   var SAVE_LABEL = saveButton ? saveButton.textContent : '';
   var saving = false;
   var saved = false;
@@ -206,6 +208,7 @@
   function openSaveForm(text) {
     saveIngredients.value = text;
     saveName.value = '';
+    if (saveType) saveType.value = '';
     saveError.hidden = true;
     saveName.removeAttribute('aria-invalid');
     saved = false;
@@ -234,7 +237,7 @@
       var response = await fetch('/products', {
         method: 'POST',
         headers: { Accept: 'application/json' },
-        body: new URLSearchParams({ _csrf: csrfField(), name: name, ingredients: saveIngredients.value }),
+        body: new URLSearchParams({ _csrf: csrfField(), name: name, type: saveType ? saveType.value : '', ingredients: saveIngredients.value }),
       });
       var data = null;
       try {

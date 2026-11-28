@@ -6,6 +6,10 @@
   <p class="notice notice--info" role="status">Saved <%= saved.name %>. Add it to your <a href="/routines/am">Morning</a> or <a href="/routines/pm">Evening</a> routine from Routines.</p>
 <% } %>
 
+<% if (typeof updated !== 'undefined' && updated) { %>
+  <p class="notice notice--info" role="status">Updated <%= updated.name %>.</p>
+<% } %>
+
 <% if (products.length === 0) { %>
   <div class="empty">
     <p class="empty__title">No products yet.</p>
@@ -24,6 +28,7 @@
         <%- include('partials/product-icon', { category: product.info.mainCategory, art: product.id }) %>
         <div class="list__main">
           <strong class="step__name"><%= product.name %></strong>
+          <% if (product.typeName) { %><span class="list__meta"><%= product.typeName %></span><% } %>
           <% if (product.info.actives.length > 0) { %>
             <ul class="chips" aria-label="Known actives in <%= product.name %>">
               <% product.info.actives.forEach((active) => { %>
@@ -33,10 +38,13 @@
           <% } %>
           <%- include('partials/product-info', { info: product.info, name: product.name }) %>
         </div>
-        <form method="post" action="/products/<%= product.id %>/delete">
-          <%- include('partials/csrf') %>
-          <button type="submit" class="button button--quiet button--small" aria-label="Delete <%= product.name %>">Delete</button>
-        </form>
+        <div class="product__actions">
+          <a class="button button--quiet button--small" href="/products/<%= product.id %>/edit" aria-label="Edit <%= product.name %>">Edit</a>
+          <form method="post" action="/products/<%= product.id %>/delete">
+            <%- include('partials/csrf') %>
+            <button type="submit" class="button button--quiet button--small" aria-label="Delete <%= product.name %>">Delete</button>
+          </form>
+        </div>
       </li>
     <% }) %>
   </ul>
@@ -54,6 +62,8 @@
     <% if (errors.name) { %><p class="field__error"><%= errors.name %></p><% } %>
   </div>
 
+  <%- include('partials/type-select', { id: 'type', selected: values.type || '', options: typeOptions, error: errors.type }) %>
+
   <div class="field">
     <label for="ingredients">Ingredients</label>
     <textarea id="ingredients" name="ingredients" rows="6"><%= values.ingredients || '' %></textarea>
@@ -64,6 +74,7 @@
   <button type="submit" class="button">Add Product</button>
 </form>
 
+<script src="/product-types.js"></script>
 <script src="/products.js"></script>
 
 <%- include('partials/foot') %>

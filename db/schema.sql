@@ -43,5 +43,6 @@ CREATE TABLE "session" (
 
 CREATE INDEX "IDX_session_expire" ON "session" ("expire");
 
--- Applied after the first version (record every ALTER here; Neon dev first, then production):
--- 2026-11-29 (PR E): ALTER TABLE products ADD COLUMN product_type TEXT CHECK (product_type IN ('cleanser', 'toner', 'essence', 'serum', 'treatment', 'eye-cream', 'moisturiser', 'oil', 'sunscreen', 'mask', 'other'));
+-- Applied after the first version (record every ALTER here; Neon dev first, then production). Safe to run twice.
+-- 2026-11-29 (PR E):
+ALTER TABLE products ADD COLUMN IF NOT EXISTS product_type TEXT CHECK (product_type IN ('cleanser', 'toner', 'essence', 'serum', 'treatment', 'eye-cream', 'moisturiser', 'oil', 'sunscreen', 'mask', 'other'));

@@ -9,7 +9,7 @@ function createProductStore(pool) {
     // All products of one user, newest first.
     async list(userId) {
       const { rows } = await pool.query(
-        `SELECT id, name, ingredients_raw, created_at
+        `SELECT id, name, ingredients_raw, product_type, created_at
            FROM products
           WHERE user_id = $1
           ORDER BY created_at DESC, id DESC`,
@@ -19,14 +19,38 @@ function createProductStore(pool) {
     },
 
     // `product` is already validated (lib/products.js validateProduct).
-    async add(userId, { name, ingredients }) {
+    async add(userId, { name, ingredients, type }) {
       const { rows } = await pool.query(
-        `INSERT INTO products (user_id, name, ingredients_raw)
-         VALUES ($1, $2, $3)
+        `INSERT INTO products (user_id, name, ingredients_raw, product_type)
+         VALUES ($1, $2, $3, $4)
          RETURNING id, name`,
-        [userId, name, ingredients],
+        [userId, name, ingredients, type || null],
       );
       return rows[0];
+    },
+
+    // One product of THIS user, or null (missing id and another user's id look the same).
+    async get(userId, productId) {
+      const { rows } = await pool.query(
+        `SELECT id, name, ingredients_raw, product_type
+           FROM products
+          WHERE id = $1 AND user_id = $2`,
+        [productId, userId],
+      );
+      return rows[0] || null;
+    },
+
+    // Changes one product of THIS user; `product` is already validated. { id, name } or null when it is not theirs.
+    // The routines keep the product: routine_items points at the product id, which does not change.
+    async update(userId, productId, { name, ingredients, type }) {
+      const { rows } = await pool.query(
+        `UPDATE products
+            SET name = $3, ingredients_raw = $4, product_type = $5
+          WHERE id = $1 AND user_id = $2
+          RETURNING id, name`,
+        [productId, userId, name, ingredients, type || null],
+      );
+      return rows[0] || null;
     },
 
     // true if a product of THIS user was deleted. false for a missing id and for another user's id

@@ -348,6 +348,11 @@ summary { cursor: pointer; color: var(--muted); }
 .ingredients { white-space: pre-wrap; }
 /* Products: an icon, then the name, chips, suggested time and the disclosures */
 .product { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto; align-items: start; animation-delay: calc(min(var(--i, 0), 10) * 30ms); }
+.product__actions { display: flex; flex-direction: column; gap: var(--space-2); align-items: stretch; }
+.product__actions form { margin: 0; }
+.product__actions .button { text-align: center; text-decoration: none; }
+.form__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.field__optional { font-weight: 400; color: var(--muted); }
 .product[hidden] { display: none; }
 .products__search { max-width: 24rem; margin-bottom: var(--space-2); }
 .empty { max-width: 32rem; margin: var(--space-4) 0 var(--space-6); padding: var(--space-5); border: 2px dashed var(--ink); border-radius: 1.5rem; }
@@ -820,3 +825,5 @@ body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
   from { opacity: 0; transform: translate(-50%, 8px); }
   to { opacity: 1; transform: translateX(-50%); }
 }
+
+.routine > .field__hint { margin: 0 0 var(--space-3); }

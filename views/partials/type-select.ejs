@@ -1,0 +1,11 @@
+<%# The Product Type select (add, edit and save-from-results). Needs: id, selected ('' = not set), options ([{ value, label }]). Optional. %>
+<div class="field">
+  <label for="<%= id %>">Product Type <span class="field__optional">(Optional)</span></label>
+  <select id="<%= id %>" name="type">
+    <option value=""<%- selected ? '' : ' selected' %>>Not Set</option>
+    <% options.forEach((option) => { %>
+      <option value="<%= option.value %>"<%- selected === option.value ? ' selected' : '' %>><%= option.label %></option>
+    <% }) %>
+  </select>
+  <% if (typeof error !== 'undefined' && error) { %><p class="field__error"><%= error %></p><% } %>
+</div>

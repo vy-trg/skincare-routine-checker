@@ -7,6 +7,7 @@ const { loginResponse } = require('../auth/login-response');
 const { createAuthLimiters } = require('../auth/rate-limit');
 const actives = require('../data/actives.json');
 const { categoryLabel } = require('../public/analyse-helpers');
+const { typeOptions } = require('../lib/product-types');
 const { SKIN_TYPES } = require('../lib/skin-types');
 const { normalizeEmail, validateRegistration } = require('../lib/validation');
 
@@ -30,6 +31,7 @@ router.get('/', (req, res) => {
     title: 'Check Your Ingredients',
     actives: knownActives,
     categoryLabel,
+    typeOptions: typeOptions(),
   });
 });
 

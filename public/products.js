@@ -21,6 +21,12 @@
   }
 
   function start(doc) {
+    // add and edit forms: guess the type from the name as it is typed
+    if (doc.defaultView && doc.defaultView.ProductTypes) {
+      var pt = doc.defaultView.ProductTypes;
+      pt.bindGuess(doc.getElementById('name'), doc.getElementById('type'));
+      pt.bindGuess(doc.getElementById('edit-name'), doc.getElementById('edit-type'));
+    }
     var field = doc.getElementById('product-search-field');
     var input = doc.getElementById('product-search');
     var list = doc.getElementById('product-list');

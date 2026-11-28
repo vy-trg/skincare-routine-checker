@@ -24,6 +24,7 @@
       <% if (panel.items.length === 0) { %>
         <p>Nothing in this routine yet.</p>
       <% } else { %>
+        <% if (panel.items.length > 1) { %><p class="field__hint">A common order: steps follow the product type. Products with no type, or type Other, come last.</p><% } %>
         <ol class="steps">
           <% panel.items.forEach((item, index) => { %>
             <li class="step" style="--i: <%= index %>">
@@ -31,6 +32,7 @@
               <%- include('partials/product-icon', { category: item.mainCategory, art: item.id }) %>
               <div class="step__main">
                 <strong class="step__name"><%= item.name %></strong>
+                <% if (item.typeName) { %><span class="list__meta"><%= item.typeName %></span><% } %>
                 <% if (item.actives.length > 0) { %>
                   <ul class="chips" aria-label="Known actives in <%= item.name %>">
                     <% item.actives.forEach((active) => { %>

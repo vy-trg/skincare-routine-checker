@@ -4,6 +4,7 @@ const notFound = require('./not-found');
 const defaultActives = require('../data/actives.json');
 const { parseId, validateProduct } = require('../lib/products');
 const { describeProduct } = require('../lib/product-info');
+const { typeLabel, typeOptions, guessType } = require('../lib/product-types');
 
 // store: createProductStore(pool) from db/products.js.
 // The user id always comes from req.user.id. Nothing from the request body or URL names a user.
@@ -22,9 +23,13 @@ function createProductsRouter(store, actives = defaultActives) {
       name: row.name,
       ingredients: row.ingredients_raw,
       info: describeProduct(row.ingredients_raw, actives),
+      typeName: typeLabel(row.product_type),
     }));
+    const updatedId = parseId(req.query.updated);
+    const updatedRow = updatedId === null ? null : rows.find((row) => row.id === updatedId);
     res.status(status).render('products', {
       title: 'My Products', products, errors, values, saved: savedRow ? { name: savedRow.name } : null,
+      updated: updatedRow ? { name: updatedRow.name } : null, typeOptions: typeOptions(),
     });
   }
 
@@ -41,6 +46,29 @@ function createProductsRouter(store, actives = defaultActives) {
     const saved = await store.add(req.user.id, clean);
     if (wantsJson) return res.status(201).json({ id: saved.id, name: saved.name });
     res.redirect(`/products?saved=${saved.id}`);
+  });
+
+  // Edit: both routes take the product id from the URL and only ever look it up WITH the user id from req.user.id.
+  function renderEdit(res, status, id, errors, values) {
+    res.status(status).render('product-edit', { title: 'Edit Product', id, errors, values, typeOptions: typeOptions() });
+  }
+
+  router.get('/:id/edit', async (req, res) => {
+    const id = parseId(req.params.id);
+    if (id === null) return notFound(res);
+    const row = await store.get(req.user.id, id);
+    if (!row) return notFound(res);
+    renderEdit(res, 200, id, {}, { name: row.name, ingredients: row.ingredients_raw, type: row.product_type || guessType(row.name) || '' });
+  });
+
+  router.post('/:id', async (req, res) => {
+    const id = parseId(req.params.id);
+    if (id === null) return notFound(res);
+    const { errors, clean } = validateProduct(req.body);
+    if (Object.keys(errors).length > 0) return renderEdit(res, 400, id, errors, clean); // what was typed is kept
+    const updated = await store.update(req.user.id, id, clean);
+    if (!updated) return notFound(res);
+    res.redirect(`/products?updated=${updated.id}`);
   });
 
   router.post('/:id/delete', async (req, res) => {
