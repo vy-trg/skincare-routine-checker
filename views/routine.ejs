@@ -52,9 +52,11 @@
                     <%- include('partials/csrf') %>
                     <fieldset>
                       <legend>Days to use <%= item.name %> in the <%= panel.shortLabel %> routine</legend>
-                      <% item.dayChecks.forEach((d) => { %>
-                        <label class="days__day"><input type="checkbox" name="days" value="<%= d.day %>"<%= d.checked ? ' checked' : '' %>> <span><%= d.label %></span></label>
-                      <% }) %>
+                      <div class="days__grid">
+                        <% item.dayChecks.forEach((d) => { %>
+                          <label class="days__day"><input type="checkbox" name="days" value="<%= d.day %>"<%= d.checked ? ' checked' : '' %>> <span><%= d.label %></span></label>
+                        <% }) %>
+                      </div>
                     </fieldset>
                     <% if (daysFailed) { %><p class="field__error" role="alert"><%= daysError.message %></p><% } %>
                     <button type="submit" class="button button--small">Save Days</button>
