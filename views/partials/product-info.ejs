@@ -1,0 +1,22 @@
+<%# The time suggestion and the "What's Inside?" disclosure of one product. Needs: info (from lib/product-info.js), name. %>
+<p class="timing"><span class="timing__label"><%= info.timing.label %></span></p>
+<% info.timing.suggestions.forEach((s) => { %>
+  <p class="timing__reason"><%= s.text %> <a href="<%= s.sourceUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Source: <%= s.sourceName || 'link' %> for the suggested time of <%= name %> (opens in a new tab)">Source: <%= s.sourceName || 'link' %></a></p>
+<% }) %>
+<% if (info.timing.note) { %><p class="timing__reason"><%= info.timing.note %></p><% } %>
+<details class="inside">
+  <summary>What's Inside?</summary>
+  <% if (info.actives.length === 0) { %>
+    <p class="inside__none">No known actives found in this product.</p>
+  <% } else { %>
+    <ul class="inside__list">
+      <% info.actives.forEach((active) => { %>
+        <li class="inside__item">
+          <p class="inside__head"><strong><%= active.name %></strong> <%- include('chip', { text: active.categoryName, category: active.category }) %></p>
+          <p class="inside__summary"><%= active.summary %></p>
+          <% if (/^https:\/\//.test(active.sourceUrl)) { %><p class="inside__source"><a href="<%= active.sourceUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Source: <%= active.sourceName %> for <%= active.name %> (opens in a new tab)">Source: <%= active.sourceName %></a></p><% } %>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</details>

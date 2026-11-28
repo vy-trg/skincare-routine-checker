@@ -31,15 +31,14 @@
               <%- include('partials/product-icon', { category: item.mainCategory, art: item.id }) %>
               <div class="step__main">
                 <strong class="step__name"><%= item.name %></strong>
-                <% if (item.actives.length === 0) { %>
-                  <span class="list__meta">No known actives found</span>
-                <% } else { %>
+                <% if (item.actives.length > 0) { %>
                   <ul class="chips" aria-label="Known actives in <%= item.name %>">
                     <% item.actives.forEach((active) => { %>
                       <li><%- include('partials/chip', { text: active.name, category: active.category }) %></li>
                     <% }) %>
                   </ul>
                 <% } %>
+                <%- include('partials/product-info', { info: item.info, name: item.name }) %>
               </div>
               <form method="post" action="/routines/<%= panel.period %>/items/<%= item.id %>/delete" class="step__remove">
                 <%- include('partials/csrf') %>
@@ -67,7 +66,9 @@
         <p class="field__hint">All your products are already in this routine.</p>
       <% } %>
 
+      <% if (panel.conflicts.status !== 'empty') { %>
       <h3 class="routine__subhead" id="conflicts-<%= panel.period %>">Conflicts</h3>
+      <% } %>
 
       <% if (panel.conflicts.status === 'conflicts') { %>
         <% panel.warnings.forEach((warning, index) => { %>
@@ -98,7 +99,7 @@
           </ul>
           <p class="calm__reminder"><%= panel.conflicts.reminder %></p>
         </div>
-      <% } else { %>
+      <% } else if (panel.conflicts.status === 'nothing-to-compare') { %>
         <p class="field__hint"><%= panel.conflicts.message %></p>
       <% } %>
     </section>

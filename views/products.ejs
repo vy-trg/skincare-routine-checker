@@ -7,18 +7,31 @@
 <% } %>
 
 <% if (products.length === 0) { %>
-  <p>No products yet. Add one below, then put it in your morning or evening routine.</p>
+  <div class="empty">
+    <p class="empty__title">No products yet.</p>
+    <p>Add the first one below, or <a href="/">analyse a label on the home page</a> and save it from the results. Then put it in your morning or evening routine.</p>
+  </div>
 <% } else { %>
-  <ul class="list">
-    <% products.forEach((product) => { %>
-      <li class="list__item">
+  <%# The search needs JavaScript (public/products.js shows it); without JavaScript the whole list is simply shown. %>
+  <div class="field products__search" id="product-search-field" hidden>
+    <label for="product-search">Search Products</label>
+    <input id="product-search" type="search" autocomplete="off" spellcheck="false" placeholder="Try a product name">
+  </div>
+  <p id="product-search-status" class="field__hint" aria-live="polite"></p>
+  <ul class="list products" id="product-list">
+    <% products.forEach((product, index) => { %>
+      <li class="list__item product" data-name="<%= product.name %>" style="--i: <%= index %>">
+        <%- include('partials/product-icon', { category: product.info.mainCategory, art: product.id }) %>
         <div class="list__main">
-          <strong><%= product.name %></strong>
-          <% if (product.actives.length > 0) { %>
-            <span class="list__meta">Known actives: <%= product.actives.join(', ') %></span>
-          <% } else { %>
-            <span class="list__meta">No known actives found</span>
+          <strong class="step__name"><%= product.name %></strong>
+          <% if (product.info.actives.length > 0) { %>
+            <ul class="chips" aria-label="Known actives in <%= product.name %>">
+              <% product.info.actives.forEach((active) => { %>
+                <li><%- include('partials/chip', { text: active.name, category: active.category }) %></li>
+              <% }) %>
+            </ul>
           <% } %>
+          <%- include('partials/product-info', { info: product.info, name: product.name }) %>
           <details>
             <summary>Ingredients</summary>
             <p class="ingredients"><%= product.ingredients %></p>
@@ -26,7 +39,7 @@
         </div>
         <form method="post" action="/products/<%= product.id %>/delete">
           <%- include('partials/csrf') %>
-          <button type="submit" class="button button--quiet button--small">Delete</button>
+          <button type="submit" class="button button--quiet button--small" aria-label="Delete <%= product.name %>">Delete</button>
         </form>
       </li>
     <% }) %>
@@ -54,5 +67,7 @@
 
   <button type="submit" class="button">Add Product</button>
 </form>
+
+<script src="/products.js"></script>
 
 <%- include('partials/foot') %>
