@@ -48,6 +48,27 @@
       <ul id="results-list" class="active-list"></ul>
 
       <% if (currentUser) { %>
+        <%# Saves the analysed list as a product. Without JavaScript this is a normal POST that redirects to /products;
+            with it, home.js sends the same form with fetch so these results stay on screen. The list is copied into
+            the hidden field when it is analysed, not read from the box later. %>
+        <form id="save-form" class="save" method="post" action="/products" novalidate hidden>
+          <%- include('partials/csrf') %>
+          <input type="hidden" name="ingredients" id="save-ingredients">
+          <h3 class="results__sub">Save This Product</h3>
+          <div class="field">
+            <label for="save-name">Product Name</label>
+            <input id="save-name" name="name" type="text" maxlength="100" autocomplete="off" aria-describedby="save-error">
+            <p id="save-error" class="field__error" hidden></p>
+          </div>
+          <button type="submit" id="save-button" class="button">Save to My Products</button>
+        </form>
+      <% } else { %>
+        <p id="save-guest" class="save__guest" hidden>
+          <a href="/register" data-keep-list>Create an account</a> to save this product. Already have one? <a href="/login" data-keep-list>Log in</a>.
+        </p>
+      <% } %>
+
+      <% if (currentUser) { %>
         <p id="results-next" class="results__next" hidden>
           To check these against the rest of your products, open your
           <a href="/routines/am">Morning Routine</a> or your <a href="/routines/pm">Evening Routine</a>.
@@ -59,26 +80,6 @@
 
     <%- include('partials/disclaimer') %>
 
-    <% if (currentUser) { %>
-      <section class="account" aria-labelledby="account-heading">
-        <h2 id="account-heading">Your Account</h2>
-        <dl class="facts">
-          <dt>Signed in as</dt>
-          <dd><%= currentUser.display_name || currentUser.email %></dd>
-
-          <dt>Skin type</dt>
-          <dd>
-            <% if (!currentUser.skin_type) { %>
-              Not set
-            <% } else if (currentUser.skin_type === 'other' && currentUser.skin_type_other) { %>
-              <%= currentUser.skin_type_other %>
-            <% } else { %>
-              <%= currentUser.skin_type %>
-            <% } %>
-          </dd>
-        </dl>
-      </section>
-    <% } %>
   </div>
 
   <aside class="home__side">
@@ -105,6 +106,14 @@
     </section>
   </aside>
 </div>
+
+<% if (currentUser) { %>
+  <%# After a save: says what happened and offers the two routines. Filled in by home.js (text only). %>
+  <div class="toast" id="toast" role="status" hidden>
+    <p class="toast__text" id="toast-text"></p>
+    <div class="toast__actions" id="toast-actions"></div>
+  </div>
+<% } %>
 
 <script type="application/json" id="actives-data"><%- JSON.stringify(actives).replace(/</g, '\\u003c') %></script>
 <script src="/analyse-helpers.js"></script>

@@ -18,6 +18,8 @@
   var markedBox = document.getElementById('results-marked-box');
   var marked = document.getElementById('results-marked');
   var next = document.getElementById('results-next'); // only on the page for logged-in people
+  var saveForm = document.getElementById('save-form'); // logged-in people only
+  var guestNote = document.getElementById('save-guest'); // guests only
   var live = document.getElementById('status-live');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -30,6 +32,7 @@
   var knownCategories = H.knownCategories(knownActives); // the categories that have a colour
 
   var BUTTON_LABEL = button.textContent;
+  var analysedText = ''; // the list as it was last analysed (what gets saved, and what a guest keeps)
   var busy = false;
   var controller = null;
 
@@ -64,6 +67,8 @@
     emptyBox.hidden = true;
     skeleton.hidden = true;
     if (next) next.hidden = true;
+    if (saveForm) saveForm.hidden = true;
+    if (guestNote) guestNote.hidden = true;
   }
 
   function showSkeleton() {
@@ -99,6 +104,10 @@
       showMarked(text, data.spans, actives);
       if (next) next.hidden = false;
     }
+
+    analysedText = text;
+    if (saveForm) openSaveForm(text);
+    if (guestNote) guestNote.hidden = false;
 
     if (data.truncated === true) {
       truncatedBox.textContent = H.TRUNCATED_MESSAGE;
@@ -165,6 +174,196 @@
   textarea.addEventListener('input', function () {
     if (!errorBox.hidden) clearError();
   });
+
+  // ------------------------------------------------------------ saving (logged-in people)
+  // The form is a normal POST to /products (redirects to the product list), so it still works if this script fails.
+  // Here it is sent with fetch instead, so the results stay on screen. The server answers JSON because of the Accept header.
+
+  var saveName = document.getElementById('save-name');
+  var saveIngredients = document.getElementById('save-ingredients');
+  var saveError = document.getElementById('save-error');
+  var saveButton = document.getElementById('save-button');
+  var SAVE_LABEL = saveButton ? saveButton.textContent : '';
+  var saving = false;
+  var saved = false;
+
+  function saveFailed(message) {
+    saveError.textContent = message;
+    saveError.hidden = false;
+    saveName.setAttribute('aria-invalid', 'true');
+  }
+
+  function openSaveForm(text) {
+    saveIngredients.value = text;
+    saveName.value = '';
+    saveError.hidden = true;
+    saveName.removeAttribute('aria-invalid');
+    saved = false;
+    saveButton.textContent = SAVE_LABEL;
+    saveButton.removeAttribute('aria-disabled');
+    saveForm.hidden = false;
+  }
+
+  function csrfField() {
+    return saveForm.elements._csrf.value;
+  }
+
+  async function save() {
+    var name = saveName.value.trim();
+    if (name === '') {
+      saveFailed('Give this product a name so you can find it later.');
+      saveName.focus();
+      return;
+    }
+    saving = true;
+    saveError.hidden = true;
+    saveName.removeAttribute('aria-invalid');
+    saveButton.textContent = 'Saving…';
+    saveButton.setAttribute('aria-busy', 'true');
+    try {
+      var response = await fetch('/products', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new URLSearchParams({ _csrf: csrfField(), name: name, ingredients: saveIngredients.value }),
+      });
+      var data = null;
+      try {
+        data = await response.json();
+      } catch (e) {
+        data = null;
+      }
+      if (response.status === 201 && data && typeof data.id === 'number') {
+        saved = true;
+        saveButton.textContent = 'Saved';
+        saveButton.setAttribute('aria-disabled', 'true');
+        showSavedToast(data);
+        return;
+      }
+      saveButton.textContent = SAVE_LABEL;
+      if (response.status === 400 && data) return saveFailed(H.saveErrorMessage(data.errors));
+      // 403 (the form expired) or a redirect to the log in page: the session ended
+      saveFailed('Your session ended. Please reload the page and log in again. Your list is kept in the box above.');
+    } catch (err) {
+      saveButton.textContent = SAVE_LABEL;
+      saveFailed('We could not reach the server. Please check your connection and try again.');
+    } finally {
+      saving = false;
+      saveButton.removeAttribute('aria-busy');
+    }
+  }
+
+  if (saveForm) {
+    saveForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (saving || saved) return;
+      save();
+    });
+  }
+
+  // ------------------------------------------------------------ toast after saving
+
+  var toast = document.getElementById('toast');
+  var toastText = document.getElementById('toast-text');
+  var toastActions = document.getElementById('toast-actions');
+  var toastTimer = null;
+
+  function holdToast() {
+    window.clearTimeout(toastTimer);
+  }
+  function beginToast() {
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toast.hidden = true;
+    }, 10000);
+  }
+  if (toast) {
+    // Never take the toast away from someone who is using it
+    toast.addEventListener('mouseenter', holdToast);
+    toast.addEventListener('focusin', holdToast);
+    toast.addEventListener('mouseleave', beginToast);
+    toast.addEventListener('focusout', beginToast);
+  }
+
+  function showToast(message, actions) {
+    toastText.textContent = message;
+    toastActions.textContent = '';
+    actions.forEach(function (node) {
+      toastActions.appendChild(node);
+    });
+    toast.hidden = false;
+    // room under the page's last content: the toast's height plus 16px (same rule as the routine page)
+    document.body.style.setProperty('--toast-space', toast.offsetHeight + 16 + 'px');
+    beginToast();
+  }
+
+  function showSavedToast(product) {
+    var buttons = [['am', 'Add to Morning'], ['pm', 'Add to Evening']].map(function (pair) {
+      var b = el('button', 'toast__undo', pair[1]);
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        addToRoutine(product, pair[0], pair[1].replace('Add to ', ''), buttons);
+      });
+      return b;
+    });
+    showToast('Saved ' + product.name, buttons);
+  }
+
+  async function addToRoutine(product, period, label, buttons) {
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-disabled', 'true');
+    });
+    try {
+      var response = await fetch('/routines/' + period + '/items', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new URLSearchParams({ _csrf: csrfField(), product_id: String(product.id) }),
+      });
+      var data = await response.json();
+      if (!response.ok || !data) throw new Error('not added');
+      var link = el('a', 'toast__undo', 'View Routine');
+      link.href = '/routines/' + period;
+      showToast('Added to ' + label, [link]);
+    } catch (err) {
+      buttons.forEach(function (b) {
+        b.removeAttribute('aria-disabled');
+      });
+      toastText.textContent = 'Could not add it. Try again, or use the Routines page.';
+    }
+  }
+
+  // ------------------------------------------------------------ guests keep their list through sign-up
+
+  function store(key, value) {
+    try {
+      if (value === null) window.sessionStorage.removeItem(key);
+      else window.sessionStorage.setItem(key, value);
+    } catch (e) {
+      // storage blocked (private mode): the list is simply not kept
+    }
+  }
+  function read(key) {
+    try {
+      return window.sessionStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-keep-list]'), function (link) {
+    link.addEventListener('click', function () {
+      store(H.PENDING_KEY, H.encodePending(analysedText, Date.now()));
+    });
+  });
+
+  // Back from sign-up (logged in now): put the list back in the box and analyse it again
+  if (saveForm) {
+    var pending = H.decodePending(read(H.PENDING_KEY), Date.now());
+    store(H.PENDING_KEY, null);
+    if (pending !== null) {
+      textarea.value = pending;
+      analyse(pending);
+    }
+  }
 
   // ------------------------------------------------------------ result rows
 

@@ -13,10 +13,10 @@ function viewFiles(dir) {
     entry.isDirectory() ? viewFiles(path.join(dir, entry.name)) : entry.name.endsWith('.ejs') ? [path.join(dir, entry.name)] : []);
 }
 
-// Each <form ...> opening tag that posts, and the text up to the matching </form>.
+// Each <form ...> opening tag that posts (the opening tag only: a form without a method must not borrow the next form's), and the text up to the matching </form>.
 function postForms(source) {
   const forms = [];
-  const open = /<form\b[^]*?(?:method\s*=\s*"post"|method\s*=\s*'post')[^]*?>/gi;
+  const open = /<form\b[^>]*?(?:method\s*=\s*"post"|method\s*=\s*'post')[^>]*>/gi;
   let match;
   while ((match = open.exec(source))) {
     const end = source.indexOf('</form>', match.index);

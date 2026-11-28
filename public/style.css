@@ -544,8 +544,10 @@ mark {
 
 .disclaimer p { margin: 0; }
 
-.account { margin-top: var(--space-6); }
-.account h2 { margin-top: 0; }
+/* Save from results */
+.save { margin-top: var(--space-6); max-width: 28rem; }
+.save .button { margin-top: var(--space-4); }
+.save__guest { margin: var(--space-5) 0 0; }
 
 /* ------------------------------------------------------------------
    Routine page: Morning | Evening pill, steps, warning cards
@@ -766,6 +768,10 @@ mark {
 
 .toast__undo:active { transform: scale(0.97); }
 .toast__undo:focus-visible { outline-color: var(--white); outline-offset: 2px; }
+
+.toast__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+a.toast__undo { display: inline-flex; align-items: center; text-decoration: none; }
+.toast__undo[aria-disabled="true"] { opacity: 0.6; pointer-events: none; }
 
 /* While the toast shows, the page keeps room under its last content: the toast's height plus 16px (public/routine.js
    measures it; 6.5rem is the fallback for the moment before that, or without JavaScript) */

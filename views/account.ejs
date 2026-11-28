@@ -1,0 +1,26 @@
+<%- include('partials/head', { title, navCurrent: 'account' }) %>
+
+<h1>Your Account</h1>
+
+<dl class="facts">
+  <dt>Signed in as</dt>
+  <dd><%= currentUser.display_name || currentUser.email %></dd>
+
+  <% if (currentUser.display_name) { %>
+    <dt>Email</dt>
+    <dd><%= currentUser.email %></dd>
+  <% } %>
+
+  <dt>Skin type</dt>
+  <dd>
+    <% if (!currentUser.skin_type) { %>
+      Not set
+    <% } else if (currentUser.skin_type === 'other' && currentUser.skin_type_other) { %>
+      <%= currentUser.skin_type_other %>
+    <% } else { %>
+      <%= currentUser.skin_type %>
+    <% } %>
+  </dd>
+</dl>
+
+<%- include('partials/foot') %>
