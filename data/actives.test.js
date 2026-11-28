@@ -131,8 +131,15 @@ test('a morning or evening timing needs a source on DermNet, AAD or PMC and a sh
   }
 });
 
-test('the verified timings: exactly the retinoids and AHAs listed in the PR table, nothing else', () => {
+test('the verified timings: exactly adapalene and the two AHAs listed in the PR table, nothing else', () => {
   const set = (t) => actives.filter((a) => a.timing === t).map((a) => a.id).sort();
-  assert.deepEqual(set('evening'), ['adapalene', 'glycolic-acid', 'lactic-acid', 'retinal', 'retinol']);
+  assert.deepEqual(set('evening'), ['adapalene', 'glycolic-acid', 'lactic-acid']);
   assert.deepEqual(set('morning'), []);
+});
+
+test('the AHA timing reason says "at night" and "if needed", so it reads as a suggestion', () => {
+  for (const id of ['glycolic-acid', 'lactic-acid']) {
+    const entry = actives.find((a) => a.id === id);
+    assert.match(entry.timingReason, /at night, twice daily if needed\.$/);
+  }
 });

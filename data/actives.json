@@ -6,9 +6,7 @@
     "category": "retinoid",
     "summary": "A form of vitamin A commonly used in night creams and serums aimed at the look of fine lines and uneven texture.",
     "sourceUrl": "https://dermnetnz.org/topics/topical-retinoids",
-    "timing": "evening",
-    "timingSourceUrl": "https://dermnetnz.org/topics/topical-retinoids",
-    "timingReason": "DermNet describes applying topical retinoids at night, or just before sleep."
+    "timing": "either"
   },
   {
     "id": "retinal",
@@ -17,9 +15,7 @@
     "category": "retinoid",
     "summary": "A form of vitamin A that is one step closer to retinoic acid than retinol, used in leave-on products for the look of fine lines.",
     "sourceUrl": "https://dermnetnz.org/topics/topical-retinoids",
-    "timing": "evening",
-    "timingSourceUrl": "https://dermnetnz.org/topics/topical-retinoids",
-    "timingReason": "DermNet describes applying topical retinoids at night, or just before sleep."
+    "timing": "either"
   },
   {
     "id": "retinyl-palmitate",
@@ -48,7 +44,7 @@
     "sourceUrl": "https://dermnetnz.org/topics/topical-retinoids",
     "timing": "evening",
     "timingSourceUrl": "https://dermnetnz.org/topics/topical-retinoids",
-    "timingReason": "DermNet describes applying topical retinoids at night, or just before sleep."
+    "timingReason": "DermNet describes applying topical retinoids, including adapalene, once daily at bedtime."
   },
   {
     "id": "glycolic-acid",
@@ -59,7 +55,7 @@
     "sourceUrl": "https://dermnetnz.org/topics/alpha-hydroxy-acid-facial-treatments",
     "timing": "evening",
     "timingSourceUrl": "https://dermnetnz.org/topics/alpha-hydroxy-acid-facial-treatments",
-    "timingReason": "DermNet says leave-on alpha hydroxy acid products should be applied at night."
+    "timingReason": "DermNet says leave-on alpha hydroxy acid products should be applied at night, twice daily if needed."
   },
   {
     "id": "lactic-acid",
@@ -70,7 +66,7 @@
     "sourceUrl": "https://dermnetnz.org/topics/alpha-hydroxy-acid-facial-treatments",
     "timing": "evening",
     "timingSourceUrl": "https://dermnetnz.org/topics/alpha-hydroxy-acid-facial-treatments",
-    "timingReason": "DermNet says leave-on alpha hydroxy acid products should be applied at night."
+    "timingReason": "DermNet says leave-on alpha hydroxy acid products should be applied at night, twice daily if needed."
   },
   {
     "id": "mandelic-acid",
