@@ -32,7 +32,7 @@
           <% panel.items.forEach((item, index) => { %>
             <li class="step" id="step-<%= panel.period %>-<%= item.id %>" style="--i: <%= index %>">
               <span class="step__number" aria-hidden="true"><%= item.step %></span>
-              <%- include('partials/product-icon', { category: item.mainCategory, art: item.id }) %>
+              <%- include('partials/product-icon', { type: item.type }) %>
               <div class="step__main">
                 <strong class="step__name"><%= item.name %></strong>
                 <% if (item.typeName) { %><span class="list__meta"><%= item.typeName %><% if (item.typeGuessed) { %> · Type guessed from the name. <a href="/products/<%= item.id %>/edit">Edit</a><% } %></span><% } %>
@@ -87,6 +87,7 @@
         <ul class="suggested">
           <% panel.suggested.forEach((item) => { %>
             <li class="suggested__item">
+              <%- include('partials/product-icon', { type: item.type }) %>
               <div>
                 <strong class="step__name"><%= item.name %></strong>
                 <%- include('partials/timing', { info: item.info, name: item.name }) %>
@@ -106,6 +107,7 @@
         <ul class="suggested">
           <% panel.unsure.forEach((item) => { %>
             <li class="suggested__item">
+              <%- include('partials/product-icon', { type: item.type }) %>
               <div>
                 <strong class="step__name"><%= item.name %></strong>
                 <%# Only the explanation: the "No Set Time" label is left out here, the heading already says it %>

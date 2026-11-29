@@ -52,6 +52,12 @@
     return null;
   }
 
+  // The type shown for a product (its icon, its place in the order): the saved one, else a guess from the name, else
+  // 'other'. Never saved.
+  function displayType(saved, name) {
+    return parseType(saved) || guessType(name) || 'other';
+  }
+
   // Display order: the list order; "other", not set and unknown values go last.
   function typeRank(type) {
     var i = PRODUCT_TYPES.indexOf(type);
@@ -79,5 +85,5 @@
     });
   }
 
-  return { bindGuess: bindGuess, PRODUCT_TYPES: PRODUCT_TYPES, typeLabel: typeLabel, typeOptions: typeOptions, parseType: parseType, guessType: guessType, typeRank: typeRank, sortByType: sortByType };
+  return { bindGuess: bindGuess, PRODUCT_TYPES: PRODUCT_TYPES, typeLabel: typeLabel, typeOptions: typeOptions, parseType: parseType, guessType: guessType, typeRank: typeRank, sortByType: sortByType, displayType: displayType };
 });

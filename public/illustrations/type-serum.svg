@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 100" width="80" height="100"><!-- PLACEHOLDER drawing: replace this file with a hand drawing. Nothing in the code depends on its shape, only on its file name. -->
+<g fill="none" stroke="#151515" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M34 6 Q34 2 40 2 Q46 2 46 6 L46 20 L34 20 Z" fill="#FFD3BF"/><path d="M31 20 L49 20 L49 28 L31 28 Z" fill="#FFFFFF"/><path d="M32 28 Q24 31 24 40 L24 88 Q24 95 31 95 L49 95 Q56 95 56 88 L56 40 Q56 31 48 28" fill="#C9E6FA"/><path d="M40 28 L40 52"/><path d="M30 66 Q40 63 50 67" stroke="#FF7A45"/>
+</g></svg>
