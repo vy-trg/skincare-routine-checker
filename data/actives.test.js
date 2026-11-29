@@ -21,7 +21,7 @@ const ALLOWED_CATEGORIES = [
   'soothing',
   'sunscreen-filter',
   'peptide',
-  'anti-aging',
+  'nucleoside',
   'plant-extract',
   'antifungal',
 ];

@@ -258,10 +258,10 @@
   {
     "id": "hyaluronic-acid",
     "name": "Hyaluronic acid",
-    "inciAliases": ["Hyaluronic Acid", "Sodium Hyaluronate", "Hyaluronate Sodium", "Hydrolyzed Hyaluronic Acid", "Hydrolyzed Sodium Hyaluronate", "Sodium Hyaluronate Crosspolymer", "Sodium Acetylated Hyaluronate"],
+    "inciAliases": ["Hyaluronic Acid", "Sodium Hyaluronate", "Hyaluronate Sodium"],
     "category": "hydration-and-barrier",
-    "summary": "A water-attracting molecule used in serums and moisturisers to help skin feel plumper and more hydrated.",
-    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12731180/",
+    "summary": "A review says hyaluronic acid can bind large amounts of water and that its sodium and potassium salts are widely used in moisturizing products for the face and body.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12026949/",
     "timing": "either",
     "priority": 1
   },
@@ -509,7 +509,7 @@
     "id": "adenosine",
     "name": "Adenosine",
     "inciAliases": ["Adenosine"],
-    "category": "anti-aging",
+    "category": "nucleoside",
     "summary": "A review says adenosine in skin preparations may reduce wrinkles, roughness, dryness and laxity, based on how its receptors work in skin.",
     "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9804842/",
     "priority": 2,
