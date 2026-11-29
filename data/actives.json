@@ -510,7 +510,7 @@
     "name": "Adenosine",
     "inciAliases": ["Adenosine"],
     "category": "nucleoside",
-    "summary": "A review says adenosine in skin preparations may reduce wrinkles, roughness, dryness and laxity, based on how its receptors work in skin.",
+    "summary": "A review says that activating adenosine receptors in skin may decrease wrinkles, roughness, dryness and laxity.",
     "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9804842/",
     "priority": 2,
     "timing": "either"
@@ -530,7 +530,7 @@
     "name": "Panax ginseng",
     "inciAliases": ["Panax Ginseng Root Extract"],
     "category": "plant-extract",
-    "summary": "A review of lab and animal studies says ginseng root extract is used in cosmetics for anti-aging, skin-whitening, anti-wrinkle and moisturizing effects.",
+    "summary": "A review of in vitro and in vivo studies describes ginseng root extract as used as an ingredient in cosmetics.",
     "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11583465/",
     "priority": 3,
     "timing": "either"
@@ -570,7 +570,7 @@
     "name": "Piroctone olamine",
     "inciAliases": ["Piroctone Olamine"],
     "category": "antifungal",
-    "summary": "A review of seborrheic dermatitis lists piroctone olamine as an antifungal ingredient in some shampoos, and notes that clinical evidence for some of these products is limited.",
+    "summary": "A review of seborrheic dermatitis lists piroctone olamine as an antifungal ingredient in some scalp shampoos, and notes that clinical evidence for some of these products is limited.",
     "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9365318/",
     "priority": 3,
     "timing": "either"
