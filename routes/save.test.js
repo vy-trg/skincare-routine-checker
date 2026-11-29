@@ -116,7 +116,7 @@ test('account page: shows the user\'s details; a guest is sent to log in', async
     assert.match(html, /Ana/);
     assert.match(html, /a@b\.co/);
     assert.match(html, /<option value="dry" selected>Dry<\/option>/);
-    assert.match(html, /2 products · 1 in Morning · 0 in Evening/);
+    assert.match(html, /2 products saved · Morning routine: 1 step · Evening routine: 0 steps/);
     assert.match(html, /<a href="\/account" aria-current="page">Account<\/a>/);
     assert.doesNotMatch(html, /password_hash/i);
   });

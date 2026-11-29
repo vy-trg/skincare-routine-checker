@@ -1,4 +1,4 @@
-<%# A small crayon bottle on a soft disc tinted by the product's main category (null = grey). Decorative: the name is next to it.
-    Needs: category, art (a number: the product id, so each product keeps the same drawing). %>
-<% const bottle = ((Number(art) || 0) % 3) + 1; %>
-<span class="product-icon"<% if (category) { %> data-category="<%= category %>"<% } %> aria-hidden="true"><img class="doodle" src="/illustrations/bottle-<%= bottle %>.svg" alt="" width="80" height="100"></span>
+<%# A hand-drawn icon for the product TYPE (cleanser, toner, ...), on one neutral disc: no tint by active family.
+    Decorative: the name is next to it. Needs: type (a product type key, or null/unknown for the plain bottle). %>
+<% const iconType = typeof type === 'string' && /^[a-z]+(?:-[a-z]+)*$/.test(type) ? type : 'other'; %>
+<span class="product-icon" aria-hidden="true"><img class="doodle" src="/illustrations/type-<%= iconType %>.svg" alt="" width="80" height="100"></span>

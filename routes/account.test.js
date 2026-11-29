@@ -44,7 +44,7 @@ test('account page: email, the summary line, the details form filled in, never t
   const accounts = fakeAccounts();
   await withServer(me, accounts, async (base) => {
     const html = await (await fetch(`${base}/account`)).text();
-    assert.match(html, /3 products · 2 in Morning · 1 in Evening/);
+    assert.match(html, /3 products saved · Morning routine: 2 steps · Evening routine: 1 step/);
     assert.match(html, /value="Ana"/);
     assert.match(html, /<option value="dry" selected>Dry<\/option>/);
     assert.match(html, /<a href="\/account\/delete">Delete Account<\/a>/);
@@ -178,7 +178,7 @@ test('delete page: says what goes and shows the email to type; the form has the 
   await withServer(me, fakeAccounts(), async (base) => {
     const html = await (await fetch(`${base}/account/delete`)).text();
     assert.match(html, /<h1>Delete Account<\/h1>/);
-    assert.match(html, /3 products · 2 in Morning · 1 in Evening/);
+    assert.match(html, /3 products saved · Morning routine: 2 steps · Evening routine: 1 step/);
     assert.match(html, /ana@example\.com/);
     assert.match(html, /name="_csrf" value="tok"/);
     assert.match(html, /there is no export/);

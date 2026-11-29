@@ -10,10 +10,10 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   // The CHECK constraint on products.product_type in db/schema.sql lists the same values (a test compares them).
   // Listed in a common application order, which is also the order of the steps on the Routines page.
-  var PRODUCT_TYPES = ['cleanser', 'toner', 'essence', 'serum', 'treatment', 'eye-cream', 'moisturiser', 'oil', 'sunscreen', 'mask', 'other'];
+  var PRODUCT_TYPES = ['cleanser', 'toner', 'essence', 'serum', 'treatment', 'eye-cream', 'moisturiser', 'oil', 'sunscreen', 'mask', 'patch', 'other'];
   var LABELS = {
     cleanser: 'Cleanser', toner: 'Toner', essence: 'Essence', serum: 'Serum', treatment: 'Treatment',
-    'eye-cream': 'Eye Cream', moisturiser: 'Moisturiser', oil: 'Oil', sunscreen: 'Sunscreen', mask: 'Mask', other: 'Other',
+    'eye-cream': 'Eye Cream', moisturiser: 'Moisturiser', oil: 'Oil', sunscreen: 'Sunscreen', mask: 'Mask', patch: 'Patch', other: 'Other',
   };
 
   function typeLabel(type) {
@@ -33,6 +33,7 @@
   // A guess from the product NAME only (never from the ingredients). The first rule that matches wins, so
   // "Eye Cream" is not a moisturiser and "Cleansing Oil" is a cleanser. null when nothing matches.
   var GUESSES = [
+    ['patch', /\bpatch(es)?\b/],
     ['eye-cream', /\beye\b/],
     ['sunscreen', /\b(sunscreen|sun screen|sunblock|sun cream|spf)\b/],
     ['cleanser', /\b(cleanser|cleansing|face wash|facial wash|micellar)\b/],
@@ -50,6 +51,12 @@
       if (GUESSES[i][1].test(text)) return GUESSES[i][0];
     }
     return null;
+  }
+
+  // The type shown for a product (its icon, its place in the order): the saved one, else a guess from the name, else
+  // 'other'. Never saved.
+  function displayType(saved, name) {
+    return parseType(saved) || guessType(name) || 'other';
   }
 
   // Display order: the list order; "other", not set and unknown values go last.
@@ -79,5 +86,5 @@
     });
   }
 
-  return { bindGuess: bindGuess, PRODUCT_TYPES: PRODUCT_TYPES, typeLabel: typeLabel, typeOptions: typeOptions, parseType: parseType, guessType: guessType, typeRank: typeRank, sortByType: sortByType };
+  return { bindGuess: bindGuess, PRODUCT_TYPES: PRODUCT_TYPES, typeLabel: typeLabel, typeOptions: typeOptions, parseType: parseType, guessType: guessType, typeRank: typeRank, sortByType: sortByType, displayType: displayType };
 });

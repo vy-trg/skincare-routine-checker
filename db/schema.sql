@@ -15,7 +15,7 @@ CREATE TABLE products (
   ingredients_raw TEXT NOT NULL,
   opened_on DATE,
   pao_months INTEGER CHECK (pao_months > 0),
-  product_type TEXT CHECK (product_type IN ('cleanser', 'toner', 'essence', 'serum', 'treatment', 'eye-cream', 'moisturiser', 'oil', 'sunscreen', 'mask', 'other')),
+  product_type TEXT CHECK (product_type IN ('cleanser', 'toner', 'essence', 'serum', 'treatment', 'eye-cream', 'moisturiser', 'oil', 'sunscreen', 'mask', 'patch', 'other')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -47,6 +47,9 @@ CREATE INDEX "IDX_session_expire" ON "session" ("expire");
 
 -- Applied after the first version (record every ALTER here; Neon dev first, then production). Safe to run twice.
 -- 2026-11-29 (PR E):
-ALTER TABLE products ADD COLUMN IF NOT EXISTS product_type TEXT CHECK (product_type IN ('cleanser', 'toner', 'essence', 'serum', 'treatment', 'eye-cream', 'moisturiser', 'oil', 'sunscreen', 'mask', 'other'));
+ALTER TABLE products ADD COLUMN IF NOT EXISTS product_type TEXT CHECK (product_type IN ('cleanser', 'toner', 'essence', 'serum', 'treatment', 'eye-cream', 'moisturiser', 'oil', 'sunscreen', 'mask', 'patch', 'other'));
 -- 2026-11-30 (Weekly schedule G1):
 ALTER TABLE routine_items ADD COLUMN IF NOT EXISTS days SMALLINT NOT NULL DEFAULT 127 CHECK (days BETWEEN 1 AND 127);
+-- 2026-12-01 (Patch type): the CHECK on products.product_type now includes 'patch'. Neon dev first, then production.
+ALTER TABLE products DROP CONSTRAINT IF EXISTS products_product_type_check;
+ALTER TABLE products ADD CONSTRAINT products_product_type_check CHECK (product_type IN ('cleanser', 'toner', 'essence', 'serum', 'treatment', 'eye-cream', 'moisturiser', 'oil', 'sunscreen', 'mask', 'patch', 'other'));

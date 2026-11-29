@@ -4,7 +4,7 @@ const notFound = require('./not-found');
 const defaultActives = require('../data/actives.json');
 const { parseId, validateProduct } = require('../lib/products');
 const { describeProduct } = require('../lib/product-info');
-const { typeLabel, typeOptions, guessType } = require('../lib/product-types');
+const { typeLabel, typeOptions, guessType, displayType, sortByType } = require('../lib/product-types');
 
 // store: createProductStore(pool) from db/products.js.
 // The user id always comes from req.user.id. Nothing from the request body or URL names a user.
@@ -24,11 +24,17 @@ function createProductsRouter(store, actives = defaultActives) {
       ingredients: row.ingredients_raw,
       info: describeProduct(row.ingredients_raw, actives),
       typeName: typeLabel(row.product_type),
+      type: displayType(row.product_type, row.name),
     }));
+    // ?sort=az: A-Z by name. Anything else is the routine order (type order, then newest first). Nothing is remembered.
+    const sort = req.query.sort === 'az' ? 'az' : 'routine';
+    const ordered = sort === 'az'
+      ? [...products].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }) || a.id - b.id)
+      : sortByType(products, (p) => p.type);
     const updatedId = parseId(req.query.updated);
     const updatedRow = updatedId === null ? null : rows.find((row) => row.id === updatedId);
     res.status(status).render('products', {
-      title: 'My Products', products, errors, values, saved: savedRow ? { name: savedRow.name } : null,
+      title: 'My Products', products: ordered, sort, errors, values, saved: savedRow ? { name: savedRow.name } : null,
       updated: updatedRow ? { name: updatedRow.name } : null, typeOptions: typeOptions(),
     });
   }
