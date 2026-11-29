@@ -1,0 +1,44 @@
+<%- include('partials/head', { title, week: true, navCurrent: 'routines' }) %>
+
+<p class="week__back"><a href="/routines/am">← Back to Routines</a></p>
+<h1>Your Week</h1>
+
+<% if (week.empty) { %>
+  <p>Nothing in your routines yet. <a href="/products">Add a product</a>, then put it in Morning or Evening.</p>
+<% } else { %>
+  <p class="field__hint">Each day lists what you put in that day's Morning and Evening routine. Change a product's days on its routine step.</p>
+<% } %>
+
+<ol class="week">
+  <% week.days.forEach((day) => { %>
+    <li class="week__day" data-day="<%= day.day %>">
+      <h2 class="week__name"><span class="week__long"><%= day.name %></span><span class="week__short"><%= day.label %></span><span class="week__today">Today<svg class="week__scribble" viewBox="0 0 60 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 5.5C9 2 14 7 22 4s13 2 20-1.5S52 5.5 58 3" fill="none" stroke="#FF7A45" stroke-width="2.4" stroke-linecap="round"/></svg></span></h2>
+      <% day.periods.forEach((part) => { %>
+        <section class="week__part week__part--<%= part.period %>" aria-labelledby="week-<%= day.day %>-<%= part.period %>">
+          <h3 class="week__period" id="week-<%= day.day %>-<%= part.period %>"><img class="week__art" src="/illustrations/<%= part.period === 'am' ? 'sun' : 'moon' %>.svg" alt="" width="24" height="24"><%= part.label %></h3>
+          <% if (part.products.length === 0) { %>
+            <p class="week__none">Nothing planned</p>
+          <% } else { %>
+            <ul class="week__list">
+              <% part.products.forEach((product) => { %>
+                <li><a class="week__row" href="/routines/<%= part.period %>#step-<%= part.period %>-<%= product.id %>">
+                  <%- include('partials/product-icon', { category: product.category, art: product.id }) %>
+                  <span class="week__product"><%= product.name %></span>
+                </a></li>
+              <% }) %>
+            </ul>
+          <% } %>
+          <% if (part.conflicts) { %>
+            <a class="week__watch" href="<%= part.conflicts.href %>">
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5 18.5 17.5H1.5Z" fill="#FF7A45" stroke="#151515" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 8v4.2M10 14.3v.2" stroke="#151515" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span><%= part.conflicts.text %></span>
+            </a>
+          <% } %>
+        </section>
+      <% }) %>
+    </li>
+  <% }) %>
+</ol>
+
+<script src="/week.js"></script>
+<%- include('partials/foot') %>
