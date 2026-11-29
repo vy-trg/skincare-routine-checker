@@ -260,8 +260,8 @@
     "name": "Hyaluronic acid",
     "inciAliases": ["Hyaluronic Acid", "Sodium Hyaluronate", "Hyaluronate Sodium"],
     "category": "hydration-and-barrier",
-    "summary": "A water-attracting molecule used in serums and moisturisers to help skin feel plumper and more hydrated.",
-    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12731180/",
+    "summary": "A review says hyaluronic acid can bind large amounts of water and that its sodium and potassium salts are widely used in moisturizing products for the face and body.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12026949/",
     "timing": "either",
     "priority": 1
   },
@@ -454,5 +454,125 @@
     "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11830136/",
     "timing": "either",
     "priority": 3
+  },
+  {
+    "id": "avobenzone",
+    "name": "Avobenzone",
+    "inciAliases": ["Avobenzone", "Butyl Methoxydibenzoylmethane"],
+    "category": "sunscreen-filter",
+    "summary": "A chemical sunscreen filter that DermNet's table lists as giving no UVB cover and complete UVA II and UVA I cover.",
+    "sourceUrl": "https://dermnetnz.org/topics/topical-sunscreen-agents",
+    "priority": 2,
+    "timing": "either"
+  },
+  {
+    "id": "octocrylene",
+    "name": "Octocrylene",
+    "inciAliases": ["Octocrylene"],
+    "category": "sunscreen-filter",
+    "summary": "A chemical sunscreen filter that DermNet lists under the cinnamates, with complete UVB cover, partial UVA II cover and no UVA I cover.",
+    "sourceUrl": "https://dermnetnz.org/topics/topical-sunscreen-agents",
+    "priority": 2,
+    "timing": "either"
+  },
+  {
+    "id": "homosalate",
+    "name": "Homosalate",
+    "inciAliases": ["Homosalate", "Homomenthyl Salicylate"],
+    "category": "sunscreen-filter",
+    "summary": "A chemical sunscreen filter that DermNet lists under the salicylates, with partial UVB cover and no UVA II or UVA I cover.",
+    "sourceUrl": "https://dermnetnz.org/topics/topical-sunscreen-agents",
+    "priority": 3,
+    "timing": "either"
+  },
+  {
+    "id": "octinoxate",
+    "name": "Octinoxate",
+    "inciAliases": ["Octinoxate", "Octyl Methoxycinnamate", "Ethylhexyl Methoxycinnamate"],
+    "category": "sunscreen-filter",
+    "summary": "A chemical sunscreen filter that DermNet lists as octyl methoxycinnamate, with complete UVB cover and no UVA II or UVA I cover.",
+    "sourceUrl": "https://dermnetnz.org/topics/topical-sunscreen-agents",
+    "priority": 3,
+    "timing": "either"
+  },
+  {
+    "id": "oxybenzone",
+    "name": "Oxybenzone",
+    "inciAliases": ["Oxybenzone", "Benzophenone-3"],
+    "category": "sunscreen-filter",
+    "summary": "A chemical sunscreen filter that DermNet lists under the benzophenones, with complete UVB and UVA II cover and partial UVA I cover.",
+    "sourceUrl": "https://dermnetnz.org/topics/topical-sunscreen-agents",
+    "priority": 3,
+    "timing": "either"
+  },
+  {
+    "id": "adenosine",
+    "name": "Adenosine",
+    "inciAliases": ["Adenosine"],
+    "category": "nucleoside",
+    "summary": "A review says that activating adenosine receptors in skin may decrease wrinkles, roughness, dryness and laxity.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9804842/",
+    "priority": 2,
+    "timing": "either"
+  },
+  {
+    "id": "cholesterol",
+    "name": "Cholesterol",
+    "inciAliases": ["Cholesterol"],
+    "category": "hydration-and-barrier",
+    "summary": "A review reports that a mix of cholesterol, fatty acids and ceramides applied to skin sped up barrier recovery in mice and in aged skin, after the barrier had been disrupted.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10794395/",
+    "priority": 2,
+    "timing": "either"
+  },
+  {
+    "id": "panax-ginseng",
+    "name": "Panax ginseng",
+    "inciAliases": ["Panax Ginseng Root Extract"],
+    "category": "plant-extract",
+    "summary": "A review of in vitro and in vivo studies describes ginseng root extract as used as an ingredient in cosmetics.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11583465/",
+    "priority": 3,
+    "timing": "either"
+  },
+  {
+    "id": "pomegranate",
+    "name": "Pomegranate extract",
+    "inciAliases": ["Punica Granatum Extract", "Punica Granatum Fruit Extract", "Punica Granatum Pericarp Extract"],
+    "category": "plant-extract",
+    "summary": "A review says pomegranate extracts have shown effects on skin in lab and animal studies, and only a few of those effects have been confirmed in people.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11054180/",
+    "priority": 3,
+    "timing": "either"
+  },
+  {
+    "id": "chamomile",
+    "name": "Chamomile",
+    "inciAliases": ["Chamomilla Recutita Flower Extract", "Chamomilla Recutita Extract", "Chamomile Extract"],
+    "category": "plant-extract",
+    "summary": "DermNet describes chamomile as an allergen: a chamomile cream has been reported to cause allergic dermatitis.",
+    "sourceUrl": "https://dermnetnz.org/topics/chamomile",
+    "priority": 3,
+    "timing": "either"
+  },
+  {
+    "id": "bisabolol",
+    "name": "Bisabolol",
+    "inciAliases": ["Bisabolol", "Alpha-Bisabolol"],
+    "category": "soothing",
+    "summary": "A review says alpha-bisabolol is used as a skin conditioning agent in many cosmetic products because of its soothing effects.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9002489/",
+    "priority": 3,
+    "timing": "either"
+  },
+  {
+    "id": "piroctone-olamine",
+    "name": "Piroctone olamine",
+    "inciAliases": ["Piroctone Olamine"],
+    "category": "antifungal",
+    "summary": "A review of seborrheic dermatitis lists piroctone olamine as an antifungal ingredient in some scalp shampoos, and notes that clinical evidence for some of these products is limited.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9365318/",
+    "priority": 3,
+    "timing": "either"
   }
 ]
