@@ -21,6 +21,9 @@ const ALLOWED_CATEGORIES = [
   'soothing',
   'sunscreen-filter',
   'peptide',
+  'anti-aging',
+  'plant-extract',
+  'antifungal',
 ];
 
 const KEBAB_CASE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
