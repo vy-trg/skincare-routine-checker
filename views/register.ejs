@@ -17,8 +17,11 @@
 
   <div class="field">
     <label for="password">Password</label>
-    <input id="password" name="password" type="password" autocomplete="new-password"
-           minlength="8" maxlength="72" aria-describedby="password-hint">
+    <div class="pw">
+      <input id="password" name="password" type="password" autocomplete="new-password"
+             minlength="8" maxlength="72" aria-describedby="password-hint">
+      <%- include('partials/password-toggle', { target: 'password' }) %>
+    </div>
     <p class="field__hint" id="password-hint">8 to 72 characters.</p>
     <% if (errors.password) { %><p class="field__error"><%= errors.password %></p><% } %>
   </div>
@@ -56,5 +59,6 @@
 <p class="aside">Already have an account? <a href="/login">Log in</a></p>
 
 <script src="/register.js"></script>
+<script src="/password-toggle.js"></script>
 
 <%- include('partials/foot') %>

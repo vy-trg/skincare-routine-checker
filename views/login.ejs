@@ -16,12 +16,17 @@
 
   <div class="field">
     <label for="password">Password</label>
-    <input id="password" name="password" type="password" autocomplete="current-password">
+    <div class="pw">
+      <input id="password" name="password" type="password" autocomplete="current-password">
+      <%- include('partials/password-toggle', { target: 'password' }) %>
+    </div>
   </div>
 
   <button type="submit" class="button">Log In</button>
 </form>
 
 <p class="aside">New here? <a href="/register">Create an account</a></p>
+
+<script src="/password-toggle.js"></script>
 
 <%- include('partials/foot') %>
