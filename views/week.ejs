@@ -1,0 +1,38 @@
+<%- include('partials/head', { title, week: true, navCurrent: 'routines' }) %>
+
+<div class="routine-head">
+  <h1>Your Week</h1>
+  <nav class="seg" aria-label="Routines">
+    <a class="seg__item" href="/routines/am">Morning</a>
+    <a class="seg__item" href="/routines/pm">Evening</a>
+  </nav>
+</div>
+
+<% if (week.empty) { %>
+  <p>Nothing in your routines yet. <a href="/products">Add a product</a>, then put it in Morning or Evening.</p>
+<% } else { %>
+  <p class="field__hint">Each day lists what you put in that day's Morning and Evening routine. Change a product's days on its routine step.</p>
+<% } %>
+
+<ol class="week">
+  <% week.days.forEach((day) => { %>
+    <li class="week__day" data-day="<%= day.day %>">
+      <h2 class="week__name"><span class="week__long"><%= day.name %></span><span class="week__short"><%= day.label %></span><span class="week__today">Today</span></h2>
+      <% day.periods.forEach((part) => { %>
+        <h3 class="week__period"><%= part.label %></h3>
+        <% if (part.products.length === 0) { %>
+          <p class="week__none">Nothing</p>
+        <% } else { %>
+          <ul class="week__list">
+            <% part.products.forEach((product) => { %>
+              <li><a href="/routines/<%= part.period %>#step-<%= part.period %>-<%= product.id %>"><%= product.name %></a></li>
+            <% }) %>
+          </ul>
+        <% } %>
+      <% }) %>
+    </li>
+  <% }) %>
+</ol>
+
+<script src="/week.js"></script>
+<%- include('partials/foot') %>

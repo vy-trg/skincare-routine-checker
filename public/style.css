@@ -851,3 +851,29 @@ body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
 .days__day:has(input:checked) { background: var(--ink); color: #fff; }
 .days__day input { accent-color: var(--ink); }
 .insight__days { margin: var(--space-2) 0 0; color: var(--muted); }
+
+/* ------------------------------------------------------------------
+   Week page: seven days, stacked on narrow screens, a seven-column grid on wide ones
+   ------------------------------------------------------------------ */
+.page--week { max-width: 76rem; }
+.routine-head__week { font-weight: 600; }
+
+.week { display: grid; gap: var(--space-4); margin: var(--space-5) 0 0; padding: 0; list-style: none; }
+.week__day { padding: var(--space-4); border: 1.5px solid var(--hairline); border-radius: 12px; background: var(--white); }
+.week__day[aria-current="date"] { border-color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); }
+.week__name { display: flex; align-items: baseline; gap: var(--space-3); margin: 0 0 var(--space-3); font-size: 1.125rem; }
+.week__short { display: none; }
+.week__today { display: none; padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--ink); color: var(--white); font-size: 0.8125rem; font-weight: 600; }
+.week__day[aria-current="date"] .week__today { display: inline; }
+.week__period { margin: var(--space-3) 0 var(--space-2); color: var(--muted); font-size: 0.8125rem; font-weight: 600; }
+.week__list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+.week__list a { overflow-wrap: anywhere; }
+.week__none { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+
+@media (min-width: 64rem) {
+  .week { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-3); }
+  .week__day { padding: var(--space-3); }
+  .week__long { display: none; }
+  .week__short { display: inline; }
+  .week__name { flex-wrap: wrap; }
+}

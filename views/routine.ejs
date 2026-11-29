@@ -3,6 +3,7 @@
 <% const daysError = typeof locals.daysError !== 'undefined' ? locals.daysError : null; const savedDays = Boolean(locals.savedDays); %>
 <div class="routine-head">
   <h1>Your Routines</h1>
+  <a class="routine-head__week" href="/routines/week">See the Week</a>
   <% if (savedDays) { %><p class="notice notice--info" role="status">Days saved.</p><% } %>
 </div>
 
