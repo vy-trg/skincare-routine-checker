@@ -192,6 +192,8 @@
     "category": "benzoyl-peroxide",
     "summary": "An antibacterial, peeling ingredient used in washes and gels made for blemish-prone skin; it can bleach fabric.",
     "sourceUrl": "https://dermnetnz.org/topics/benzoyl-peroxide",
+    "startNote": "For acne, DermNet describes starting every second night, then building up to once or twice daily as tolerated.",
+    "startNoteSourceUrl": "https://dermnetnz.org/topics/benzoyl-peroxide",
     "timing": "either",
     "priority": 2
   },
@@ -202,6 +204,8 @@
     "category": "acne",
     "summary": "A dicarboxylic acid used in creams and gels for blemish-prone and redness-prone skin.",
     "sourceUrl": "https://dermnetnz.org/topics/azelaic-acid",
+    "startNote": "For acne, DermNet describes starting with daily use, then building up to twice daily if tolerated.",
+    "startNoteSourceUrl": "https://dermnetnz.org/topics/azelaic-acid",
     "timing": "either",
     "priority": 2
   },

@@ -10,6 +10,10 @@
         <li class="inside__item">
           <p class="inside__head"><strong><%= active.name %></strong> <%- include('chip', { text: active.categoryName, category: active.category }) %></p>
           <p class="inside__summary"><%= active.summary %></p>
+          <% if (active.startNote) { %>
+            <p class="inside__summary"><%= active.startNote.text %><% if (active.startNote.ownLink) { %> <a href="<%= active.startNote.sourceUrl %>" target="_blank" rel="noopener noreferrer">Source: <%= active.startNote.sourceName %></a><% } %></p>
+            <p class="inside__label-line"><%= active.startNote.labelLine %></p>
+          <% } %>
           <% if (/^https:\/\//.test(active.sourceUrl)) { %><p class="inside__source"><a href="<%= active.sourceUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Source: <%= active.sourceName %> for <%= active.name %> (opens in a new tab)">Source: <%= active.sourceName %></a></p><% } %>
         </li>
       <% }) %>

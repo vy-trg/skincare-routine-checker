@@ -431,6 +431,18 @@
 
     var body = el('div', 'active__body');
     body.appendChild(el('p', 'active__summary', active.summary));
+    if (active.startNote && typeof active.startNote.text === 'string') {
+      var note = el('p', 'active__summary active__start', active.startNote.text);
+      var noteHref = active.startNote.ownLink ? H.safeHref(active.startNote.sourceUrl) : null;
+      if (noteHref) {
+        var noteLink = el('a', 'active__source', 'Source: ' + (active.startNote.sourceName || 'source'));
+        noteLink.href = noteHref; noteLink.target = '_blank'; noteLink.rel = 'noopener noreferrer';
+        note.appendChild(document.createTextNode(' '));
+        note.appendChild(noteLink);
+      }
+      body.appendChild(note);
+      body.appendChild(el('p', 'active__label-line', active.startNote.labelLine));
+    }
     var href = H.safeHref(active.sourceUrl);
     if (href) {
       var name = typeof active.sourceName === 'string' && active.sourceName !== '' ? active.sourceName : '';

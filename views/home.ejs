@@ -113,6 +113,10 @@
               </summary>
               <div class="active__body">
                 <p class="active__summary"><%= active.summary %></p>
+                <% if (active.startNote) { %>
+                  <p class="active__summary active__start"><%= active.startNote.text %><% if (active.startNote.ownLink) { %> <a class="active__source" href="<%= active.startNote.sourceUrl %>" target="_blank" rel="noopener noreferrer">Source: <%= active.startNote.sourceName %></a><% } %></p>
+                  <p class="active__label-line"><%= active.startNote.labelLine %></p>
+                <% } %>
                 <% if (active.timing) { %>
                   <p class="active__summary"><strong><%= active.timing.label %>.</strong> <%= active.timing.reason %><%# its own link only when it is a different page from the one below %><% if (active.timing.ownLink) { %> <a class="active__source" href="<%= active.timing.sourceUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Source: <%= active.timing.sourceLabel %> for the time of day of <%= active.name %> (opens in a new tab)">Source: <%= active.timing.sourceLabel %></a><% } %></p>
                 <% } %>
