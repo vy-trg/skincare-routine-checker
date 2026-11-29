@@ -885,10 +885,10 @@ body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
 .week__part:last-child { margin-bottom: 0; }
 .week__part--am { background: #fff6f1; }
 .week__part--pm { background: #f1f8fe; }
-.week__period { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-2); font-size: 0.9375rem; font-weight: 600; }
-.week__art { width: 1.5rem; height: 1.5rem; }
+.week__period { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-2); padding: 0 0 var(--space-2); border-bottom: 1px solid rgba(21, 21, 21, 0.14); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.01em; }
+.week__art { width: 1rem; height: 1rem; flex: none; }
 .week__none { margin: 0; color: var(--muted); font-size: 0.9375rem; }
-.week__list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-1); }
+.week__list { margin: 0; padding: 0 0 0 var(--space-2); list-style: none; display: grid; gap: var(--space-1); }
 
 /* A whole row is the link: icon and name, no underline, a clear focus ring */
 .week__row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-1) var(--space-2) var(--space-1) var(--space-1); border-radius: 10px; color: var(--ink); text-decoration: none; transition: background-color 150ms var(--ease-out); }
@@ -915,6 +915,7 @@ body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
   .week__day { padding: var(--space-2); }
   .week__part { padding: var(--space-2) var(--space-1); }
   .week__period { padding-left: var(--space-1); }
+  .week__list { padding-left: var(--space-1); }
   .week__long { display: none; }
   .week__short { display: inline; }
   .week__row { gap: var(--space-2); padding: var(--space-1); }

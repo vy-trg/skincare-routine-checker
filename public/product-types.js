@@ -10,10 +10,10 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   // The CHECK constraint on products.product_type in db/schema.sql lists the same values (a test compares them).
   // Listed in a common application order, which is also the order of the steps on the Routines page.
-  var PRODUCT_TYPES = ['cleanser', 'toner', 'essence', 'serum', 'treatment', 'eye-cream', 'moisturiser', 'oil', 'sunscreen', 'mask', 'other'];
+  var PRODUCT_TYPES = ['cleanser', 'toner', 'essence', 'serum', 'treatment', 'eye-cream', 'moisturiser', 'oil', 'sunscreen', 'mask', 'patch', 'other'];
   var LABELS = {
     cleanser: 'Cleanser', toner: 'Toner', essence: 'Essence', serum: 'Serum', treatment: 'Treatment',
-    'eye-cream': 'Eye Cream', moisturiser: 'Moisturiser', oil: 'Oil', sunscreen: 'Sunscreen', mask: 'Mask', other: 'Other',
+    'eye-cream': 'Eye Cream', moisturiser: 'Moisturiser', oil: 'Oil', sunscreen: 'Sunscreen', mask: 'Mask', patch: 'Patch', other: 'Other',
   };
 
   function typeLabel(type) {
@@ -33,6 +33,7 @@
   // A guess from the product NAME only (never from the ingredients). The first rule that matches wins, so
   // "Eye Cream" is not a moisturiser and "Cleansing Oil" is a cleanser. null when nothing matches.
   var GUESSES = [
+    ['patch', /\bpatch(es)?\b/],
     ['eye-cream', /\beye\b/],
     ['sunscreen', /\b(sunscreen|sun screen|sunblock|sun cream|spf)\b/],
     ['cleanser', /\b(cleanser|cleansing|face wash|facial wash|micellar)\b/],

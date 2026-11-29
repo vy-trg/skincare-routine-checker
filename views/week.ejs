@@ -16,7 +16,7 @@
       <% week.everyDay.forEach((part) => { %>
         <% if (part.products.length > 0) { %>
           <div class="week__part week__part--<%= part.period %>">
-            <h3 class="week__period"><img class="week__art" src="/illustrations/<%= part.period === 'am' ? 'sun' : 'moon' %>.svg" alt="" width="24" height="24"><%= part.label %></h3>
+            <h3 class="week__period"><img class="week__art" src="/illustrations/<%= part.period === 'am' ? 'sun' : 'moon' %>.svg" alt="" width="24" height="24"><%= part.label %> · <%= part.products.length %> <%= part.products.length === 1 ? 'step' : 'steps' %></h3>
             <ul class="week__list">
               <% part.products.forEach((product) => { %>
                 <li><a class="week__row" href="/routines/<%= part.period %>#step-<%= part.period %>-<%= product.id %>" aria-label="<%= product.name %>, <%= product.typeName || 'Other' %>" title="<%= product.name %>">
@@ -41,7 +41,7 @@
       <% day.periods.forEach((part) => { %>
         <% if (part.products.length > 0 || part.conflicts) { %>
         <section class="week__part week__part--<%= part.period %>" aria-labelledby="week-<%= day.day %>-<%= part.period %>">
-          <h3 class="week__period" id="week-<%= day.day %>-<%= part.period %>"><img class="week__art" src="/illustrations/<%= part.period === 'am' ? 'sun' : 'moon' %>.svg" alt="" width="24" height="24"><%= part.label %></h3>
+          <h3 class="week__period" id="week-<%= day.day %>-<%= part.period %>"><img class="week__art" src="/illustrations/<%= part.period === 'am' ? 'sun' : 'moon' %>.svg" alt="" width="24" height="24"><%= part.label %><%= part.products.length > 0 ? ' · ' + part.products.length + (part.products.length === 1 ? ' step' : ' steps') : '' %></h3>
           <% if (part.products.length > 0) { %>
             <ul class="week__list">
               <% part.products.forEach((product) => { %>
