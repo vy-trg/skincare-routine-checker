@@ -558,7 +558,7 @@ mark {
 .known .field { margin: var(--space-4) 0 var(--space-2); }
 
 .known__list {
-  max-height: min(24rem, 55vh);
+  max-height: min(48rem, calc(100vh - 14rem)); /* grows with the window so an open item is not squeezed */
   margin: 0;
   padding: 0;
   overflow-y: auto;
