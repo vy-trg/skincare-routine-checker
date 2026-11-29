@@ -103,9 +103,24 @@
 
       <ul id="known-list" class="known__list" tabindex="0" aria-label="Known actives, scrollable list">
         <% actives.forEach((active) => { %>
+          <%# Same markup and classes as a result row (home.js buildRow), so it looks and opens the same way. %>
           <li class="known__item" data-id="<%= active.id %>">
-            <span class="known__name"><%= active.name %></span>
-            <%- include('partials/chip', { text: categoryLabel(active.category), category: active.category }) %>
+            <details class="active__details" data-open="false">
+              <summary class="active__head">
+                <span class="active__name"><%= active.name %></span>
+                <%- include('partials/chip', { text: categoryLabel(active.category), category: active.category }) %>
+                <span class="active__chevron"></span>
+              </summary>
+              <div class="active__body">
+                <p class="active__summary"><%= active.summary %></p>
+                <% if (active.timing) { %>
+                  <p class="active__summary"><strong><%= active.timing.label %>.</strong> <%= active.timing.reason %><%# its own link only when it is a different page from the one below %><% if (active.timing.sourceUrl !== active.sourceUrl) { %> <a class="active__source" href="<%= active.timing.sourceUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Source: <%= active.timing.sourceName %> for the time of day of <%= active.name %> (opens in a new tab)">Source: <%= active.timing.sourceName %></a><% } %></p>
+                <% } %>
+                <% if (/^https:\/\//.test(active.sourceUrl || '')) { %>
+                  <a class="active__source" href="<%= active.sourceUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Source: <%= active.sourceName %> for <%= active.name %> (opens in a new tab)">Source: <%= active.sourceName %></a>
+                <% } %>
+              </div>
+            </details>
           </li>
         <% }) %>
       </ul>

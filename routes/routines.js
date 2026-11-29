@@ -35,7 +35,7 @@ function createRoutinesRouter({ routines, products }) {
   // The week at a glance: which products are used on which day. Registered before /:period so "week" is not a period.
   router.get('/week', async (req, res) => {
     const [am, pm] = await Promise.all([routines.getProducts(req.user.id, 'am'), routines.getProducts(req.user.id, 'pm')]);
-    res.render('week', { title: 'Your Week', week: buildWeek({ am, pm }) });
+    res.render('week', { title: 'Your Week', week: buildWeek(buildRoutinePage({ period: 'am', rowsByPeriod: { am, pm }, allProducts: [] })) });
   });
 
   router.get('/:period', async (req, res, next) => {

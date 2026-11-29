@@ -516,6 +516,11 @@
       rows[item.getAttribute('data-id')] = item;
     });
 
+    // Each item opens like a result row (same accordion motion).
+    Array.prototype.forEach.call(knownList.querySelectorAll('.active__details'), function (details) {
+      enhanceAccordion(details, details.querySelector('.active__head'));
+    });
+
     search.addEventListener('input', function () {
       var matches = H.filterActives(knownActives, search.value);
       var shown = {};
