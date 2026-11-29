@@ -146,7 +146,7 @@ test('password: wrong current + mismatch + too long: every error sits next to it
     assert.equal(res.status, 401);
     const html = await res.text();
     for (const field of ['current_password', 'new_password', 'confirm_password']) {
-      assert.match(html, new RegExp('id="' + field + '"[^>]*>(?:\\s*<p class="field__hint">[^<]*</p>)?\\s*<p class="field__error">'), field + ' has its error right after the input');
+      assert.match(html, new RegExp('id="' + field + '"[^>]*>\\s*<button[^]*?</button>\\s*</div>(?:\\s*<p class="field__hint">[^<]*</p>)?\\s*<p class="field__error">'), field + ' has its error right after the input');
     }
   });
 });

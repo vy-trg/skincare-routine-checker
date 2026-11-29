@@ -1,12 +1,14 @@
-# Skincare Routine Checker
+# Tap & Pat
 
-Paste a product's ingredient list, see which known skincare actives it contains, and check your morning and evening routines for combinations that are often advised to be used at different times.
+_skincare-routine-checker_
 
-**Live demo:** https://skincare-routine-checker.onrender.com/
+**Live:** https://skincare-routine-checker.onrender.com/
 
 _It runs on Render's free tier, which goes to sleep when idle, so the first load can take up to a minute._
 
-![The home page after analysing a sample ingredient list: seven known actives found, the first one expanded to show its summary and source link, and the searchable Known Actives list on the right](docs/screenshot.png)
+Paste a product's ingredient list, see which known skincare actives it contains and where each explanation comes from, then plan your morning and evening routines and see which combinations are often advised to be used at different times.
+
+![The home page after analysing a sample ingredient list: seven known actives found and marked in the pasted list, one expandable item per active, and the searchable Known Actives list on the right](docs/home-results.png)
 
 ## The Problem
 
@@ -14,13 +16,19 @@ Ingredient lists on skincare labels are long, written in INCI names, and hard to
 
 ## Features
 
-- **Ingredient analyser (no login needed):** paste a list, press Analyse Ingredients, and get one expandable item per known active with a short summary, its category and a source link. Keyboard friendly, and it respects reduced-motion settings.
-- **Known Actives panel:** a searchable, scrollable list of the 34 actives the app recognises.
-- **Accounts:** register and log in with an email and password, and optionally save a skin type.
-- **My Products:** add, list and delete your own products. Actives are worked out when the page is read, not stored.
-- **Save what you analysed:** after analysing a list, logged-in users can name it and save it to My Products, then add it to the Morning or Evening routine from a toast. Guests are asked to create an account and the pasted list is kept in the browser tab through sign-up. Your details live on a small Account page.
-- **Morning and Evening routines:** add your products to each routine, see the combined actives, and get warnings with a one-sentence reason and a source link. Each product shows its known actives as chips (blue for gentle kinds, orange for treatment kinds), and on a wide screen the two routines sit side by side. After analysing a list, the pasted text is shown back with each known active underlined in blue or orange. Conflicts are only looked for between different products: two actives inside one product are not flagged.
+- **Ingredient analyser (no login needed):** paste a label in almost any format (commas, semicolons, line breaks, bullets, or run-on text without separators) and get one expandable item per known active with a short summary, its family and a source link. The pasted list is shown back with each active underlined. Keyboard friendly, and it respects reduced-motion settings.
+- **57 sourced actives:** a searchable Known Actives list (search also matches INCI aliases). Each item opens to show its family, one sentence, a suggested time of day when a source gives one, and the source.
+- **Save products with a type:** after analysing, logged-in users name the list and save it as a product (cleanser, serum, moisturiser...), then add it to Morning or Evening from a toast. Products can be edited and deleted. Guests keep their list in the browser tab through sign-up.
+- **Morning and evening routines, sorted by type:** steps follow a common order (cleanse, treat, moisturise, sunscreen), with the AAD's wording for the part that has a source. Products suggested for the other time of day can be moved with one button.
+- **Per-day schedule and week view:** choose which days each product is used, and see the whole week at a glance (Mon to Sun, Morning and Evening, today marked).
+- **Conflict checks by day:** combinations are compared between different products and only on days they meet, with a one-sentence reason and a link to the source. Cards for the same rule are merged.
+- **Suggestions with sources:** "Suggested: Evening" and "Suggested for This Routine" appear only where a DermNet, AAD or PubMed Central page says so; otherwise the app says "No Set Time". It never claims a product suits both routines.
+- **Accounts:** register and log in with an email and password (with a Show/Hide button), optionally save a skin type, change the password, or delete the account.
 - **JSON API:** `POST /api/analyze` (public) and `GET /healthz` (for the host's health check).
+
+| Routines | Week view |
+|---|---|
+| ![The evening routine with four steps, per-day schedules and a merged conflict card](docs/routines.png) | ![The week view: seven day cards, each with its Morning and Evening products and conflict notes](docs/week-view.png) |
 
 ## Tech Stack
 
@@ -28,10 +36,8 @@ Node.js 22, Express 5, EJS templates, PostgreSQL (Neon) through `pg`, Passport (
 
 ## How Sources Are Handled
 
-The data is in [`data/actives.json`](data/actives.json) (34 actives) and [`data/rules.json`](data/rules.json) (4 rules).
+The data is in [`data/actives.json`](data/actives.json) (57 actives) and [`data/rules.json`](data/rules.json) (4 rules). Every `sourceUrl` is a page that was actually opened and names that exact ingredient or combination; nothing was added from memory, and a test checks that each link is an `https` URL. Sources are DermNet NZ and the American Academy of Dermatology where they have a page, and peer-reviewed articles on PubMed Central otherwise. Summaries say only what the page says ("A review says ...", "A lab study ..."), a source written or paid for by an ingredient maker is not used, and an alias is added only where the source covers that form of the ingredient. Time-of-day suggestions and conflict rules follow the same rule, and a candidate with no acceptable source is left out and listed in the pull request instead.
 
-- Every `sourceUrl` is a page that was actually opened and names that exact ingredient or combination. No link was added from memory. Tests check that each one is a non-empty `https` URL.
-- Actives are sourced from DermNet NZ where it has a page, and from review articles on PMC otherwise. Two candidates (bakuchiol and betaine salicylate) were dropped because no source could be verified.
 - Rules cover AHA + retinoid, AHA + benzoyl peroxide, salicylic acid + retinoid and salicylic acid + benzoyl peroxide, from the American Academy of Dermatology and DermNet NZ. Each reason is worded to say no more than its source does.
 
 **Popular claims that were not added:**
@@ -71,9 +77,9 @@ Optional: `TRUST_PROXY_HOPS` (a whole number from 1 to 10, default 3) is how man
 ## Known Limitations
 
 - The CSRF token is not single-use and stops working when the session changes (another tab that logged out shows a 403 and a reload fixes it), a browser that blocks cookies cannot log in or register, the rate limit is per IP only (no limit per email, and people who share an IP share one limit), and registration reveals whether an email is already registered.
-- Only 34 actives and 4 rules, matched by exact name (no fuzzy matching), so "no known actives found" does not mean a product has none, and "no warning" does not mean a routine suits you.
+- Only 57 actives and 4 rules, matched by exact name (no fuzzy matching), so "no known actives found" does not mean a product has none, and "no warning" does not mean a routine suits you.
 - Warnings work on actives, not on formulas: concentration, pH and how a product is made are not considered, and alternate-day routines are not modelled.
-- Products cannot be edited, routines cannot be reordered, and there is no limit or paging on products.
+- Routine steps cannot be reordered by hand (they follow the product type), the week is only a list of days (no alternate-day or multi-week schedules), and there is no limit or paging on products.
 - Analysing a list needs JavaScript, and only the first 5,000 characters of a list are checked.
 
 ## Not Medical Advice

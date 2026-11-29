@@ -45,18 +45,27 @@
   <% if (errors.password_form) { %><p class="notice" role="alert"><%= errors.password_form %></p><% } %>
   <div class="field">
     <label for="current_password">Current password</label>
-    <input id="current_password" name="current_password" type="password" autocomplete="current-password">
+    <div class="pw">
+      <input id="current_password" name="current_password" type="password" autocomplete="current-password">
+      <%- include('partials/password-toggle', { target: 'current_password' }) %>
+    </div>
     <% if (pw.current_password) { %><p class="field__error"><%= pw.current_password %></p><% } %>
   </div>
   <div class="field">
     <label for="new_password">New password</label>
-    <input id="new_password" name="new_password" type="password" autocomplete="new-password">
+    <div class="pw">
+      <input id="new_password" name="new_password" type="password" autocomplete="new-password">
+      <%- include('partials/password-toggle', { target: 'new_password' }) %>
+    </div>
     <p class="field__hint">8 to 72 characters.</p>
     <% if (pw.new_password) { %><p class="field__error"><%= pw.new_password %></p><% } %>
   </div>
   <div class="field">
     <label for="confirm_password">New password again</label>
-    <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password">
+    <div class="pw">
+      <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password">
+      <%- include('partials/password-toggle', { target: 'confirm_password' }) %>
+    </div>
     <% if (pw.confirm_password) { %><p class="field__error"><%= pw.confirm_password %></p><% } %>
   </div>
   <div class="form__actions"><button type="submit" class="button">Change Password</button></div>
@@ -70,5 +79,6 @@
 <p class="account__danger"><a href="/account/delete">Delete Account</a></p>
 
 <script src="/register.js"></script>
+<script src="/password-toggle.js"></script>
 
 <%- include('partials/foot') %>

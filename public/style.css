@@ -917,3 +917,20 @@ body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
   .week__watch { align-items: flex-start; padding: var(--space-1); font-size: 0.8125rem; line-height: 1.25; }
   .week__watch svg { margin-top: 0.1rem; }
 }
+
+/* Show/Hide password: the button sits inside the right end of the field. Hidden until JavaScript shows it. */
+.pw { position: relative; }
+.pw input { padding-right: 6rem; }
+.pw__toggle {
+  position: absolute; top: 0; right: 0; bottom: 0;
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-width: 44px; min-height: 44px; padding: 0 var(--space-3);
+  border: 0; border-radius: 0 12px 12px 0; background: transparent; color: var(--ink);
+  font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer;
+}
+.pw__toggle[hidden] { display: none; }
+.pw__toggle:hover { background: var(--sky-tint); }
+.pw__toggle:active { transform: scale(0.97); }
+.pw__toggle:focus-visible { outline-offset: -3px; }
+.pw__slash { display: none; }
+.pw__toggle.is-on .pw__slash { display: inline; }
