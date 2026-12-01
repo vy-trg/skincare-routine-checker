@@ -1,0 +1,7 @@
+<%# One product in the week view: the whole row links to its step on the routine page. The name is clamped to two
+    lines in CSS; the full name is in the accessible label and the title. step (optional): the number in that day's order. %>
+<li><a class="week__row" href="/routines/<%= period %>#step-<%= period %>-<%= product.id %>" aria-label="<%= product.name %>, <%= product.typeName || 'Other' %>" title="<%= product.name %>">
+  <% if (typeof step !== 'undefined') { %><span class="week__step" aria-hidden="true"><%= step %></span><% } %>
+  <%- include('product-icon', { type: product.type }) %>
+  <span class="week__product"><%= product.name %></span>
+</a></li>
