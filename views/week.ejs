@@ -45,6 +45,10 @@
   <p class="week__none" id="week-choose">Choose a day above to see its full routine.</p>
 <% } %>
 
+<%# Closed by default so the chosen day stays the focus; the summary is a real button without JavaScript. %>
+<% if (!week.empty) { %>
+<details class="inside week__whole">
+<summary>See the Whole Week</summary>
 <% if (week.hasEveryDay) { %>
   <section class="week__every" aria-labelledby="week-every">
     <h2 id="week-every">Every Day</h2>
@@ -95,6 +99,8 @@
     </li>
   <% }) %>
 </ol>
+</details>
+<% } %>
 
 <script src="/week.js"></script>
 <%- include('partials/foot') %>
