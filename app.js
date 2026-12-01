@@ -9,6 +9,7 @@ const pool = require('./db/pool');
 const configurePassport = require('./auth/passport');
 const { createCsrf } = require('./auth/csrf');
 const { FONT_ROUTES } = require('./lib/fonts');
+const { vendorHandler } = require('./lib/vendor');
 const { parseTrustProxyHops } = require('./lib/trust-proxy');
 const healthz = require('./routes/health');
 const { createProductStore } = require('./db/products');
@@ -52,6 +53,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 for (const [prefix, dir] of Object.entries(FONT_ROUTES)) {
   app.use(prefix, express.static(dir, { maxAge: '30d', index: false, dotfiles: 'ignore' }));
 }
+
+// Self-hosted OCR files for Scan a Label (see lib/vendor.js). Also before the session: no cookies, no database.
+app.use(vendorHandler);
 
 // The JSON API is mounted before the session middleware on purpose: it needs
 // no login and must never touch the session store or the database.
