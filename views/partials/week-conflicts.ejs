@@ -1,0 +1,10 @@
+<%# Conflict links of one routine part: each goes to its card on the routine page. Colour never says anything alone: the
+    icon sits next to words. %>
+<ul class="week__conflicts" aria-label="Combinations to watch">
+  <% conflicts.forEach((c) => { %>
+    <li><a class="week__watch" href="<%= c.href %>">
+      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5 18.5 17.5H1.5Z" fill="#FF7A45" stroke="#151515" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 8v4.2M10 14.3v.2" stroke="#151515" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span><%= c.title %></span>
+    </a></li>
+  <% }) %>
+</ul>

@@ -4,7 +4,7 @@ const notFound = require('./not-found');
 const { parseId, parsePeriod } = require('../lib/products');
 const { LABELS, buildRoutinePage, removedToast, movedToast } = require('../lib/routine-page');
 const { parseDays, isValidMask } = require('../lib/schedule');
-const { buildWeek } = require('../lib/week');
+const { buildWeek, parseDay } = require('../lib/week');
 
 // stores.routines: createRoutineStore(pool); stores.products: createProductStore(pool).
 // A routine is never named by an id from the request: it is "this user's AM/PM routine".
@@ -35,7 +35,7 @@ function createRoutinesRouter({ routines, products }) {
   // The week at a glance: which products are used on which day. Registered before /:period so "week" is not a period.
   router.get('/week', async (req, res) => {
     const [am, pm] = await Promise.all([routines.getProducts(req.user.id, 'am'), routines.getProducts(req.user.id, 'pm')]);
-    res.render('week', { title: 'Your Week', week: buildWeek(buildRoutinePage({ period: 'am', rowsByPeriod: { am, pm }, allProducts: [] })) });
+    res.render('week', { title: 'Your Week', week: buildWeek(buildRoutinePage({ period: 'am', rowsByPeriod: { am, pm }, allProducts: [] }), parseDay(req.query.day)) });
   });
 
   router.get('/:period', async (req, res, next) => {

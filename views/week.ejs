@@ -6,7 +6,43 @@
 <% if (week.empty) { %>
   <p>Nothing in your routines yet. <a href="/products">Add a product</a>, then put it in Morning or Evening.</p>
 <% } else { %>
-  <p class="field__hint">Products used every day are listed once at the top. Each day below adds only the products with specific days. Change a product's days on its routine step.</p>
+  <p class="field__hint week__plan"><%= week.planNote %> Products used every day are listed once under Every Day. Change a product's days on its routine step.</p>
+<% } %>
+
+<nav class="week__picker" aria-label="Choose a day">
+  <a class="week__arrow" href="/routines/week?day=<%= week.selected ? week.selected.prev : 'sun' %>" aria-label="Previous day"><span aria-hidden="true">←</span></a>
+  <ul>
+    <% week.picker.forEach((d) => { %>
+      <li><a href="/routines/week?day=<%= d.day %>" data-pick="<%= d.day %>" aria-label="<%= d.name %>"<%= d.current ? ' aria-current=page' : '' %>><%= d.label %></a></li>
+    <% }) %>
+  </ul>
+  <a class="week__arrow" href="/routines/week?day=<%= week.selected ? week.selected.next : 'mon' %>" aria-label="Next day"><span aria-hidden="true">→</span></a>
+</nav>
+
+<% if (week.selected) { %>
+  <section class="week__selected" id="week-selected" data-selected="<%= week.selected.day %>" aria-labelledby="week-selected-title">
+    <h2 id="week-selected-title"><%= week.selected.name %></h2>
+    <% if (week.selected.empty) { %>
+      <p class="week__none">Nothing planned for <%= week.selected.name %>.</p>
+    <% } %>
+    <div class="week__every-parts">
+      <% week.selected.periods.forEach((part) => { %>
+        <% if (part.products.length > 0) { %>
+          <div class="week__part week__part--<%= part.period %>">
+            <h3 class="week__period"><img class="week__art" src="/illustrations/<%= part.period === 'am' ? 'sun' : 'moon' %>.svg" alt="" width="24" height="24"><%= part.label %> · <%= part.products.length %> <%= part.products.length === 1 ? 'step' : 'steps' %></h3>
+            <ol class="week__list week__list--steps">
+              <% part.products.forEach((product, index) => { %>
+                <%- include('partials/week-row', { product, period: part.period, step: index + 1 }) %>
+              <% }) %>
+            </ol>
+            <% if (part.conflicts.length > 0) { %><%- include('partials/week-conflicts', { conflicts: part.conflicts }) %><% } %>
+          </div>
+        <% } %>
+      <% }) %>
+    </div>
+  </section>
+<% } else if (!week.empty) { %>
+  <p class="week__none" id="week-choose">Choose a day above to see its full routine.</p>
 <% } %>
 
 <% if (week.hasEveryDay) { %>
@@ -19,12 +55,10 @@
             <h3 class="week__period"><img class="week__art" src="/illustrations/<%= part.period === 'am' ? 'sun' : 'moon' %>.svg" alt="" width="24" height="24"><%= part.label %> · <%= part.products.length %> <%= part.products.length === 1 ? 'step' : 'steps' %></h3>
             <ul class="week__list">
               <% part.products.forEach((product) => { %>
-                <li><a class="week__row" href="/routines/<%= part.period %>#step-<%= part.period %>-<%= product.id %>" aria-label="<%= product.name %>, <%= product.typeName || 'Other' %>" title="<%= product.name %>">
-                  <%- include('partials/product-icon', { type: product.type }) %>
-                  <span class="week__product"><%= product.name %></span>
-                </a></li>
+                <%- include('partials/week-row', { product, period: part.period }) %>
               <% }) %>
             </ul>
+            <% if (part.conflicts.length > 0) { %><%- include('partials/week-conflicts', { conflicts: part.conflicts }) %><% } %>
           </div>
         <% } %>
       <% }) %>
@@ -45,10 +79,7 @@
           <% if (part.products.length > 0) { %>
             <ul class="week__list">
               <% part.products.forEach((product) => { %>
-                <li><a class="week__row" href="/routines/<%= part.period %>#step-<%= part.period %>-<%= product.id %>" aria-label="<%= product.name %>, <%= product.typeName || 'Other' %>" title="<%= product.name %>">
-                  <%- include('partials/product-icon', { type: product.type }) %>
-                  <span class="week__product"><%= product.name %></span>
-                </a></li>
+                <%- include('partials/week-row', { product, period: part.period }) %>
               <% }) %>
             </ul>
           <% } %>

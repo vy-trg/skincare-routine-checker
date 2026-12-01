@@ -31,6 +31,30 @@
       'Log in, paste the ingredient list on the home page and analyse it, then type a name and choose Save to My Products. A message appears with Add to Morning and Add to Evening.',
       'You can also open Routines, pick Morning or Evening and use Add a Product to choose from the products you have saved.',
     ]],
+    ["How do I set the days a product is used?", [
+      "On Routines, open Change Days under a product's step, tick the days and choose Save Days. A product is used every day until you change it.",
+      "The days are your choice; we never suggest days. The Week page shows them as the plan you set, not a record of what you used, and conflict checks only compare products used on the same day.",
+    ]],
+    ["Why are my routine steps in this order?", [
+      "Steps follow the product type, in a common order: cleanser, toner, essence, serum, treatment, eye cream, moisturiser, oil, sunscreen, mask, patch, other. Choose a type when you save a product; if you do not, we guess from its name for display only and say so on the step.",
+      ["Only part of this order has a source: the American Academy of Dermatology suggests cleansing first, then any treatment, then moisturiser and/or sunscreen. The rest is a common order, not a rule.","https://www.aad.org/public/everyday-care/skin-care-basics/care/apply-skin-care-certain-order","Source: American Academy of Dermatology"],
+    ]],
+    ["What does \"Move to Evening\" do?", [
+      "It takes the product out of Morning and adds it to Evening with the same days. The button only appears when one of our sources suggests the other time of day for the product's actives.",
+      "If the product is already in Evening, the button reads Remove from Morning and only removes it there; its days in Evening stay as they are. Undo puts everything back as it was.",
+    ]],
+    ["How do you choose your sources?", [
+      "Every sentence about an active links to the page it comes from. We use DermNet and the American Academy of Dermatology where they have a page on the ingredient, and independent academic reviews on PubMed Central otherwise.",
+      "We do not use pages written or paid for by an ingredient maker or a brand. If we cannot find a suitable source, we leave the ingredient out instead of describing it from memory.",
+    ]],
+    ["Why isn't an ingredient I know recognised?", [
+      "Some well-known ingredients are not on our list yet, for example bakuchiol and squalane. We only add an ingredient when an independent source names it, so a familiar one can be missing because we have not found one yet.",
+      "It does not mean the ingredient is good or bad, only that we have nothing sourced to say about it.",
+    ]],
+    ["What happens when I delete my account?", [
+      "Delete Account, on the Account page, removes your account, your saved products, your Morning and Evening routines and your logins on every device. You confirm by typing your email.",
+      "It cannot be undone and there is no export, so note down anything you want to keep first.",
+    ]],
   ]; %>
   <% faq.forEach(([question, answer]) => { %>
     <li class="active">
@@ -40,7 +64,10 @@
           <span class="active__chevron"></span>
         </summary>
         <div class="active__body">
-          <% answer.forEach((paragraph) => { %><p><%= paragraph %></p><% }) %>
+          <% answer.forEach((paragraph) => { %>
+            <% if (Array.isArray(paragraph)) { %><p><%= paragraph[0] %> <a href="<%= paragraph[1] %>" target="_blank" rel="noopener noreferrer"><%= paragraph[2] %></a></p>
+            <% } else { %><p><%= paragraph %></p><% } %>
+          <% }) %>
         </div>
       </details>
     </li>
