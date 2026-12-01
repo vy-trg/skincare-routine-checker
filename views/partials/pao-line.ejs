@@ -1,0 +1,9 @@
+<%# The date line of a product, with its warning on its own line: an icon AND words, never colour alone.
+    Needs: pao (from describePao, or null). %>
+<% if (pao) { %>
+  <p class="pao"><%= pao.text %></p>
+  <% const warn = pao.alert || pao.soon; %>
+  <% if (warn) { %>
+    <p class="pao__alert"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5 18.5 17.5H1.5Z" fill="#FF7A45" stroke="#151515" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 8v4.2M10 14.3v.2" stroke="#151515" stroke-width="1.8" stroke-linecap="round"/></svg><span><%= warn %></span></p>
+  <% } %>
+<% } %>

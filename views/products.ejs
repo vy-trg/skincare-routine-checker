@@ -16,18 +16,21 @@
     <p>Add the first one below, or <a href="/">analyse a label on the home page</a> and save it from the results. Then put it in your morning or evening routine.</p>
   </div>
 <% } else { %>
-  <form method="get" action="/products" class="products__sort">
+  <div class="products__tools">
+  <%# The search needs JavaScript (public/products.js shows it); without JavaScript the whole list is simply shown. %>
+  <div class="field products__search" id="product-search-field" hidden>
+    <label for="product-search">Search Products</label>
+    <input id="product-search" type="search" autocomplete="off" spellcheck="false" placeholder="Try a product name">
+  </div>
+  <form method="get" action="/products" class="products__sort" id="product-sort-form">
     <label for="product-sort">Sort by</label>
     <select id="product-sort" name="sort">
       <option value="routine"<%= sort === 'routine' ? ' selected' : '' %>>Routine Order</option>
       <option value="az"<%= sort === 'az' ? ' selected' : '' %>>A–Z</option>
     </select>
-    <button type="submit" class="button button--quiet button--small">Apply</button>
+    <%# With JavaScript the list is sorted as soon as the choice changes and this button is hidden. %>
+    <button type="submit" class="button button--quiet button--small" id="product-sort-apply">Apply</button>
   </form>
-  <%# The search needs JavaScript (public/products.js shows it); without JavaScript the whole list is simply shown. %>
-  <div class="field products__search" id="product-search-field" hidden>
-    <label for="product-search">Search Products</label>
-    <input id="product-search" type="search" autocomplete="off" spellcheck="false" placeholder="Try a product name">
   </div>
   <p id="product-search-status" class="field__hint" aria-live="polite"></p>
   <ul class="list products" id="product-list">
@@ -37,7 +40,7 @@
         <div class="list__main">
           <strong class="step__name"><%= product.name %></strong>
           <% if (product.typeName) { %><span class="list__meta"><%= product.typeName %></span><% } %>
-          <% if (product.pao) { %><p class="pao<%= product.pao.passed ? ' pao--passed' : '' %>"><%= product.pao.text %><% if (product.pao.note) { %> <span class="pao__note"><%= product.pao.note %></span><% } %></p><% } %>
+          <%- include('partials/pao-line', { pao: product.pao }) %>
           <% if (product.info.actives.length > 0) { %>
             <ul class="chips" aria-label="Known actives in <%= product.name %>">
               <% product.info.actives.forEach((active) => { %>
