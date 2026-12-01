@@ -324,7 +324,7 @@
     "name": "Ceramides",
     "inciAliases": ["Ceramide NP", "Ceramide NS", "Ceramide EOS", "Ceramide AP", "Ceramide EOP"],
     "category": "hydration-and-barrier",
-    "summary": "A review of atopic dermatitis says the skin's barrier defect in that condition reflects a reduction of ceramide and fatty acid mass in the outer layer, and that some moisturisers combine ceramide NP, ceramide AP and ceramide EOP with cholesterol.",
+    "summary": "A review of atopic dermatitis says the skin's barrier defect in that condition reflects a reduction of ceramide and fatty acid mass in the outer layer, that some moisturisers combine ceramide NP, ceramide AP and ceramide EOP with cholesterol, and that such moisturisers should be seen as an add-on to other treatment that supports the barrier but does not fully correct the barrier defect.",
     "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13685726/",
     "timing": "either",
     "priority": 2
