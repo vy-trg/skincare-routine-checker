@@ -973,3 +973,17 @@ body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
 .week__whole { margin: var(--space-4) 0 0; }
 .week__whole > summary { font-size: 1.125rem; }
 .week__whole[open] > summary { margin-bottom: var(--space-3); }
+
+/* Opened On / Use Within on the Products list: plain text, no colour. A passed date is said in words. */
+.pao { margin: 0 0 var(--space-2); color: var(--muted); font-size: 0.9375rem; }
+
+/* PAO warning: its own line, an icon AND words (colour never carries the meaning) */
+.pao__alert { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-2); color: var(--ink); font-size: 0.9375rem; font-weight: 600; }
+.pao__alert svg { flex: none; width: 1.1rem; height: 1.1rem; }
+.week__pao { display: block; color: var(--muted); font-size: 0.8125rem; font-weight: 600; line-height: 1.25; }
+/* Products: search and sort side by side (the search appears with JavaScript) */
+.products__tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); margin: 0 0 var(--space-3); }
+.products__tools .products__search { flex: 1 1 14rem; margin: 0; }
+.products__tools .products__sort { flex: 0 0 auto; margin: 0; align-items: flex-end; }
+.products__sort select { min-width: 9.5rem; width: auto; }
+.products__sort label { align-self: center; margin-right: var(--space-1); }

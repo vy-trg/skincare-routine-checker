@@ -11,6 +11,7 @@
   </div>
 
   <%- include('partials/type-select', { id: 'edit-type', selected: values.type || '', options: typeOptions, error: errors.type }) %>
+  <%- include('partials/pao-fields', { idPrefix: 'edit', openedOn: values.openedOn, pao: values.pao, errors, choices: paoChoices }) %>
 
   <div class="field">
     <label for="edit-ingredients">Ingredients</label>

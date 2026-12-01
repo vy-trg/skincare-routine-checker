@@ -76,7 +76,7 @@ function createRoutineStore(pool) {
     // row that points at someone else's product is never returned, even if one existed.
     async getProducts(userId, period) {
       const { rows } = await pool.query(
-        `SELECT p.id, p.name, p.ingredients_raw, p.product_type, ri.position, ri.days
+        `SELECT p.id, p.name, p.ingredients_raw, p.product_type, to_char(p.opened_on, 'YYYY-MM-DD') AS opened_on, p.pao_months, ri.position, ri.days
            FROM routines r
            JOIN routine_items ri ON ri.routine_id = r.id
            JOIN products p ON p.id = ri.product_id AND p.user_id = r.user_id

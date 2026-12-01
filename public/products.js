@@ -27,6 +27,14 @@
       pt.bindGuess(doc.getElementById('name'), doc.getElementById('type'));
       pt.bindGuess(doc.getElementById('edit-name'), doc.getElementById('edit-type'));
     }
+    // Sort: apply on change; the Apply button is only for people without JavaScript.
+    var sortSelect = doc.getElementById('product-sort');
+    var sortForm = doc.getElementById('product-sort-form');
+    var sortApply = doc.getElementById('product-sort-apply');
+    if (sortSelect && sortForm) {
+      if (sortApply) sortApply.hidden = true;
+      sortSelect.addEventListener('change', function () { sortForm.submit(); });
+    }
     var field = doc.getElementById('product-search-field');
     var input = doc.getElementById('product-search');
     var list = doc.getElementById('product-list');

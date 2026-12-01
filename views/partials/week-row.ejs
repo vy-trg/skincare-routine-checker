@@ -3,5 +3,5 @@
 <li><a class="week__row" href="/routines/<%= period %>#step-<%= period %>-<%= product.id %>" aria-label="<%= product.name %>, <%= product.typeName || 'Other' %>" title="<%= product.name %>">
   <% if (typeof step !== 'undefined') { %><span class="week__step" aria-hidden="true"><%= step %></span><% } %>
   <%- include('product-icon', { type: product.type }) %>
-  <span class="week__product"><%= product.name %></span>
+  <span class="week__product"><%= product.name %><% if (product.pao && product.pao.short) { %><span class="week__pao"><%= product.pao.short %></span><% } %></span>
 </a></li>

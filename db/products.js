@@ -9,7 +9,7 @@ function createProductStore(pool) {
     // All products of one user, newest first.
     async list(userId) {
       const { rows } = await pool.query(
-        `SELECT id, name, ingredients_raw, product_type, created_at
+        `SELECT id, name, ingredients_raw, product_type, to_char(opened_on, 'YYYY-MM-DD') AS opened_on, pao_months, created_at
            FROM products
           WHERE user_id = $1
           ORDER BY created_at DESC, id DESC`,
@@ -19,12 +19,12 @@ function createProductStore(pool) {
     },
 
     // `product` is already validated (lib/products.js validateProduct).
-    async add(userId, { name, ingredients, type }) {
+    async add(userId, { name, ingredients, type, openedOn, pao }) {
       const { rows } = await pool.query(
-        `INSERT INTO products (user_id, name, ingredients_raw, product_type)
-         VALUES ($1, $2, $3, $4)
+        `INSERT INTO products (user_id, name, ingredients_raw, product_type, opened_on, pao_months)
+         VALUES ($1, $2, $3, $4, $5, $6)
          RETURNING id, name`,
-        [userId, name, ingredients, type || null],
+        [userId, name, ingredients, type || null, openedOn || null, pao ? Number(pao) : null],
       );
       return rows[0];
     },
@@ -32,7 +32,7 @@ function createProductStore(pool) {
     // One product of THIS user, or null (missing id and another user's id look the same).
     async get(userId, productId) {
       const { rows } = await pool.query(
-        `SELECT id, name, ingredients_raw, product_type
+        `SELECT id, name, ingredients_raw, product_type, to_char(opened_on, 'YYYY-MM-DD') AS opened_on, pao_months
            FROM products
           WHERE id = $1 AND user_id = $2`,
         [productId, userId],
@@ -42,13 +42,13 @@ function createProductStore(pool) {
 
     // Changes one product of THIS user; `product` is already validated. { id, name } or null when it is not theirs.
     // The routines keep the product: routine_items points at the product id, which does not change.
-    async update(userId, productId, { name, ingredients, type }) {
+    async update(userId, productId, { name, ingredients, type, openedOn, pao }) {
       const { rows } = await pool.query(
         `UPDATE products
-            SET name = $3, ingredients_raw = $4, product_type = $5
+            SET name = $3, ingredients_raw = $4, product_type = $5, opened_on = $6, pao_months = $7
           WHERE id = $1 AND user_id = $2
           RETURNING id, name`,
-        [productId, userId, name, ingredients, type || null],
+        [productId, userId, name, ingredients, type || null, openedOn || null, pao ? Number(pao) : null],
       );
       return rows[0] || null;
     },

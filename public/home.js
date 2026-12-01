@@ -318,7 +318,10 @@
       });
       return b;
     });
-    showToast('Saved ' + product.name, buttons);
+    // The opening date is not asked while saving: the edit page is one click away.
+    var dateLink = el('a', 'toast__undo', 'Add Opened Date');
+    dateLink.href = '/products/' + encodeURIComponent(String(product.id)) + '/edit';
+    showToast('Saved ' + product.name, buttons.concat([dateLink]));
   }
 
   async function addToRoutine(product, period, label, buttons) {

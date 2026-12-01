@@ -5,10 +5,12 @@ const defaultActives = require('../data/actives.json');
 const { parseId, validateProduct } = require('../lib/products');
 const { describeProduct } = require('../lib/product-info');
 const { typeLabel, typeOptions, guessType, displayType, sortByType } = require('../lib/product-types');
+const { PAO_CHOICES, describePao } = require('../lib/pao');
 
 // store: createProductStore(pool) from db/products.js.
 // The user id always comes from req.user.id. Nothing from the request body or URL names a user.
-function createProductsRouter(store, actives = defaultActives) {
+// now: the clock, a parameter so tests can fix the date.
+function createProductsRouter(store, actives = defaultActives, now = () => new Date()) {
   const router = express.Router();
   router.use(requireLogin);
 
@@ -25,6 +27,7 @@ function createProductsRouter(store, actives = defaultActives) {
       info: describeProduct(row.ingredients_raw, actives),
       typeName: typeLabel(row.product_type),
       type: displayType(row.product_type, row.name),
+      pao: describePao({ openedOn: row.opened_on, paoMonths: row.pao_months }, now()),
     }));
     // ?sort=az: A-Z by name. Anything else is the routine order (type order, then newest first). Nothing is remembered.
     const sort = req.query.sort === 'az' ? 'az' : 'routine';
@@ -35,19 +38,19 @@ function createProductsRouter(store, actives = defaultActives) {
     const updatedRow = updatedId === null ? null : rows.find((row) => row.id === updatedId);
     res.status(status).render('products', {
       title: 'My Products', products: ordered, sort, errors, values, saved: savedRow ? { name: savedRow.name } : null,
-      updated: updatedRow ? { name: updatedRow.name } : null, typeOptions: typeOptions(),
+      updated: updatedRow ? { name: updatedRow.name } : null, typeOptions: typeOptions(), paoChoices: PAO_CHOICES,
     });
   }
 
   router.get('/', (req, res) => render(req, res, 200, {}, {}));
 
   router.post('/', async (req, res) => {
-    const { errors, clean } = validateProduct(req.body);
+    const { errors, clean } = validateProduct(req.body, now());
     // The home page saves with fetch and asks for JSON; the same form without JavaScript posts normally and gets a redirect.
     const wantsJson = req.accepts(['html', 'json']) === 'json';
     if (Object.keys(errors).length > 0) {
       if (wantsJson) return res.status(400).json({ errors });
-      return render(req, res, 400, errors, { name: clean.name, ingredients: clean.ingredients });
+      return render(req, res, 400, errors, { name: clean.name, ingredients: clean.ingredients, type: clean.type, openedOn: clean.openedOn, pao: clean.pao });
     }
     const saved = await store.add(req.user.id, clean);
     if (wantsJson) return res.status(201).json({ id: saved.id, name: saved.name });
@@ -56,7 +59,7 @@ function createProductsRouter(store, actives = defaultActives) {
 
   // Edit: both routes take the product id from the URL and only ever look it up WITH the user id from req.user.id.
   function renderEdit(res, status, id, errors, values) {
-    res.status(status).render('product-edit', { title: 'Edit Product', id, errors, values, typeOptions: typeOptions() });
+    res.status(status).render('product-edit', { title: 'Edit Product', id, errors, values, typeOptions: typeOptions(), paoChoices: PAO_CHOICES });
   }
 
   router.get('/:id/edit', async (req, res) => {
@@ -64,13 +67,13 @@ function createProductsRouter(store, actives = defaultActives) {
     if (id === null) return notFound(res);
     const row = await store.get(req.user.id, id);
     if (!row) return notFound(res);
-    renderEdit(res, 200, id, {}, { name: row.name, ingredients: row.ingredients_raw, type: row.product_type || guessType(row.name) || '' });
+    renderEdit(res, 200, id, {}, { name: row.name, ingredients: row.ingredients_raw, type: row.product_type || guessType(row.name) || '', openedOn: row.opened_on || '', pao: row.pao_months ? String(row.pao_months) : '' });
   });
 
   router.post('/:id', async (req, res) => {
     const id = parseId(req.params.id);
     if (id === null) return notFound(res);
-    const { errors, clean } = validateProduct(req.body);
+    const { errors, clean } = validateProduct(req.body, now());
     if (Object.keys(errors).length > 0) return renderEdit(res, 400, id, errors, clean); // what was typed is kept
     const updated = await store.update(req.user.id, id, clean);
     if (!updated) return notFound(res);
