@@ -65,7 +65,7 @@
   function resetResults() {
     list.textContent = '';
     if (othersList) othersList.textContent = '';
-    if (othersBox) othersBox.hidden = true;
+    if (othersBox) { othersBox.hidden = true; othersBox.open = false; }
     marked.textContent = '';
     markedBox.hidden = true;
     summary.hidden = true;
@@ -141,7 +141,17 @@
     if (!othersBox || !othersList || !Array.isArray(others) || others.length === 0) return;
     others.forEach(function (other) {
       var item = el('li', 'others__item');
-      item.appendChild(el('span', 'others__name', other.name));
+      var nameHref = H.safeHref(other.sourceUrl);
+      if (nameHref) {
+        var nameLink = el('a', 'others__name', other.name);
+        nameLink.href = nameHref;
+        nameLink.target = '_blank';
+        nameLink.rel = 'noopener noreferrer';
+        nameLink.setAttribute('aria-label', other.name + ' on CosIng (opens in a new tab)');
+        item.appendChild(nameLink);
+      } else {
+        item.appendChild(el('span', 'others__name', other.name));
+      }
       // At most 3 functions first, in CosIng's order; "+N more" shows the rest (none is ever dropped).
       var parts = H.splitFunctions(other.functions, 3);
       if (parts.shown !== '') {
@@ -166,17 +176,10 @@
         }
         item.appendChild(fn);
       }
-      var href = H.safeHref(other.sourceUrl);
-      if (href) {
-        var link = el('a', 'active__source', 'Source: CosIng');
-        link.href = href;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.setAttribute('aria-label', 'Source: CosIng for ' + other.name + ' (opens in a new tab)');
-        item.appendChild(link);
-      }
       othersList.appendChild(item);
     });
+    var countEl = document.getElementById('results-others-count');
+    if (countEl) countEl.textContent = String(others.length);
     othersBox.hidden = false;
   }
 
