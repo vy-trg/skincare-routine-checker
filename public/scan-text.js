@@ -45,6 +45,18 @@
     return out.replace(/\s+,/g, ',').replace(/ {2,}/g, ' ').trim();
   }
 
+  // Fixes the two mistakes OCR makes most on a label, after cleanOcrText:
+  //  - a period between two items ("Cocamidopropyl. Hydroxysultaine") becomes a comma: only a LETTER, a period, spaces
+  //    and a capital letter, so "1.5%", "0.3 %" and "1,2-Hexanediol" never match and the final period stays;
+  //  - stray quotes or symbols at the start of an item ("'Sodium", "^Glycerin") are removed; brackets and digits stay.
+  // Only punctuation changes, never a word.
+  function fixOcrArtifacts(text) {
+    if (typeof text !== 'string') return '';
+    return text
+      .replace(/(\p{L})\.[ \t]+(?=['"`\u2018\u2019\u201c\u201d\u00b4^*]*\p{Lu})/gu, '$1, ')
+      .replace(/(^|[,;\n][ \t]*)[^\p{L}\p{N}\s,;()\[\]]+(?=[\p{L}\p{N}])/gu, '$1');
+  }
+
   // Words for a tesseract.js logger message ({ status, progress }); never returns an empty string.
   function progressText(message) {
     var status = message && typeof message.status === 'string' ? message.status : '';
@@ -61,5 +73,5 @@
       : null;
   }
 
-  return { cleanOcrText: cleanOcrText, progressText: progressText, progressPercent: progressPercent };
+  return { cleanOcrText: cleanOcrText, fixOcrArtifacts: fixOcrArtifacts, progressText: progressText, progressPercent: progressPercent };
 });

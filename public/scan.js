@@ -82,7 +82,7 @@
       // One block of text: the default layout analysis loses the list when the photo has a background around the label.
       await worker.setParameters({ tessedit_pageseg_mode: '6' });
       var result = await worker.recognize(canvas);
-      var text = T.cleanOcrText(result && result.data && result.data.text);
+      var text = T.fixOcrArtifacts(T.cleanOcrText(result && result.data && result.data.text));
       if (text === '') {
         say('No text found. Try a sharper, well-lit photo of the ingredient list, or paste the text.');
         return;
