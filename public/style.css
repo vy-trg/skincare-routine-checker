@@ -999,3 +999,14 @@ body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
 .scan__canvas { display: block; width: 100%; border: 1px solid var(--ink); border-radius: 12px; touch-action: none; cursor: crosshair; background: #f2f2f2; }
 .scan__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; }
 .scan__actions .button[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+/* Other Ingredients (CosIng) */
+.others { margin: var(--space-4) 0 0; }
+.others[hidden] { display: none; }
+.others__list { list-style: none; margin: 0 0 var(--space-2); padding: 0; border-top: 1px solid var(--hairline, #EAEAEA); }
+.others__item { padding: var(--space-2) 0; border-bottom: 1px solid var(--hairline, #EAEAEA); }
+.others__name { display: block; font-weight: 600; }
+.others__functions { display: block; color: var(--muted); }
+.others__item .active__source { display: inline-block; margin-top: 0.25rem; }
+.others__rest[hidden] { display: none; }
+.others__more { font: inherit; color: var(--ink); background: none; border: 0; padding: 0.5rem 0.25rem; min-height: 2.75rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

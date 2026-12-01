@@ -1,0 +1,289 @@
+[
+  {
+    "id": "xanthan-gum",
+    "name": "Xanthan gum",
+    "inciAliases": ["XANTHAN GUM"],
+    "functions": ["BINDING", "SURFACTANT - EMULSIFYING", "EMULSION STABILISING", "GEL FORMING", "SKIN CONDITIONING", "SURFACTANT - CLEANSING", "VISCOSITY CONTROLLING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/80699"
+  },
+  {
+    "id": "phenoxyethanol",
+    "name": "Phenoxyethanol",
+    "inciAliases": ["PHENOXYETHANOL"],
+    "functions": ["ANTIMICROBIAL", "PRESERVATIVE"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/36522"
+  },
+  {
+    "id": "disodium-edta",
+    "name": "Disodium EDTA",
+    "inciAliases": ["DISODIUM EDTA"],
+    "functions": ["CHELATING", "VISCOSITY CONTROLLING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/33604"
+  },
+  {
+    "id": "propanediol",
+    "name": "Propanediol",
+    "inciAliases": ["PROPANEDIOL"],
+    "functions": ["SOLVENT", "VISCOSITY CONTROLLING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/58392"
+  },
+  {
+    "id": "butylene-glycol",
+    "name": "Butylene glycol",
+    "inciAliases": ["BUTYLENE GLYCOL"],
+    "functions": ["HUMECTANT", "FRAGRANCE", "SKIN CONDITIONING", "SOLVENT", "VISCOSITY CONTROLLING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/74756"
+  },
+  {
+    "id": "pentylene-glycol",
+    "name": "Pentylene glycol",
+    "inciAliases": ["PENTYLENE GLYCOL"],
+    "functions": ["SKIN CONDITIONING", "SOLVENT"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/58983"
+  },
+  {
+    "id": "ethylhexylglycerin",
+    "name": "Ethylhexylglycerin",
+    "inciAliases": ["ETHYLHEXYLGLYCERIN"],
+    "functions": ["DEODORANT", "SKIN CONDITIONING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/33896"
+  },
+  {
+    "id": "caprylyl-glycol",
+    "name": "Caprylyl glycol",
+    "inciAliases": ["CAPRYLYL GLYCOL"],
+    "functions": ["DEODORANT", "SKIN CONDITIONING - EMOLLIENT", "HAIR CONDITIONING", "SKIN CONDITIONING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/74860"
+  },
+  {
+    "id": "carbomer",
+    "name": "Carbomer",
+    "inciAliases": ["CARBOMER"],
+    "functions": ["EMULSION STABILISING", "GEL FORMING", "VISCOSITY CONTROLLING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/74820"
+  },
+  {
+    "id": "dimethicone",
+    "name": "Dimethicone",
+    "inciAliases": ["DIMETHICONE"],
+    "functions": ["ANTIFOAMING", "SKIN CONDITIONING - EMOLLIENT", "SKIN CONDITIONING", "SKIN PROTECTING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/33401"
+  },
+  {
+    "id": "citric-acid",
+    "name": "Citric acid",
+    "inciAliases": ["CITRIC ACID"],
+    "functions": ["BUFFERING", "CHELATING", "FRAGRANCE"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/32858"
+  },
+  {
+    "id": "sodium-hydroxide",
+    "name": "Sodium hydroxide",
+    "inciAliases": ["SODIUM HYDROXIDE"],
+    "functions": ["BUFFERING", "DENATURANT"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/37890"
+  },
+  {
+    "id": "sodium-benzoate",
+    "name": "Sodium benzoate",
+    "inciAliases": ["SODIUM BENZOATE"],
+    "functions": ["ANTICORROSIVE", "FRAGRANCE", "PRESERVATIVE"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/37735"
+  },
+  {
+    "id": "chlorphenesin",
+    "name": "Chlorphenesin",
+    "inciAliases": ["CHLORPHENESIN"],
+    "functions": ["ANTIMICROBIAL", "PRESERVATIVE"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/32667"
+  },
+  {
+    "id": "1-2-hexanediol",
+    "name": "1,2-Hexanediol",
+    "inciAliases": ["1,2-HEXANEDIOL"],
+    "functions": ["SKIN CONDITIONING", "SOLVENT"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/54170"
+  },
+  {
+    "id": "hydroxyacetophenone",
+    "name": "Hydroxyacetophenone",
+    "inciAliases": ["HYDROXYACETOPHENONE"],
+    "functions": ["ANTIOXIDANT"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/90948"
+  },
+  {
+    "id": "silica",
+    "name": "Silica",
+    "inciAliases": ["SILICA"],
+    "functions": ["ABRASIVE", "ABSORBENT", "ANTICAKING", "BULKING", "OPACIFYING", "VISCOSITY CONTROLLING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/78845"
+  },
+  {
+    "id": "cetearyl-alcohol",
+    "name": "Cetearyl alcohol",
+    "inciAliases": ["CETEARYL ALCOHOL"],
+    "functions": ["SKIN CONDITIONING - EMOLLIENT", "SURFACTANT - EMULSIFYING", "EMULSION STABILISING", "SURFACTANT - FOAM BOOSTING", "OPACIFYING", "SURFACTANT - CLEANSING", "VISCOSITY CONTROLLING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/75132"
+  },
+  {
+    "id": "glyceryl-stearate",
+    "name": "Glyceryl stearate",
+    "inciAliases": ["GLYCERYL STEARATE"],
+    "functions": ["SKIN CONDITIONING - EMOLLIENT", "SURFACTANT - EMULSIFYING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/34103"
+  },
+  {
+    "id": "sodium-citrate",
+    "name": "Sodium citrate",
+    "inciAliases": ["SODIUM CITRATE"],
+    "functions": ["BUFFERING", "CHELATING", "FRAGRANCE"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/37816"
+  },
+  {
+    "id": "trisodium-ethylenediamine-disuccinate",
+    "name": "Trisodium ethylenediamine disuccinate",
+    "inciAliases": ["TRISODIUM ETHYLENEDIAMINE DISUCCINATE"],
+    "functions": ["CHELATING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/59889"
+  },
+  {
+    "id": "sodium-polyacryloyldimethyl-taurate",
+    "name": "Sodium polyacryloyldimethyl taurate",
+    "inciAliases": ["SODIUM POLYACRYLOYLDIMETHYL TAURATE"],
+    "functions": ["EMULSION STABILISING", "VISCOSITY CONTROLLING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/59549"
+  },
+  {
+    "id": "polysorbate-80",
+    "name": "Polysorbate 80",
+    "inciAliases": ["POLYSORBATE 80"],
+    "functions": ["DENATURANT", "SURFACTANT - EMULSIFYING", "SURFACTANT - CLEANSING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/36902"
+  },
+  {
+    "id": "tetrasodium-edta",
+    "name": "Tetrasodium EDTA",
+    "inciAliases": ["TETRASODIUM EDTA"],
+    "functions": ["CHELATING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/38569"
+  },
+  {
+    "id": "dimethiconol",
+    "name": "Dimethiconol",
+    "inciAliases": ["DIMETHICONOL"],
+    "functions": ["ANTIFOAMING", "SKIN CONDITIONING - EMOLLIENT", "MOISTURISING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/75588"
+  },
+  {
+    "id": "isohexadecane",
+    "name": "Isohexadecane",
+    "inciAliases": ["ISOHEXADECANE"],
+    "functions": ["SKIN CONDITIONING - EMOLLIENT", "SOLVENT"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/34654"
+  },
+  {
+    "id": "caprylyl-methicone",
+    "name": "Caprylyl methicone",
+    "inciAliases": ["CAPRYLYL METHICONE"],
+    "functions": ["SKIN CONDITIONING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/55141"
+  },
+  {
+    "id": "alcohol-denat",
+    "name": "Alcohol denat.",
+    "inciAliases": ["ALCOHOL DENAT."],
+    "functions": ["ANTIFOAMING", "ANTIMICROBIAL", "ASTRINGENT", "FRAGRANCE", "SOLVENT", "VISCOSITY CONTROLLING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/74174"
+  },
+  {
+    "id": "parfum",
+    "name": "Parfum",
+    "inciAliases": ["PARFUM"],
+    "functions": ["FRAGRANCE", "PERFUMING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/35851"
+  },
+  {
+    "id": "tromethamine",
+    "name": "Tromethamine",
+    "inciAliases": ["TROMETHAMINE"],
+    "functions": ["BUFFERING", "FRAGRANCE"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/80438"
+  },
+  {
+    "id": "hydroxyethylcellulose",
+    "name": "Hydroxyethylcellulose",
+    "inciAliases": ["HYDROXYETHYLCELLULOSE"],
+    "functions": ["BINDING", "EMULSION STABILISING", "FILM FORMING", "LIGHT STABILIZER", "VISCOSITY CONTROLLING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/76845"
+  },
+  {
+    "id": "methylpropanediol",
+    "name": "Methylpropanediol",
+    "inciAliases": ["METHYLPROPANEDIOL"],
+    "functions": ["SOLVENT"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/78489"
+  },
+  {
+    "id": "ethoxydiglycol",
+    "name": "Ethoxydiglycol",
+    "inciAliases": ["ETHOXYDIGLYCOL"],
+    "functions": ["HUMECTANT", "SOLVENT", "PERFUMING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/33802"
+  },
+  {
+    "id": "sodium-lauroyl-sarcosinate",
+    "name": "Sodium lauroyl sarcosinate",
+    "inciAliases": ["SODIUM LAUROYL SARCOSINATE"],
+    "functions": ["ANTISTATIC", "CLEANSING", "SURFACTANT - EMULSIFYING", "FOAMING", "HAIR CONDITIONING", "SKIN CONDITIONING", "SURFACTANT - CLEANSING", "VISCOSITY CONTROLLING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/37941"
+  },
+  {
+    "id": "cocamidopropyl-hydroxysultaine",
+    "name": "Cocamidopropyl hydroxysultaine",
+    "inciAliases": ["COCAMIDOPROPYL HYDROXYSULTAINE"],
+    "functions": ["ANTISTATIC", "CLEANSING", "SURFACTANT - FOAM BOOSTING", "HAIR CONDITIONING", "SKIN CONDITIONING", "SURFACTANT - CLEANSING", "VISCOSITY CONTROLLING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/75240"
+  },
+  {
+    "id": "lecithin",
+    "name": "Lecithin",
+    "inciAliases": ["LECITHIN"],
+    "functions": ["ANTISTATIC", "SKIN CONDITIONING - EMOLLIENT", "SURFACTANT - EMULSIFYING", "SKIN CONDITIONING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/34995"
+  },
+  {
+    "id": "sodium-methyl-cocoyl-taurate",
+    "name": "Sodium methyl cocoyl taurate",
+    "inciAliases": ["SODIUM METHYL COCOYL TAURATE"],
+    "functions": ["SURFACTANT - CLEANSING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/79777"
+  },
+  {
+    "id": "polyglycerin-3",
+    "name": "Polyglycerin-3",
+    "inciAliases": ["POLYGLYCERIN-3"],
+    "functions": ["HUMECTANT"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/36714"
+  },
+  {
+    "id": "trisodium-phosphate",
+    "name": "Trisodium phosphate",
+    "inciAliases": ["TRISODIUM PHOSPHATE"],
+    "functions": ["BUFFERING", "CHELATING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/38776"
+  },
+  {
+    "id": "ammonium-acryloyldimethyltaurate-vp-copolymer",
+    "name": "Ammonium acryloyldimethyltaurate/VP copolymer",
+    "inciAliases": ["AMMONIUM ACRYLOYLDIMETHYLTAURATE/VP COPOLYMER"],
+    "functions": ["VISCOSITY CONTROLLING"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/54593"
+  },
+  {
+    "id": "aqua",
+    "name": "Aqua",
+    "inciAliases": ["AQUA"],
+    "functions": ["SOLVENT"],
+    "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/details/31959"
+  }
+]
