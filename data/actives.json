@@ -322,10 +322,10 @@
   {
     "id": "ceramides",
     "name": "Ceramides",
-    "inciAliases": ["Ceramide NP", "Ceramide NS", "Ceramide EOS"],
+    "inciAliases": ["Ceramide NP", "Ceramide NS", "Ceramide EOS", "Ceramide AP", "Ceramide EOP"],
     "category": "hydration-and-barrier",
-    "summary": "Lipids found between the cells of the skin's outer layer, with ceramide-predominant moisturisers described by one review as a mainstay of treatment of skin disease.",
-    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5300724/",
+    "summary": "A review of atopic dermatitis says the skin's barrier defect in that condition reflects a reduction of ceramide and fatty acid mass in the outer layer, that some moisturisers combine ceramide NP, ceramide AP and ceramide EOP with cholesterol, and that such moisturisers should be seen as an add-on to other treatment that supports the barrier but does not fully correct the barrier defect.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13685726/",
     "timing": "either",
     "priority": 2
   },
@@ -578,5 +578,45 @@
     "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9365318/",
     "priority": 3,
     "timing": "either"
+  },
+  {
+    "id": "cysteamine",
+    "name": "Cysteamine",
+    "inciAliases": ["Cysteamine", "Cysteamine HCl", "Cysteamine Hydrochloride"],
+    "category": "brightening",
+    "summary": "DermNet describes a 5% cysteamine cream as a skin-lightening agent used for hyperpigmentation such as melasma, and says it should not be used by people with a personal or family history of vitiligo.",
+    "sourceUrl": "https://dermnetnz.org/topics/cysteamine-cream",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "arbutin",
+    "name": "Arbutin",
+    "inciAliases": ["Arbutin"],
+    "category": "brightening",
+    "summary": "DermNet lists arbutin (a glycosylated hydroquinone) among plant-derived skin-lightening compounds added to cosmetics, and says it is not yet known which preparations are the most effective.",
+    "sourceUrl": "https://dermnetnz.org/topics/bleaching-agents",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "glabridin",
+    "name": "Glabridin",
+    "inciAliases": ["Glabridin"],
+    "category": "brightening",
+    "summary": "DermNet lists glabridin (a licorice extract) among plant-derived skin-lightening compounds added to cosmetics, and says it is not yet known which preparations are the most effective.",
+    "sourceUrl": "https://dermnetnz.org/topics/bleaching-agents",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "squalane",
+    "name": "Squalane",
+    "inciAliases": ["Squalane"],
+    "category": "hydration-and-barrier",
+    "summary": "A lab study on human skin cells says squalane, a highly stable derivative of squalene, has drawn attention in cosmetics for its moisturizing and antioxidant properties; in those cells it reduced damage caused by UVA light, but it was tested in cells, not on people.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12073650/",
+    "timing": "either",
+    "priority": 2
   }
 ]
