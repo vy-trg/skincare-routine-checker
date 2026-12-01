@@ -994,3 +994,8 @@ body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
 .scan .field__hint { margin: var(--space-2) 0 0; }
 .scan__bar { display: block; width: 100%; max-width: 20rem; height: 0.5rem; margin: var(--space-2) 0 0; accent-color: var(--ink); }
 .scan [aria-disabled="true"] { opacity: 0.6; pointer-events: none; }
+.scan__crop { margin: var(--space-3) 0 0; }
+.scan__crop[hidden] { display: none; }
+.scan__canvas { display: block; width: 100%; border: 1px solid var(--ink); border-radius: 12px; touch-action: none; cursor: crosshair; background: #f2f2f2; }
+.scan__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; }
+.scan__actions .button[disabled] { opacity: 0.5; cursor: not-allowed; }

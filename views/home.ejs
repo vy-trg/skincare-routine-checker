@@ -27,8 +27,16 @@
       <div class="scan" id="scan" hidden>
         <input type="file" id="scan-file" accept="image/*" hidden>
         <button type="button" id="scan-button" class="button button--quiet">Scan a Label</button>
+        <%# The crop step: the photo with a box the person drags (mouse or touch). Keyboard users press Use Whole Photo. %>
+        <div class="scan__crop" id="scan-crop" hidden>
+          <canvas id="scan-crop-canvas" class="scan__canvas" role="img" aria-label="Your photo. Drag with a finger or the mouse to draw a box around the ingredient list. Keyboard users: use the Use Whole Photo button."></canvas>
+          <div class="scan__actions">
+            <button type="button" id="scan-crop-read" class="button button--primary" disabled>Read This Part</button>
+            <button type="button" id="scan-crop-all" class="button button--quiet">Use Whole Photo</button>
+          </div>
+        </div>
         <progress id="scan-progress" class="scan__bar" max="100" aria-label="Scan progress" hidden></progress>
-        <p id="scan-status" class="field__hint" role="status" aria-live="polite">Take or choose a photo of the ingredient list. It is read in your browser and never sent anywhere. The first scan downloads about 7 MB.</p>
+        <p id="scan-status" class="field__hint" role="status" aria-live="polite">Take or choose a photo of the ingredient list, then drag a box around it. It is read in your browser and never sent anywhere. The first scan downloads about 7 MB.</p>
       </div>
 
       <p id="analyse-error" class="notice" role="alert" hidden></p>

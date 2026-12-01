@@ -57,6 +57,61 @@
       .replace(/(^|[,;\n][ \t]*)[^\p{L}\p{N}\s,;()\[\]]+(?=[\p{L}\p{N}])/gu, '$1');
   }
 
+  // A photo of a whole box also holds marketing and "how to use" text. When the text has an Ingredients heading
+  // ("Ingredients", "Ingrédients", "INCI", "Composition"), only what follows it is kept, up to the next heading
+  // ("How to use", "Directions", "Warnings", "Caution", "Storage", "Made in" ...). Returns { text, found }; with no
+  // usable heading the text comes back unchanged and found is false.
+  //  - "Key ingredients", "Active ingredients" (marketing) do not count as the heading;
+  //  - a heading must start its line or end in a colon or dash;
+  //  - a heading only counts when what follows looks like a list (two separators or three lines), so a sentence such
+  //    as "Clean ingredients you can trust." is not taken for the list.
+  var HEADING = /(?<!\b(?:key|active|hero|star|main|clean|natural)\s)\b(?:full\s+)?(?:ingredients?|ingr[ée]dients?|ingredientes|inci|composition)\b[ \t]*[:\-–—]?/gi;
+  var NEXT_HEADING = /\b(?:how\s+to\s+use|directions?(?:\s+for\s+use)?|warnings?|caution|storage|store\s+(?:in|at|below|away)|made\s+in|manufactured|distributed\s+by|best\s+before|precautions?)\b/i;
+
+  function findIngredientSection(raw) {
+    var text = typeof raw === 'string' ? raw : '';
+    var match;
+    HEADING.lastIndex = 0;
+    while ((match = HEADING.exec(text)) !== null) {
+      // A heading starts its line or ends in a colon or dash; "ingredients that care" in a sentence is not one.
+      var lineStart = text.lastIndexOf('\n', match.index - 1) + 1;
+      var startsLine = text.slice(lineStart, match.index).trim() === '';
+      if (!startsLine && !/[:\-–—]/.test(match[0])) continue;
+      var rest = text.slice(match.index + match[0].length);
+      var next = NEXT_HEADING.exec(rest);
+      var section = (next ? rest.slice(0, next.index) : rest).trim();
+      var separators = (section.match(/[,;•·]/g) || []).length;
+      var lines = section.split('\n').filter(function (l) { return l.trim() !== ''; }).length;
+      if (section.length >= 3 && (separators >= 2 || lines >= 3)) return { text: section, found: true };
+    }
+    return { text: text, found: false };
+  }
+
+  // The box the person dragged on the preview, as a rectangle of the photo itself.
+  //   a, b: the two corners in preview pixels; view: { w, h } the preview size; image: { w, h } the photo size.
+  // Corners may come in any order and may lie outside the preview (they are clamped). A box smaller than MIN_CROP
+  // preview pixels on either side is a stray tap, not a box: null.
+  var MIN_CROP = 24;
+  function cropRect(a, b, view, image) {
+    if (!a || !b || !view || !image || !(view.w > 0) || !(view.h > 0)) return null;
+    var clamp = function (v, max) { return Math.max(0, Math.min(max, v)); };
+    var x1 = clamp(Math.min(a.x, b.x), view.w);
+    var x2 = clamp(Math.max(a.x, b.x), view.w);
+    var y1 = clamp(Math.min(a.y, b.y), view.h);
+    var y2 = clamp(Math.max(a.y, b.y), view.h);
+    if (x2 - x1 < MIN_CROP || y2 - y1 < MIN_CROP) return null;
+    var fx = image.w / view.w;
+    var fy = image.h / view.h;
+    var x = Math.round(x1 * fx);
+    var y = Math.round(y1 * fy);
+    return {
+      x: x,
+      y: y,
+      w: Math.max(1, Math.min(image.w - x, Math.round((x2 - x1) * fx))),
+      h: Math.max(1, Math.min(image.h - y, Math.round((y2 - y1) * fy))),
+    };
+  }
+
   // Words for a tesseract.js logger message ({ status, progress }); never returns an empty string.
   function progressText(message) {
     var status = message && typeof message.status === 'string' ? message.status : '';
@@ -73,5 +128,5 @@
       : null;
   }
 
-  return { cleanOcrText: cleanOcrText, fixOcrArtifacts: fixOcrArtifacts, progressText: progressText, progressPercent: progressPercent };
+  return { cleanOcrText: cleanOcrText, fixOcrArtifacts: fixOcrArtifacts, findIngredientSection: findIngredientSection, cropRect: cropRect, progressText: progressText, progressPercent: progressPercent };
 });
