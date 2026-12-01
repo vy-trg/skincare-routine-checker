@@ -53,3 +53,6 @@ ALTER TABLE routine_items ADD COLUMN IF NOT EXISTS days SMALLINT NOT NULL DEFAUL
 -- 2026-12-01 (Patch type): the CHECK on products.product_type now includes 'patch'. Neon dev first, then production.
 ALTER TABLE products DROP CONSTRAINT IF EXISTS products_product_type_check;
 ALTER TABLE products ADD CONSTRAINT products_product_type_check CHECK (product_type IN ('cleanser', 'toner', 'essence', 'serum', 'treatment', 'eye-cream', 'moisturiser', 'oil', 'sunscreen', 'mask', 'patch', 'other'));
+-- 2026-12-02 (PAO, Opened On): opened_on and pao_months already exist; this adds an upper limit. Neon dev first, then production.
+ALTER TABLE products DROP CONSTRAINT IF EXISTS products_pao_months_max;
+ALTER TABLE products ADD CONSTRAINT products_pao_months_max CHECK (pao_months IS NULL OR pao_months <= 60);

@@ -36,7 +36,7 @@ test('products.add: stores the product under the given user id, as parameters', 
   const pool = fakePool([{ rows: [{ id: 3, name: 'Serum' }], rowCount: 1 }]);
   const row = await createProductStore(pool).add(7, { name: 'Serum', ingredients: 'Aqua, Retinol', type: 'serum' });
   assert.deepEqual(row, { id: 3, name: 'Serum' });
-  assert.deepEqual(pool.calls[0].values, [7, 'Serum', 'Aqua, Retinol', 'serum']);
+  assert.deepEqual(pool.calls[0].values, [7, 'Serum', 'Aqua, Retinol', 'serum', null, null]);
   assert.ok(!pool.calls[0].text.includes('Aqua'), 'user text must not be pasted into the SQL');
 });
 
@@ -172,7 +172,7 @@ test("routines.addItem with a position: another user's product is still 'not-fou
 test('products.add: no type is stored as NULL, never as an empty string', async () => {
   const pool = fakePool([{ rows: [{ id: 3, name: 'X' }], rowCount: 1 }]);
   await createProductStore(pool).add(7, { name: 'X', ingredients: 'Aqua', type: '' });
-  assert.deepEqual(pool.calls[0].values, [7, 'X', 'Aqua', null]);
+  assert.deepEqual(pool.calls[0].values, [7, 'X', 'Aqua', null, null, null]);
 });
 
 test('products.get: filters by id AND user id, null when there is no such row for this user', async () => {
@@ -188,7 +188,7 @@ test('products.update: UPDATE ... WHERE id AND user_id with every value as a par
   const pool = fakePool([{ rows: [{ id: 5, name: 'New' }], rowCount: 1 }, { rows: [], rowCount: 0 }]);
   const store = createProductStore(pool);
   assert.deepEqual(await store.update(7, 5, { name: 'New', ingredients: 'Aqua, Retinol', type: 'serum' }), { id: 5, name: 'New' });
-  assert.deepEqual(pool.calls[0].values, [5, 7, 'New', 'Aqua, Retinol', 'serum']);
+  assert.deepEqual(pool.calls[0].values, [5, 7, 'New', 'Aqua, Retinol', 'serum', null, null]);
   assert.match(pool.calls[0].text, /WHERE id = \$1 AND user_id = \$2/);
   assert.ok(!pool.calls[0].text.includes('Retinol'), 'user text must not be pasted into the SQL');
   assert.equal(await store.update(7, 99, { name: 'x', ingredients: 'Aqua', type: '' }), null);
@@ -369,4 +369,16 @@ test('routines.undoMove: an error in the middle rolls back, releases the connect
   await assert.rejects(createRoutineStore({ async connect() { return client; } }).undoMove(7, 'pm', 'am', 5, 2, 21, false), /boom/);
   assert.deepEqual([calls[0], calls[calls.length - 1]], ['BEGIN', 'ROLLBACK']);
   assert.equal(released, 1);
+});
+
+test('products.add / update: the opening date and PAO months go in as parameters (NULL when empty); list and get read the date as text', async () => {
+  const pool = fakePool([{ rows: [{ id: 3, name: 'X' }], rowCount: 1 }, { rows: [{ id: 5, name: 'X' }], rowCount: 1 }, { rows: [], rowCount: 0 }, { rows: [], rowCount: 0 }]);
+  const store = createProductStore(pool);
+  await store.add(7, { name: 'X', ingredients: 'Aqua', type: '', openedOn: '2026-10-12', pao: '6' });
+  assert.deepEqual(pool.calls[0].values, [7, 'X', 'Aqua', null, '2026-10-12', 6]);
+  await store.update(7, 5, { name: 'X', ingredients: 'Aqua', type: '', openedOn: '', pao: '' });
+  assert.deepEqual(pool.calls[1].values, [5, 7, 'X', 'Aqua', null, null, null]);
+  assert.match(pool.calls[1].text, /WHERE id = \$1 AND user_id = \$2/);
+  await store.list(7); await store.get(7, 5);
+  for (const call of pool.calls.slice(2)) assert.match(call.text, /to_char\(opened_on, 'YYYY-MM-DD'\) AS opened_on, pao_months/, 'a DATE is read as text, so no time zone shifts it');
 });

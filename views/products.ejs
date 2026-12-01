@@ -37,6 +37,7 @@
         <div class="list__main">
           <strong class="step__name"><%= product.name %></strong>
           <% if (product.typeName) { %><span class="list__meta"><%= product.typeName %></span><% } %>
+          <% if (product.pao) { %><p class="pao<%= product.pao.passed ? ' pao--passed' : '' %>"><%= product.pao.text %><% if (product.pao.note) { %> <span class="pao__note"><%= product.pao.note %></span><% } %></p><% } %>
           <% if (product.info.actives.length > 0) { %>
             <ul class="chips" aria-label="Known actives in <%= product.name %>">
               <% product.info.actives.forEach((active) => { %>
@@ -71,6 +72,7 @@
   </div>
 
   <%- include('partials/type-select', { id: 'type', selected: values.type || '', options: typeOptions, error: errors.type }) %>
+  <%- include('partials/pao-fields', { idPrefix: 'add', openedOn: values.openedOn, pao: values.pao, errors, choices: paoChoices }) %>
 
   <div class="field">
     <label for="ingredients">Ingredients</label>

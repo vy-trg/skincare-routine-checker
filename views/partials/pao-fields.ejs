@@ -1,0 +1,20 @@
+<%# Optional: when the product was opened and the months from the open-jar symbol on the pack.
+    Needs: idPrefix, openedOn ('' = not set), pao ('' = not set), errors ({ openedOn, pao }), choices (months). %>
+<div class="field">
+  <label for="<%= idPrefix %>-opened">Opened On <span class="field__optional">(Optional)</span></label>
+  <input id="<%= idPrefix %>-opened" name="openedOn" type="date" value="<%= openedOn || '' %>">
+  <% if (errors.openedOn) { %><p class="field__error"><%= errors.openedOn %></p><% } %>
+</div>
+
+<div class="field">
+  <label for="<%= idPrefix %>-pao">Use Within <span class="field__optional">(Optional)</span></label>
+  <select id="<%= idPrefix %>-pao" name="pao">
+    <option value=""<%- pao ? '' : ' selected' %>>Not Set</option>
+    <% choices.forEach((months) => { %>
+      <option value="<%= months %>"<%- String(pao) === String(months) ? ' selected' : '' %>><%= months %> months</option>
+    <% }) %>
+    <% if (pao && !choices.includes(Number(pao))) { %><option value="<%= pao %>" selected><%= pao %> <%= Number(pao) === 1 ? 'month' : 'months' %></option><% } %>
+  </select>
+  <p class="field__hint">The open-jar symbol on the pack shows the months. We only keep what you enter.</p>
+  <% if (errors.pao) { %><p class="field__error"><%= errors.pao %></p><% } %>
+</div>

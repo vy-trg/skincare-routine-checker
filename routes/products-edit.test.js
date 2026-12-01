@@ -70,7 +70,7 @@ test('update: validates, saves for req.user.id (never a user id from the body), 
     const res = await fetch(`${base}/products/5`, post({ name: ' New Name ', ingredients: 'Aqua, Niacinamide', type: 'serum', user_id: '1', id: '9' }));
     assert.equal(res.status, 302);
     assert.equal(res.headers.get('location'), '/products?updated=5');
-    assert.deepEqual(store.calls, [['update', 7, 5, { name: 'New Name', ingredients: 'Aqua, Niacinamide', type: 'serum' }]]);
+    assert.deepEqual(store.calls, [['update', 7, 5, { name: 'New Name', ingredients: 'Aqua, Niacinamide', type: 'serum', openedOn: '', pao: '' }]]);
   });
 });
 
@@ -107,5 +107,26 @@ test('products list: "Updated <name>" only for one of the user\'s own ids; the t
     assert.match(html, /href="\/products\/5\/edit"/);
     assert.doesNotMatch(await (await fetch(`${base}/products?updated=77`)).text(), /Updated /);
     assert.doesNotMatch(await (await fetch(`${base}/products?updated=<b>x</b>`)).text(), /Updated /);
+  });
+});
+
+test('PAO: the edit page fills the date and months from the row; saving passes them to the store; bad values re-show the form with errors and save nothing', async () => {
+  const store = fakeStore();
+  store.get = async (userId, id) => (userId === 7 && id === 5 ? { id: 5, name: 'Night Serum', ingredients_raw: 'Aqua, Retinol', product_type: 'serum', opened_on: '2026-10-12', pao_months: 12 } : null);
+  await withServer(me, store, async (base) => {
+    const page = await (await fetch(`${base}/products/5/edit`)).text();
+    assert.match(page, /id="edit-opened" name="openedOn" type="date" value="2026-10-12"/);
+    assert.match(page, /<option value="12" selected>12 months<\/option>/);
+    const ok = await fetch(`${base}/products/5`, post({ name: 'N', ingredients: 'Aqua', type: 'serum', openedOn: '2026-10-12', pao: '12' }));
+    assert.equal(ok.status, 302);
+    assert.deepEqual(store.calls.filter((c) => c[0] === 'update').map((c) => [c[3].openedOn, c[3].pao]), [['2026-10-12', '12']]);
+    store.calls.length = 0;
+    const bad = await fetch(`${base}/products/5`, post({ name: 'N', ingredients: 'Aqua', openedOn: '2999-01-01', pao: '99' }));
+    assert.equal(bad.status, 400);
+    const html = await bad.text();
+    assert.match(html, /The opening date cannot be in the future\./);
+    assert.match(html, /Choose a number of months from 1 to 60\./);
+    assert.match(html, /value="2999-01-01"/, 'what was typed is kept');
+    assert.equal(store.calls.filter((c) => c[0] === 'update').length, 0);
   });
 });

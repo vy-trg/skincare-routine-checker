@@ -973,3 +973,8 @@ body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
 .week__whole { margin: var(--space-4) 0 0; }
 .week__whole > summary { font-size: 1.125rem; }
 .week__whole[open] > summary { margin-bottom: var(--space-3); }
+
+/* Opened On / Use Within on the Products list: plain text, no colour. A passed date is said in words. */
+.pao { margin: 0 0 var(--space-2); color: var(--muted); font-size: 0.9375rem; }
+.pao--passed { color: var(--ink); }
+.pao__note { font-weight: 600; }
