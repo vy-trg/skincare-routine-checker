@@ -987,3 +987,10 @@ body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
 .products__tools .products__sort { flex: 0 0 auto; margin: 0; align-items: flex-end; }
 .products__sort select { min-width: 9.5rem; width: auto; }
 .products__sort label { align-self: center; margin-right: var(--space-1); }
+
+/* Scan a Label: hidden until scan.js shows it */
+.scan { margin: 0 0 var(--space-3); }
+.scan[hidden] { display: none; }
+.scan .field__hint { margin: var(--space-2) 0 0; }
+.scan__bar { display: block; width: 100%; max-width: 20rem; height: 0.5rem; margin: var(--space-2) 0 0; accent-color: var(--ink); }
+.scan [aria-disabled="true"] { opacity: 0.6; pointer-events: none; }

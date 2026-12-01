@@ -23,6 +23,14 @@
         <p id="ingredients-hint" class="field__hint">Paste the list as printed on the label. Commas, semicolons and line breaks all work.</p>
       </div>
 
+      <%# Scan a Label: needs JavaScript and WebAssembly, so it is hidden until scan.js shows it. The photo is read in the browser. %>
+      <div class="scan" id="scan" hidden>
+        <input type="file" id="scan-file" accept="image/*" hidden>
+        <button type="button" id="scan-button" class="button button--quiet">Scan a Label</button>
+        <progress id="scan-progress" class="scan__bar" max="100" aria-label="Scan progress" hidden></progress>
+        <p id="scan-status" class="field__hint" role="status" aria-live="polite">Take or choose a photo of the ingredient list. It is read in your browser and never sent anywhere. The first scan downloads about 7 MB.</p>
+      </div>
+
       <p id="analyse-error" class="notice" role="alert" hidden></p>
 
       <button type="submit" id="analyse-button" class="button button--primary">Analyse Ingredients</button>
@@ -146,5 +154,7 @@
 <script src="/analyse-helpers.js"></script>
 <script src="/product-types.js"></script>
 <script src="/home.js"></script>
+<script src="/scan-text.js"></script>
+<script src="/scan.js"></script>
 
 <%- include('partials/foot') %>

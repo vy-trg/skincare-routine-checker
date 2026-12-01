@@ -36,7 +36,7 @@
               <div class="step__main">
                 <strong class="step__name"><%= item.name %></strong>
                 <% if (item.typeName) { %><span class="list__meta"><%= item.typeName %><% if (item.typeGuessed) { %> · Type guessed from the name. <a href="/products/<%= item.id %>/edit">Edit</a><% } %></span><% } %>
-                <%- include('partials/pao-line', { pao: item.pao }) %>
+                <%- include('partials/pao-line', { pao: item.pao, warningOnly: true }) %>
                 <% if (item.inBoth) { %><p class="timing__reason"><%= page.bothNote %></p><% } %>
                 <p class="timing__reason step__days">Days: <%= item.daysText %></p>
                 <% if (item.actives.length > 0) { %>
