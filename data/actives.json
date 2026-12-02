@@ -624,5 +624,225 @@
     "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12073650/",
     "timing": "either",
     "priority": 2
+  },
+  {
+    "id": "palmitoyl-pentapeptide-4",
+    "name": "Palmitoyl pentapeptide-4",
+    "inciAliases": ["Palmitoyl Pentapeptide-4"],
+    "category": "peptide",
+    "summary": "A review of cosmetic peptides lists palmitoyl pentapeptide-4 as a signal peptide that stimulates the production of collagen and other extracellular matrix components; it adds that poor permeability limits how well cosmetic peptides work.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11762834/",
+    "timing": "either",
+    "priority": 2
+  },
+  {
+    "id": "palmitoyl-tripeptide-1",
+    "name": "Palmitoyl tripeptide-1",
+    "inciAliases": ["Palmitoyl Tripeptide-1"],
+    "category": "peptide",
+    "summary": "A review of cosmetic peptides lists palmitoyl tripeptide-1 as a signal peptide that stimulates collagen and glycosaminoglycans; it adds that poor permeability limits how well cosmetic peptides work.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11762834/",
+    "timing": "either",
+    "priority": 2
+  },
+  {
+    "id": "palmitoyl-tetrapeptide-7",
+    "name": "Palmitoyl tetrapeptide-7",
+    "inciAliases": ["Palmitoyl Tetrapeptide-7"],
+    "category": "peptide",
+    "summary": "A review of cosmetic peptides lists palmitoyl tetrapeptide-7 as a peptide that decreases IL-6 secretion and reduces inflammation after UVB exposure; it adds that poor permeability limits how well cosmetic peptides work.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11762834/",
+    "timing": "either",
+    "priority": 2
+  },
+  {
+    "id": "acetyl-hexapeptide-8",
+    "name": "Acetyl hexapeptide-8",
+    "inciAliases": ["Acetyl Hexapeptide-8", "Acetyl Hexapeptide-3"],
+    "category": "peptide",
+    "summary": "A review of cosmetic peptides lists acetyl hexapeptide (Argireline) as a neurotransmitter inhibitor peptide that inhibits neurotransmitter release and muscle contraction; it adds that poor permeability limits how well cosmetic peptides work.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11762834/",
+    "timing": "either",
+    "priority": 2
+  },
+  {
+    "id": "palmitoyl-tripeptide-5",
+    "name": "Palmitoyl tripeptide-5",
+    "inciAliases": ["Palmitoyl Tripeptide-5"],
+    "category": "peptide",
+    "summary": "A review of cosmetic peptides lists palmitoyl tripeptide-5 as a signal peptide that boosts collagen production by stimulating TGF-β production and cellular communication; it adds that poor permeability limits how well cosmetic peptides work.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11762834/",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "palmitoyl-hexapeptide-12",
+    "name": "Palmitoyl hexapeptide-12",
+    "inciAliases": ["Palmitoyl Hexapeptide-12"],
+    "category": "peptide",
+    "summary": "A review of cosmetic peptides lists palmitoyl hexapeptide-12 as a signal peptide that promotes collagen and elastin production and has an anti-inflammatory effect; it adds that poor permeability limits how well cosmetic peptides work.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11762834/",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "tripeptide-10-citrulline",
+    "name": "Tripeptide-10 citrulline",
+    "inciAliases": ["Tripeptide-10 Citrulline"],
+    "category": "peptide",
+    "summary": "A review of cosmetic peptides lists tripeptide-10 citrulline as a signal peptide that mimics decorin and regulates collagen fibril formation and size; it adds that poor permeability limits how well cosmetic peptides work.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11762834/",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "acetyl-tetrapeptide-9",
+    "name": "Acetyl tetrapeptide-9",
+    "inciAliases": ["Acetyl Tetrapeptide-9"],
+    "category": "peptide",
+    "summary": "A review of cosmetic peptides lists acetyl tetrapeptide-9 as a peptide that stimulates collagen type I and lumican synthesis; it adds that poor permeability limits how well cosmetic peptides work.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11762834/",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "tetrapeptide-30",
+    "name": "Tetrapeptide-30",
+    "inciAliases": ["Tetrapeptide-30"],
+    "category": "peptide",
+    "summary": "A review of cosmetic peptides lists tetrapeptide-30 as a peptide that reduces hyperpigmentation by inhibiting the tyrosinase enzyme and blocking the transfer of melanin; it adds that poor permeability limits how well cosmetic peptides work.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11762834/",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "pentapeptide-18",
+    "name": "Pentapeptide-18",
+    "inciAliases": ["Pentapeptide-18"],
+    "category": "peptide",
+    "summary": "A review of cosmetic peptides lists pentapeptide-18 as a peptide that modulates the release of certain neurotransmitters; it adds that poor permeability limits how well cosmetic peptides work.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11762834/",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "sunflower-seed-oil",
+    "name": "Sunflower seed oil",
+    "inciAliases": ["Helianthus Annuus Seed Oil", "Sunflower Seed Oil"],
+    "category": "hydration-and-barrier",
+    "summary": "A review of plant oils applied to skin says sunflower seed oil has been shown to preserve the integrity of the skin's outer layer and improve hydration in adult skin without causing redness.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5796020/",
+    "timing": "either",
+    "priority": 2
+  },
+  {
+    "id": "coconut-oil",
+    "name": "Coconut oil",
+    "inciAliases": ["Cocos Nucifera Oil", "Coconut Oil"],
+    "category": "hydration-and-barrier",
+    "summary": "A review of plant oils applied to skin describes one study in which coconut oil worked as well as mineral oil as a moisturiser for mild to moderate dry skin.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5796020/",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "jojoba-oil",
+    "name": "Jojoba oil",
+    "inciAliases": ["Simmondsia Chinensis Seed Oil", "Jojoba Oil"],
+    "category": "hydration-and-barrier",
+    "summary": "A review of plant oils applied to skin says jojoba oil is widely used in moisturisers and sunscreens and reports an anti-inflammatory effect.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5796020/",
+    "timing": "either",
+    "priority": 2
+  },
+  {
+    "id": "argan-oil",
+    "name": "Argan oil",
+    "inciAliases": ["Argania Spinosa Kernel Oil", "Argan Oil"],
+    "category": "hydration-and-barrier",
+    "summary": "A review of plant oils applied to skin says daily topical argan oil has been shown to improve skin elasticity and hydration by restoring barrier function.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5796020/",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "olive-oil",
+    "name": "Olive oil",
+    "inciAliases": ["Olea Europaea Fruit Oil", "Olive Oil"],
+    "category": "hydration-and-barrier",
+    "summary": "A review of plant oils applied to skin says olive oil has long been used as a skin product and that, in mice and rats, it sped up wound healing.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5796020/",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "rose-hip-oil",
+    "name": "Rose hip oil",
+    "inciAliases": ["Rosa Canina Seed Oil", "Rosehip Oil", "Rose Hip Oil"],
+    "category": "hydration-and-barrier",
+    "summary": "A review of plant oils applied to skin describes rose hip oil from the seeds of Rosa canina as rich in unsaturated fatty acids and antioxidants such as tocopherols and carotenoids.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5796020/",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "avocado-oil",
+    "name": "Avocado oil",
+    "inciAliases": ["Persea Gratissima Oil", "Avocado Oil"],
+    "category": "hydration-and-barrier",
+    "summary": "A review of plant oils applied to skin describes avocado oil as a good source of enrichment for dry, damaged or chapped skin and says it sped up wound healing in rats.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5796020/",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "sweet-almond-oil",
+    "name": "Sweet almond oil",
+    "inciAliases": ["Prunus Amygdalus Dulcis Oil", "Sweet Almond Oil"],
+    "category": "hydration-and-barrier",
+    "summary": "A review of plant oils applied to skin says almond oil has emollient properties and that studies of its use on stretch marks gave mixed results.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5796020/",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "safflower-seed-oil",
+    "name": "Safflower seed oil",
+    "inciAliases": ["Carthamus Tinctorius Seed Oil", "Safflower Seed Oil"],
+    "category": "hydration-and-barrier",
+    "summary": "A review of plant oils applied to skin says safflower seed oil is high in linoleic acid, about 70%.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5796020/",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "borage-seed-oil",
+    "name": "Borage seed oil",
+    "inciAliases": ["Borago Officinalis Seed Oil", "Borage Oil"],
+    "category": "hydration-and-barrier",
+    "summary": "A review of plant oils applied to skin says topical borage oil has been shown to normalise skin barrier function in infants and children with seborrheic or atopic dermatitis.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5796020/",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "houttuynia-cordata",
+    "name": "Houttuynia cordata",
+    "inciAliases": ["Houttuynia Cordata Extract"],
+    "category": "plant-extract",
+    "summary": "A review says Houttuynia cordata extracts and their compounds have been studied in lab and animal tests against inflammation and oxidative stress, and that the plant is used in traditional medicine.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7127360/",
+    "timing": "either",
+    "priority": 3
+  },
+  {
+    "id": "licorice-root-extract",
+    "name": "Licorice root extract",
+    "inciAliases": ["Glycyrrhiza Glabra Root Extract", "Licorice Root Extract"],
+    "category": "brightening",
+    "summary": "A review says licorice root extracts have many reported medicinal uses and that, in cosmetology, licorice is used as a depigmenting agent.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8703329/",
+    "timing": "either",
+    "priority": 2
   }
 ]
