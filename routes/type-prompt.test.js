@@ -121,8 +121,8 @@ test('week: with specific days the picker and the whole week stay, and a product
   const tue = 1 << 1;
   const week = buildWeek(page([item(1, 'Cleanser', EVERY_DAY), item(2, 'Acid Toner', tue), item(3, 'Retinol', tue | (1 << 4))]), 'tue');
   assert.equal(week.hasSpecificDays, true);
-  const byName = Object.fromEntries(week.selected.periods[0].products.map((p) => [p.name, p.onlyOn]));
-  assert.deepEqual(byName, { Cleanser: null, 'Acid Toner': 'Tue', Retinol: null }, 'only a product used on that day and no other');
+  const byName = Object.fromEntries(week.selected.periods[0].products.map((p) => [p.name, p.daysNote]));
+  assert.deepEqual(byName, { Cleanser: null, 'Acid Toner': 'Only on Tue', Retinol: 'Tue, Fri' }, 'specific days are named; every day says nothing');
   const ejs = require('ejs');
   const html = await ejs.renderFile(path.join(__dirname, '..', 'views', 'week.ejs'), { title: 'Week', week, currentUser: { id: 1 }, csrfToken: () => 't' });
   assert.match(html, /week__picker/);

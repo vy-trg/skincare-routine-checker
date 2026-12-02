@@ -969,7 +969,7 @@ body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
 .week__list--steps { counter-reset: step; }
 .week__step { flex: none; width: 1.25rem; text-align: center; font-size: 0.875rem; font-weight: 700; color: var(--muted); }
 .week__conflicts { margin: var(--space-2) 0 0; padding: 0 0 0 var(--space-2); list-style: none; }
-@media (max-width: 40rem) { .week__picker ul { gap: 2px; } .week__picker a { min-width: 0; font-size: 0.8125rem; } }
+@media (max-width: 40rem) { .week__picker { gap: var(--space-1); } .week__picker ul { gap: 2px; } .week__picker a { min-width: 0; font-size: 0.8125rem; } .week__picker .week__arrow { min-width: 2.25rem; } }
 
 /* Week: the whole week sits in one closed disclosure under the chosen day */
 .week__whole { margin: var(--space-4) 0 0; }
