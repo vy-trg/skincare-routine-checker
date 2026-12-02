@@ -16,6 +16,8 @@
   var emptyBox = document.getElementById('results-empty');
   var skeleton = document.getElementById('results-skeleton');
   var list = document.getElementById('results-list');
+  var othersBox = document.getElementById('results-others');
+  var othersList = document.getElementById('results-others-list');
   var markedBox = document.getElementById('results-marked-box');
   var marked = document.getElementById('results-marked');
   var next = document.getElementById('results-next'); // only on the page for logged-in people
@@ -62,6 +64,8 @@
 
   function resetResults() {
     list.textContent = '';
+    if (othersList) othersList.textContent = '';
+    if (othersBox) { othersBox.hidden = true; othersBox.open = false; }
     marked.textContent = '';
     markedBox.hidden = true;
     summary.hidden = true;
@@ -109,6 +113,8 @@
       if (next) next.hidden = false;
     }
 
+    showOthers(data.others);
+
     analysedText = text;
     if (disclaimer) disclaimer.hidden = false;
     if (saveForm) openSaveForm(text);
@@ -128,6 +134,53 @@
     if (results.getBoundingClientRect().top > window.innerHeight * 0.6) {
       results.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
     }
+  }
+
+  // Other Ingredients: a plain list (name, then the functions CosIng gives, then the CosIng page). Text nodes only.
+  function showOthers(others) {
+    if (!othersBox || !othersList || !Array.isArray(others) || others.length === 0) return;
+    others.forEach(function (other) {
+      var item = el('li', 'others__item');
+      var nameHref = H.safeHref(other.sourceUrl);
+      if (nameHref) {
+        var nameLink = el('a', 'others__name', other.name);
+        nameLink.href = nameHref;
+        nameLink.target = '_blank';
+        nameLink.rel = 'noopener noreferrer';
+        nameLink.setAttribute('aria-label', other.name + ' on CosIng (opens in a new tab)');
+        item.appendChild(nameLink);
+      } else {
+        item.appendChild(el('span', 'others__name', other.name));
+      }
+      // At most 3 functions first, in CosIng's order; "+N more" shows the rest (none is ever dropped).
+      var parts = H.splitFunctions(other.functions, 3);
+      if (parts.shown !== '') {
+        var fn = el('span', 'others__functions', parts.shown);
+        if (parts.more > 0) {
+          var rest = el('span', 'others__rest', ', ' + parts.rest);
+          rest.id = 'others-rest-' + other.id;
+          rest.hidden = true;
+          var more = el('button', 'others__more', '+' + parts.more + ' more');
+          more.type = 'button';
+          more.setAttribute('aria-expanded', 'false');
+          more.setAttribute('aria-controls', rest.id);
+          more.addEventListener('click', function () {
+            var open = rest.hidden;
+            rest.hidden = !open;
+            more.setAttribute('aria-expanded', open ? 'true' : 'false');
+            more.textContent = open ? 'Show fewer' : '+' + parts.more + ' more';
+          });
+          fn.appendChild(rest);
+          fn.appendChild(document.createTextNode(' '));
+          fn.appendChild(more);
+        }
+        item.appendChild(fn);
+      }
+      othersList.appendChild(item);
+    });
+    var countEl = document.getElementById('results-others-count');
+    if (countEl) countEl.textContent = String(others.length);
+    othersBox.hidden = false;
   }
 
   async function analyse(text) {

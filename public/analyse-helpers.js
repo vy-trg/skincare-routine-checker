@@ -227,6 +227,30 @@
     return typeof first === 'string' && first !== '' ? first : 'We could not save this product. Please try again.';
   }
 
+  // CosIng lists functions in capitals ("SKIN CONDITIONING - EMOLLIENT"). They are shown in CosIng's own words, only with
+  // the capitals taken down: "Skin conditioning - emollient". Anything that is not a non-empty string is skipped.
+  function formatFunctions(list) {
+    if (!Array.isArray(list)) return '';
+    return list
+      .filter(function (f) { return typeof f === 'string' && f.trim() !== ''; })
+      .map(function (f) { var s = f.trim().toLowerCase(); return s.charAt(0).toUpperCase() + s.slice(1); })
+      .join(', ');
+  }
+
+  // At most `max` functions (CosIng's order) are shown first; the rest are kept, never dropped, and revealed on request.
+  // Returns { shown, rest, more }: shown and rest are formatted text, more is how many are in rest.
+  function splitFunctions(list, max) {
+    var valid = Array.isArray(list)
+      ? list.filter(function (f) { return typeof f === 'string' && f.trim() !== ''; })
+      : [];
+    var limit = Number.isInteger(max) && max > 0 ? max : 3;
+    return {
+      shown: formatFunctions(valid.slice(0, limit)),
+      rest: formatFunctions(valid.slice(limit)),
+      more: Math.max(0, valid.length - limit),
+    };
+  }
+
   var SCAN_NOTE = "Your list didn't use commas, so we searched the whole text.";
 
   return {
@@ -236,6 +260,8 @@
     decodePending: decodePending,
     saveErrorMessage: saveErrorMessage,
     SCAN_NOTE: SCAN_NOTE,
+    formatFunctions: formatFunctions,
+    splitFunctions: splitFunctions,
     OPEN_MS: OPEN_MS,
     CLOSE_MS: CLOSE_MS,
     STAGGER_MS: STAGGER_MS,

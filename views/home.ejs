@@ -67,6 +67,16 @@
 
       <ul id="results-list" class="active-list"></ul>
 
+      <%# Other Ingredients: common base ingredients and the functions CosIng lists for them. Filled in by home.js (text only). %>
+      <details id="results-others" class="others" hidden>
+        <summary class="others__summary"><span>Other Ingredients (<span id="results-others-count">0</span>)</span></summary>
+        <p class="field__hint">Common base ingredients we recognise by name, with the functions CosIng lists for them.</p>
+        <ul id="results-others-list" class="others__list"></ul>
+        <p class="field__hint">CosIng is an information database and does not say whether an ingredient is approved or suits you.</p>
+        <p class="field__hint">CosIng lists every function an ingredient can have in cosmetics in general, not its role in this product, so a function such as fragrance on citric acid is expected. Functions are shown as CosIng lists them, with the capital letters taken down.</p>
+        <p class="field__hint">Source: CosIng, European Commission (CC BY 4.0). Each name links to its CosIng page.</p>
+      </details>
+
       <% if (currentUser) { %>
         <%# Saves the analysed list as a product. Without JavaScript this is a normal POST that redirects to /products;
             with it, home.js sends the same form with fetch so these results stay on screen. The list is copied into
