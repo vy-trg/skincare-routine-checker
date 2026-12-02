@@ -939,7 +939,7 @@ body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
   font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer;
 }
 .pw__toggle[hidden] { display: none; }
-.pw__toggle:hover { background: var(--sky-tint); }
+.pw__toggle:hover { text-decoration: underline; text-underline-offset: 3px; }
 .pw__toggle:active { transform: scale(0.97); }
 .pw__toggle:focus-visible { outline-offset: -3px; }
 .pw__slash { display: none; }
@@ -1023,3 +1023,16 @@ body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
 /* In a result row the strength sits on its own line under the name and chip, so the chevron stays in its column. */
 .active__head .strength { grid-column: 1 / -1; grid-row: 2; margin: calc(var(--space-2) * -1) 0 0; }
 .active__head:has(.strength) .active__chevron { grid-column: 3; grid-row: 1; }
+
+/* "Looks like a Patch. Change type?" */
+.type-prompt { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); margin: 0.125rem 0 var(--space-2); font-size: 0.875rem; color: var(--muted); }
+.type-prompt__button { font: inherit; color: var(--ink); background: none; border: 0; padding: 0.5rem 0; min-height: 2.75rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.week__only { display: block; color: var(--ink); font-size: 0.8125rem; font-weight: 600; line-height: 1.25; text-decoration: underline; text-decoration-color: var(--orange, #FF7A45); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* The password field stays white, also when the browser autofills it; the Show/Hide button has no background of its own. */
+.pw input, .pw input:-webkit-autofill, .pw input:-webkit-autofill:hover, .pw input:-webkit-autofill:focus, .pw input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset; box-shadow: 0 0 0 1000px #fff inset; -webkit-text-fill-color: var(--ink); caret-color: var(--ink);
+}
+.pw input:-webkit-autofill { transition: background-color 9999s ease-out 0s; }
+.pw__toggle, .pw__toggle:hover, .pw__toggle:focus, .pw__toggle:active { background: transparent; }
+.week__same { margin: 0 0 var(--space-4); }
