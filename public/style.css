@@ -1017,3 +1017,7 @@ body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
 .others__summary::after { content: ""; width: 0.55rem; height: 0.55rem; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); margin: 0 0.4rem 0.2rem 0; flex: none; }
 .others[open] > .others__summary::after { transform: rotate(-135deg); margin: 0.3rem 0.4rem 0 0; }
 .others__summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.strength { margin-left: 0.5rem; font-size: 0.875rem; color: var(--muted); }
+/* In a result row the strength sits on its own line under the name and chip, so the chevron stays in its column. */
+.active__head .strength { grid-column: 1 / -1; grid-row: 2; margin: calc(var(--space-2) * -1) 0 0; }
+.active__head:has(.strength) .active__chevron { grid-column: 3; grid-row: 1; }

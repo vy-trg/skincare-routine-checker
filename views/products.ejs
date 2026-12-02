@@ -44,7 +44,7 @@
           <% if (product.info.actives.length > 0) { %>
             <ul class="chips" aria-label="Known actives in <%= product.name %>">
               <% product.info.actives.forEach((active) => { %>
-                <li><%- include('partials/chip', { text: active.name, category: active.category }) %></li>
+                <li><%- include('partials/chip', { text: active.name, category: active.category }) %><%- include('partials/strength', { strength: active.strength }) %></li>
               <% }) %>
             </ul>
           <% } %>
