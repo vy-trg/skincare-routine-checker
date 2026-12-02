@@ -482,11 +482,16 @@
     var head = el('summary', 'active__head');
     head.appendChild(el('span', 'active__name', active.name));
     head.appendChild(chip(H.categoryLabel(active.category), active.category));
+    if (active.strength && typeof active.strength.text === 'string') head.appendChild(el('span', 'strength', active.strength.text));
     head.appendChild(el('span', 'active__chevron'));
     details.appendChild(head);
 
     var body = el('div', 'active__body');
     body.appendChild(el('p', 'active__summary', active.summary));
+    if (active.strengthNote && typeof active.strengthNote.text === 'string') {
+      body.appendChild(el('p', 'active__summary', active.strengthNote.text + ' Source: ' + (active.strengthNote.sourceName || 'source') + '.'));
+    }
+    if (active.strength || active.strengthNote) body.appendChild(el('p', 'active__label-line', 'Follow the label for how much and how often to use it.'));
     if (active.startNote && typeof active.startNote.text === 'string') {
       var note = el('p', 'active__summary active__start', active.startNote.text);
       var noteHref = active.startNote.ownLink ? H.safeHref(active.startNote.sourceUrl) : null;

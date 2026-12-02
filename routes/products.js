@@ -24,7 +24,7 @@ function createProductsRouter(store, actives = defaultActives, now = () => new D
       id: row.id,
       name: row.name,
       ingredients: row.ingredients_raw,
-      info: describeProduct(row.ingredients_raw, actives),
+      info: describeProduct(row.ingredients_raw, actives, row.name),
       typeName: typeLabel(row.product_type),
       type: displayType(row.product_type, row.name),
       pao: describePao({ openedOn: row.opened_on, paoMonths: row.pao_months }, now()),

@@ -181,6 +181,8 @@ img { max-width: 100%; }
 /* The crayon look: one shared SVG filter (in partials/head.ejs), applied only to drawings, never to text.
    Static. Remove this one rule if your own drawings already look hand-made. */
 .doodle { filter: url(#crayon); }
+/* Product-type icons are small and never get the filter: with it they painted late, and on some loads (and in screenshots)
+   the disc stayed empty. They show at once instead. */
 
 /* ------------------------------------------------------------------
    Masthead and page frame
@@ -672,7 +674,7 @@ mark {
 }
 
 .product-icon { display: flex; align-items: center; justify-content: center; width: 3.4rem; height: 3.4rem; border-radius: 50% 44% 52% 46%; background: var(--c-bg, var(--cat-none-bg)); }
-.product-icon .doodle { width: 2.4rem; height: 2.9rem; object-fit: contain; }
+.product-icon img { width: 2.4rem; height: 2.9rem; object-fit: contain; }
 
 .step__main { min-width: 0; overflow-wrap: anywhere; }
 .step__name { display: block; font-weight: 700; }
@@ -770,7 +772,7 @@ mark {
 @media (max-width: 30rem) {
   .step { grid-template-columns: 1.4rem 2.8rem minmax(0, 1fr) auto; gap: var(--space-2); }
   .product-icon { width: 2.8rem; height: 2.8rem; }
-  .product-icon .doodle { width: 2rem; height: 2.4rem; }
+  .product-icon img { width: 2rem; height: 2.4rem; }
   .step__number { font-size: 2.4rem; }
 }
 
@@ -895,7 +897,7 @@ body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
 .week__row:hover { background: rgba(255, 255, 255, 0.85); }
 .week__row:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; background: var(--white); }
 .week__row .product-icon { flex: none; width: 2.4rem; height: 2.4rem; }
-.week__row .product-icon .doodle { width: 1.8rem; height: 2.2rem; }
+.week__row .product-icon img { width: 1.8rem; height: 2.2rem; }
 .week__product { min-width: 0; font-weight: 500; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .week__every { margin: var(--space-4) 0 0; }
 .week__every h2, .week__heading { margin: 0 0 var(--space-3); font-size: 1.25rem; }
@@ -920,7 +922,7 @@ body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
   .week__short { display: inline; }
   .week__row { gap: var(--space-2); padding: var(--space-1); }
   .week__row .product-icon { width: 2rem; height: 2rem; }
-  .week__row .product-icon .doodle { width: 1.4rem; height: 1.7rem; }
+  .week__row .product-icon img { width: 1.4rem; height: 1.7rem; }
   .week__product { font-size: 0.875rem; line-height: 1.25; }
   .week__watch { align-items: flex-start; padding: var(--space-1); font-size: 0.8125rem; line-height: 1.25; }
   .week__watch svg { margin-top: 0.1rem; }
@@ -1017,3 +1019,7 @@ body:has(#toast:not([hidden])) { padding-bottom: var(--toast-space, 6.5rem); }
 .others__summary::after { content: ""; width: 0.55rem; height: 0.55rem; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); margin: 0 0.4rem 0.2rem 0; flex: none; }
 .others[open] > .others__summary::after { transform: rotate(-135deg); margin: 0.3rem 0.4rem 0 0; }
 .others__summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.strength { margin-left: 0.5rem; font-size: 0.875rem; color: var(--muted); }
+/* In a result row the strength sits on its own line under the name and chip, so the chevron stays in its column. */
+.active__head .strength { grid-column: 1 / -1; grid-row: 2; margin: calc(var(--space-2) * -1) 0 0; }
+.active__head:has(.strength) .active__chevron { grid-column: 3; grid-row: 1; }

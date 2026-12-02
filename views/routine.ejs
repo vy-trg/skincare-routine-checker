@@ -42,7 +42,8 @@
                 <% if (item.actives.length > 0) { %>
                   <ul class="chips" aria-label="Known actives in <%= item.name %>">
                     <% item.actives.forEach((active) => { %>
-                      <li><%- include('partials/chip', { text: active.name, category: active.category }) %></li>
+                      <% const detail = item.info.actives.find((a) => a.id === active.id); %>
+                      <li><%- include('partials/chip', { text: active.name, category: active.category }) %><%- include('partials/strength', { strength: detail && detail.strength }) %></li>
                     <% }) %>
                   </ul>
                 <% } %>

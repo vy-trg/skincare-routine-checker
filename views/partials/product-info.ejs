@@ -8,8 +8,12 @@
     <ul class="inside__list">
       <% info.actives.forEach((active) => { %>
         <li class="inside__item">
-          <p class="inside__head"><strong><%= active.name %></strong> <%- include('chip', { text: active.categoryName, category: active.category }) %></p>
+          <p class="inside__head"><strong><%= active.name %></strong> <%- include('chip', { text: active.categoryName, category: active.category }) %><%- include('strength', { strength: active.strength }) %></p>
           <p class="inside__summary"><%= active.summary %></p>
+          <% if (active.strengthNote) { %>
+            <p class="inside__summary"><%= active.strengthNote.text %> <a href="<%= active.strengthNote.sourceUrl %>" target="_blank" rel="noopener noreferrer">Source: <%= active.strengthNote.sourceName %></a></p>
+          <% } %>
+          <% if (active.strength || active.strengthNote) { %><p class="inside__label-line"><%= active.strengthLabelLine %></p><% } %>
           <% if (active.startNote) { %>
             <p class="inside__summary"><%= active.startNote.text %><% if (active.startNote.ownLink) { %> <a href="<%= active.startNote.sourceUrl %>" target="_blank" rel="noopener noreferrer">Source: <%= active.startNote.sourceName %></a><% } %></p>
             <p class="inside__label-line"><%= active.startNote.labelLine %></p>
