@@ -55,7 +55,7 @@
                     <p class="timing__reason"><%= item.move.text %></p>
                     <form method="post" action="/routines/<%= panel.period %>/items/<%= item.id %>/move">
                       <%- include('partials/csrf') %>
-                      <button type="submit" class="button button--small" aria-label="<%= item.move.label %>: <%= item.name %>"><%= item.move.button %></button>
+                      <button type="submit" class="button button--quiet button--small" aria-label="<%= item.move.label %>: <%= item.name %>"><%= item.move.button %></button>
                     </form>
                   </div>
                 <% } %>
