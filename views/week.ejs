@@ -6,9 +6,33 @@
 <% if (week.empty) { %>
   <p>Nothing in your routines yet. <a href="/products">Add a product</a>, then put it in Morning or Evening.</p>
 <% } else { %>
-  <p class="field__hint week__plan"><%= week.planNote %> Products used every day are listed once under Every Day. Change a product's days on its routine step.</p>
+  <p class="field__hint week__plan"><%= week.planNote %><%= week.hasSpecificDays ? " Products used every day are listed once under Every Day. Change a product's days on its routine step." : '' %></p>
 <% } %>
 
+<% if (!week.hasSpecificDays) { %>
+<% if (!week.empty) { %>
+  <%# No step has specific days: the routine is shown once, with no day picker and no whole-week view. %>
+  <p class="field__hint week__same"><%= week.sameNote %></p>
+  <section class="week__selected" aria-labelledby="week-same-title">
+    <h2 id="week-same-title">Every Day</h2>
+    <div class="week__every-parts">
+      <% week.everyDay.forEach((part) => { %>
+        <% if (part.products.length > 0) { %>
+          <div class="week__part week__part--<%= part.period %>">
+            <h3 class="week__period"><img class="week__art" src="/illustrations/<%= part.period === 'am' ? 'sun' : 'moon' %>.svg" alt="" width="24" height="24"><%= part.label %> · <%= part.products.length %> <%= part.products.length === 1 ? 'step' : 'steps' %></h3>
+            <ol class="week__list week__list--steps">
+              <% part.products.forEach((product, index) => { %>
+                <%- include('partials/week-row', { product, period: part.period, step: index + 1 }) %>
+              <% }) %>
+            </ol>
+            <% if (part.conflicts.length > 0) { %><%- include('partials/week-conflicts', { conflicts: part.conflicts }) %><% } %>
+          </div>
+        <% } %>
+      <% }) %>
+    </div>
+  </section>
+<% } %>
+<% } else { %>
 <nav class="week__picker" aria-label="Choose a day">
   <a class="week__arrow" href="/routines/week?day=<%= week.selected ? week.selected.prev : 'sun' %>" aria-label="Previous day"><span aria-hidden="true">←</span></a>
   <ul>
@@ -100,6 +124,8 @@
   <% }) %>
 </ol>
 </details>
+<% } %>
+
 <% } %>
 
 <script src="/week.js"></script>

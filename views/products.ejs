@@ -40,6 +40,7 @@
         <div class="list__main">
           <strong class="step__name"><%= product.name %></strong>
           <% if (product.typeName) { %><span class="list__meta"><%= product.typeName %></span><% } %>
+          <% if (product.typePrompt) { %><%- include('partials/type-prompt', { id: product.id, name: product.name, prompt: product.typePrompt, from: 'products' }) %><% } %>
           <%- include('partials/pao-line', { pao: product.pao }) %>
           <% if (product.info.actives.length > 0) { %>
             <ul class="chips" aria-label="Known actives in <%= product.name %>">

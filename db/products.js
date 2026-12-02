@@ -53,6 +53,15 @@ function createProductStore(pool) {
       return rows[0] || null;
     },
 
+    // Sets only the type of one product of THIS user (the "Change type?" prompt). { id, name } or null when it is not theirs.
+    async setType(userId, productId, type) {
+      const { rows } = await pool.query(
+        `UPDATE products SET product_type = $3 WHERE id = $1 AND user_id = $2 RETURNING id, name`,
+        [productId, userId, type],
+      );
+      return rows[0] || null;
+    },
+
     // true if a product of THIS user was deleted. false for a missing id and for another user's id
     // alike, so the route answers 404 in both cases. routine_items rows go away by ON DELETE CASCADE.
     async remove(userId, productId) {

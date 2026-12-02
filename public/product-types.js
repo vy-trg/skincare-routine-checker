@@ -59,6 +59,14 @@
     return parseType(saved) || guessType(name) || 'other';
   }
 
+  // A prompt only when the saved type is "other" and the NAME suggests a specific type: { type, label }, else null.
+  // Never applied automatically: the person presses the button.
+  function typePrompt(saved, name) {
+    if (saved !== 'other') return null;
+    var guess = guessType(name);
+    return guess && guess !== 'other' ? { type: guess, label: LABELS[guess] } : null;
+  }
+
   // Display order: the list order; "other", not set and unknown values go last.
   function typeRank(type) {
     var i = PRODUCT_TYPES.indexOf(type);
@@ -86,5 +94,5 @@
     });
   }
 
-  return { bindGuess: bindGuess, PRODUCT_TYPES: PRODUCT_TYPES, typeLabel: typeLabel, typeOptions: typeOptions, parseType: parseType, guessType: guessType, typeRank: typeRank, sortByType: sortByType, displayType: displayType };
+  return { bindGuess: bindGuess, PRODUCT_TYPES: PRODUCT_TYPES, typeLabel: typeLabel, typeOptions: typeOptions, parseType: parseType, guessType: guessType, typePrompt: typePrompt, typeRank: typeRank, sortByType: sortByType, displayType: displayType };
 });

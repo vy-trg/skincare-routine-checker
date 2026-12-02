@@ -1,0 +1,9 @@
+<%# "Looks like a Patch. Change type?": a one-click POST that sets the type shown. Never applied by itself.
+    Needs: id (product id), name, prompt ({ type, label }), from ('products', 'am' or 'pm'). %>
+<form method="post" action="/products/<%= id %>/type" class="type-prompt">
+  <%- include('csrf') %>
+  <input type="hidden" name="type" value="<%= prompt.type %>">
+  <input type="hidden" name="from" value="<%= from %>">
+  <span class="type-prompt__text">Looks like a <%= prompt.label %>.</span>
+  <button type="submit" class="type-prompt__button" aria-label="Change type of <%= name %> to <%= prompt.label %>">Change type?</button>
+</form>

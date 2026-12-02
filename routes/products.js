@@ -4,7 +4,7 @@ const notFound = require('./not-found');
 const defaultActives = require('../data/actives.json');
 const { parseId, validateProduct } = require('../lib/products');
 const { describeProduct } = require('../lib/product-info');
-const { typeLabel, typeOptions, guessType, displayType, sortByType } = require('../lib/product-types');
+const { typeLabel, typeOptions, guessType, displayType, sortByType, typePrompt, parseType } = require('../lib/product-types');
 const { PAO_CHOICES, describePao } = require('../lib/pao');
 
 // store: createProductStore(pool) from db/products.js.
@@ -26,6 +26,7 @@ function createProductsRouter(store, actives = defaultActives, now = () => new D
       ingredients: row.ingredients_raw,
       info: describeProduct(row.ingredients_raw, actives, row.name),
       typeName: typeLabel(row.product_type),
+      typePrompt: typePrompt(row.product_type, row.name),
       type: displayType(row.product_type, row.name),
       pao: describePao({ openedOn: row.opened_on, paoMonths: row.pao_months }, now()),
     }));
@@ -77,6 +78,20 @@ function createProductsRouter(store, actives = defaultActives, now = () => new D
     if (Object.keys(errors).length > 0) return renderEdit(res, 400, id, errors, clean); // what was typed is kept
     const updated = await store.update(req.user.id, id, clean);
     if (!updated) return notFound(res);
+    res.redirect(`/products?updated=${updated.id}`);
+  });
+
+  // "Looks like a Patch. Change type?": one click sets the type the person was shown. Only a real type from the list, and
+  // only for this user's product (a miss is a 404). `from` says where to go back to: the Products page or a routine.
+  router.post('/:id/type', async (req, res) => {
+    const id = parseId(req.params.id);
+    if (id === null) return notFound(res);
+    const type = parseType(req.body && req.body.type);
+    if (type === null || type === 'other') return notFound(res);
+    const updated = await store.setType(req.user.id, id, type);
+    if (!updated) return notFound(res);
+    const from = req.body.from;
+    if (from === 'am' || from === 'pm') return res.redirect(`/routines/${from}#step-${from}-${updated.id}`);
     res.redirect(`/products?updated=${updated.id}`);
   });
 
