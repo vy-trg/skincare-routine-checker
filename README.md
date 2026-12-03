@@ -34,9 +34,25 @@ Paste or scan a skincare ingredient list, see which known actives it holds and w
 
 Every explanation, time suggestion and conflict rule (4 today) links to a page that was actually opened: DermNet, the American Academy of Dermatology, or an independent review on PubMed Central. Sources written or paid for by an ingredient maker are rejected. A summary never says more than its source, an alias is added only for the forms the source covers, and there is no dosing advice. Candidates without an acceptable source are left out and listed in the pull request. The data is in [`data/`](data/).
 
+## Popular Claims We Didn't Add
+
+- Niacinamide + vitamin C: no source found that says they cancel each other out.
+- Benzoyl peroxide + retinol: no source found (adapalene with benzoyl peroxide is even sold as one product).
+- AHA + BHA: no source found.
+- Vitamin C + retinoid: no source found.
+
 ## Tech
 
 Node.js 22, Express 5, EJS, PostgreSQL on Neon (`pg`), Passport (local) with bcrypt, sessions in Postgres. CSRF tokens on every form, rate limiting on login and register, an ownership check on every query. Tesseract.js for OCR, served from `node_modules`. Tests run with `node --test` (674 tests, none touch a database), CI on GitHub Actions, hosting on Render.
+
+## Security
+
+- CSRF protection on every form (signed double-submit cookie, `csrf-csrf`).
+- Rate limiting on login, register and password change.
+- Ownership check on every query: another user's id gives a 404.
+- bcrypt cost 12, and a dummy hash is compared for unknown emails, so login does not reveal which emails exist.
+- Sessions are stored in Postgres, and the browser only holds a signed id in an `httpOnly` cookie.
+- `TRUST_PROXY_HOPS=3` on Render, found by checking the real `X-Forwarded-For` chain (client, Cloudflare, Render's proxy), so the rate limit sees the visitor's IP.
 
 ## Run Locally
 
